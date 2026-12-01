@@ -724,7 +724,7 @@ Public Class MainFrmDesigner
         With Detail_FieldNameColmType
             '.Append("DataBaseColumn:CMB")
             '.Append(",OppMasterCode:CMB")
-            '.Append("Masterlist:CMB")
+            '.Append(",Masterlist:CMB")
         End With
         Detail_Grid_Table_ColNames = Detail_GridColNames.ToString.ToUpper.Split(",")
     End Sub
@@ -814,89 +814,6 @@ Public Class MainFrmDesigner
     Private _selectFieldNameForTotal As New StringBuilder
     Private _selectFieldNameColmType As New StringBuilder
 #End Region
-    'Private Sub selectDefine_Grid_Item_ColName()
-    '    _selectGridColNames = New StringBuilder
-    '    With _selectGridColNames
-    '        .Append("Column_Name")
-    '        .Append(",IsSelect")
-    '    End With
-
-    '    _selectGridColType = New StringBuilder
-    '    With _selectGridColType
-    '        .Append("IsSelect:Y")
-    '    End With
-
-    '    _selectGridColValidate = New StringBuilder
-    '    With _selectGridColValidate
-    '    End With
-
-    '    _selectGridCol_FocusByPass = New StringBuilder
-    '    With _selectGridCol_FocusByPass
-    '    End With
-
-    '    _selectFieldHeader = New StringBuilder
-    '    With _selectFieldHeader
-
-    '        .Append("Column_Name:DataBase Column")
-    '        .Append(",IsSelect:Select")
-    '    End With
-
-    '    _selectFieldHeaderAlignment = New StringBuilder
-    '    With _selectFieldHeaderAlignment
-
-    '        .Append("Column_Name:L")
-
-    '    End With
-
-    '    _selectFieldAlignMent = New StringBuilder
-    '    With _selectFieldAlignMent
-
-    '        .Append("Column_Name:L")
-
-    '    End With
-
-    '    _selectFieldNotVisibile = New StringBuilder
-    '    With _selectFieldNotVisibile
-    '        '.Append("ID:N")
-    '    End With
-
-
-
-    '    _selectFieldNotRequiredForSave = New StringBuilder
-    '    With _selectFieldNotRequiredForSave
-    '        '.Append("ID:N")
-    '    End With
-
-    '    _selectFieldWidthSet = New StringBuilder
-    '    With _selectFieldWidthSet
-    '        .Append("Column_Name:50")
-    '        .Append(",IsSelect:20")
-    '    End With
-
-    '    _selectFieldDefaultValues = New StringBuilder
-    '    With _selectFieldDefaultValues
-    '        '.Append("OrderNo:0")
-    '    End With
-
-    '    _selectFieldLocked = New StringBuilder
-    '    With _selectFieldLocked
-    '        .Append("Column_Name:Y")
-    '    End With
-
-    '    _selectFieldMasking = New StringBuilder
-    '    With _selectFieldMasking
-    '        '.Append("GMTR:NO-2,")
-    '    End With
-
-    '    With _selectFieldNameSameValueCopy
-    '    End With
-
-    '    _selectFieldNameColmType = New StringBuilder
-    '    With _selectFieldNameColmType
-    '        .Append("IsSelect:CHK")
-    '    End With
-    '    selectGrid_Table_ColNames = _selectGridColNames.ToString.ToUpper.Split(",")
-    'End Sub
     Private Sub selectGenerateTable(ByRef gridTable As DataTable, ByRef grdObj As FlexCell.Grid)
         ObjCls_General.CreateDataTable(gridTable, _selectGridColNames.ToString.ToUpper, "NO", _selectGridColType.ToString)
         'grdObj.ExtendLastCol = True
@@ -1166,7 +1083,6 @@ Public Class MainFrmDesigner
             If e.KeyCode = Keys.Enter AndAlso String.IsNullOrWhiteSpace(cellValue) Then
                 Dim dbTable As String = Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("DATABASETABLE") + 1).Text.Trim()
                 View_RecordGridDetail(Grid1, Detail_DataTableGrid, "MULTY", _ActivatedColName, dbTable, True)
-                'View_RecordGridDetail(Grid1, Detail_DataTableGrid, "MULTY", _ActivatedColName)
                 e.SuppressKeyPress = True
                 e.Handled = True
             End If
@@ -1184,7 +1100,6 @@ Public Class MainFrmDesigner
                 If e.KeyCode = Keys.Enter AndAlso String.IsNullOrWhiteSpace(cellValue) Then
                     Dim dbTable As String = Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("DATABASETABLE") + 1).Text.Trim()
                     View_RecordGridDetail(Grid1, Detail_DataTableGrid, "SINGLE", _ActivatedColName, dbTable, False)
-                    'View_RecordGridDetail(Grid1, Detail_DataTableGrid, "SINGLE", _ActivatedColName)
                     e.SuppressKeyPress = True
                     e.Handled = True
                 End If
@@ -1199,21 +1114,6 @@ Public Class MainFrmDesigner
             Call Fill_Sr_No_Item(Grid1, Detail_DataTableGrid)
         End If
     End Sub
-
-    'Private Function _GetAllColumName()
-
-    '    _strQuery = New StringBuilder
-    '    Dim _TblName As String = CmbTableName.Text
-    '    With _strQuery
-    '        .Append(" SELECT COLUMN_NAME,ORDINAL_POSITION As IsSelect  FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = N'" & _TblName & "'  ")
-    '        .Append("ORDER BY COLUMN_NAME")
-    '    End With
-    '    sqL = _strQuery.ToString
-    '    sql_connect_slect()
-    '    Dim tblTmp As DataTable
-    '    tblTmp = DefaltSoftTable.Copy
-    '    Return tblTmp
-    'End Function
 
     Private Sub _LoadadataGridJoinTable(ByVal _GetGrid As FlexCell.Grid, ByVal _GridDatatbl As DataTable, ByVal _ColmName As String, ByVal _DataType As String, ByVal _ActiverownoHeader As Integer)
         Dim _BaseName As String = _GetGrid.Cell(_GetGrid.ActiveCell.Row, _GridDatatbl.Columns.IndexOf("COLUMNTYPE") + 1).Text
@@ -1447,36 +1347,6 @@ Public Class MainFrmDesigner
         _gridName.Focus()
     End Sub
     Private Sub View_RecordGridDetail(ByVal _gridName As FlexCell.Grid, ByVal Datatable As DataTable, ByVal _SelectionType As String, ByVal _ActivatedColName As String, ByVal dataBaseTable As String, ByVal _ShowAllColumn As Boolean)
-        'Dim selectedCols As New List(Of String)
-        'selectedCols.AddRange(GetSelectedColumnsFromGrid(_gridName, Datatable, _ActivatedColName, dataBaseTable))
-        'If _gridName.Name = "GrdItem" Then
-        '    selectedCols.AddRange(GetSelectedColumnsFromGrid(GrdItem, _DataTableGrid, _ActivatedColName, dataBaseTable))
-        'ElseIf _gridName.Name = "Grid1" Then
-        '    selectedCols.AddRange(GetSelectedColumnsFromGrid(Grid1, Detail_DataTableGrid, _ActivatedColName, dataBaseTable))
-        'End If
-        'Dim _Fnltbl As New DataTable
-        'Dim ExtracolumnsToHide = {"", "", ""}
-        '_Fnltbl = _GetDatabaseWiseColum(dataBaseTable, _SelectionType, _gridName)
-        'If _SelectionType = "SINGLE" Then
-        '    Dim selected = SingleAccountSelectionFormsingledatatable(_Fnltbl, Nothing, GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("DataBaseColumn") + 1).Text, "SINGLE", "YES", ExtracolumnsToHide)
-        '    If selected IsNot Nothing Then
-        '        Dim RowNo As Integer = GrdItem.ActiveCell.Row
-        '        If selected.ContainsKey("ColumnName") Then
-        '            GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("DataBaseColumn") + 1).Text = selected("ColumnName").ToString()
-        '        End If
-        '    End If
-        'Else
-        '    Dim _FItemcodeilter As String = ""
-        '    Dim selectedList1 = SingleAccountSelectionFormDatatable(_Fnltbl, Nothing, "", "MULTY", "YES", ExtracolumnsToHide)
-        '    If selectedList1 IsNot Nothing Then
-        '        Dim RowNo As Integer = GrdItem.ActiveCell.Row
-        '        For Each rowDict As Dictionary(Of String, Object) In selectedList1
-        '            If rowDict IsNot Nothing AndAlso rowDict.ContainsKey("ColumnName") Then
-        '                GrdItem.Cell(RowNo, _DataTableGrid.Columns.IndexOf("DataBaseColumn") + 1).Text = rowDict("ColumnName").ToString()
-        '            End If
-        '        Next
-        '    End If
-        'End If
         Dim selectedCols As New List(Of String)
         selectedCols.AddRange(GetSelectedColumnsFromGrid(_gridName, Datatable, _ActivatedColName, dataBaseTable))
         If _gridName.Name = "GrdItem" Then
@@ -1591,15 +1461,6 @@ Public Class MainFrmDesigner
                 End If
             End If
         Next
-        'If _ShowAllColumn = False Then
-        '    _FnlTbla = _tmptbl.Copy
-        'Else
-        '    For Each dr As DataRow In _tmptbl.Rows
-        '        If Not usedColumns.Contains(dr("ColumnName").ToString().Trim()) Then
-        '            _FnlTbla.ImportRow(dr)
-        '        End If
-        '    Next
-        'End If
         If _ShowAllColumn = False Then
             _FnlTbla = _tmptbl.Copy
         Else
@@ -1680,40 +1541,6 @@ Public Class MainFrmDesigner
     Private Sub SamplerRateContract_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
         UC_Buttons1.HideButtons("BtnPrint", "BtnReports", "BtnView")
     End Sub
-    'Private Sub _addcoloum()
-
-    '    Dim CHKCOLUM = False
-    '    Dim COLOUM As String = ""
-
-    '    sqL = " Select * FROM " & _DatabaseTableNameItem & " "
-    '    sql_connect_slect1()
-    '    For Each column As DataColumn In DefaltSoftTable.Columns
-    '        COLOUM = (column.ColumnName)
-    '        If COLOUM = "TextAlign" Then
-    '            CHKCOLUM = True
-    '        End If
-    '    Next
-    '    If CHKCOLUM = False Then
-    '        _strQuery = New System.Text.StringBuilder
-    '        With _strQuery
-    '            .Append("  ALTER TABLE " & _DatabaseTableNameItem & " add   ")
-    '            .Append(" TextAlign VARCHAR(20) NULL ")
-    '            .Append(" ,ReadOnly VARCHAR(20) NULL ")
-    '            .Append(" ,SaveYN VARCHAR(20) Default 'Y' ")
-    '            .Append(" ,UseMaster VARCHAR(20) DEFAULT 'YES' ")
-    '            .Append(" ,Masking NUMERIC(18,0) NOT NULL DEFAULT (0) ")
-    '            .Append(" ,OppMasterCode VARCHAR(250) NULL ")
-    '            .Append(" ,Masterlist VARCHAR(250) NULL ")
-    '            .Append(" ,ManageBook VARCHAR(20) DEFAULT 'NO' ")
-    '            .Append(" ,FormType VARCHAR(250) NULL ")
-    '            .Append(" ,UseMasterKey VARCHAR(20) NULL ")
-    '        End With
-    '        sqL = _strQuery.ToString
-    '        sql_Data_Save_Delete_Update1()
-    '        'RS = _strQuery.ToString
-    '        'MenuDesign_QuerySaveUpdateDelete()
-    '    End If
-    'End Sub
     Private Sub _ClearTex()
         txtFormName.Text = ""
         Txt_mainFormSize.Text = ""
@@ -2070,7 +1897,6 @@ Public Class MainFrmDesigner
             If e.KeyCode = Keys.Enter And String.IsNullOrWhiteSpace(cellValue) Then
                 Dim dbTable As String = GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("DATABASETABLE") + 1).Text.Trim()
                 View_RecordGridDetail(GrdItem, _DataTableGrid, "MULTY", _ActivatedColName, dbTable, True)
-                'View_RecordGridDetail(GrdItem, _DataTableGrid, "MULTY", _ActivatedColName)
             End If
         ElseIf _ActivatedColName = "OPPMASTERCODE" Then
             Dim row As Integer = GrdItem.ActiveCell.Row
@@ -2088,12 +1914,10 @@ Public Class MainFrmDesigner
                 If e.KeyCode = Keys.Enter And String.IsNullOrWhiteSpace(cellValue) And currentValue = "N" Then
                     Dim dbTable As String = GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("DATABASETABLE") + 1).Text.Trim()
                     View_RecordGridDetail(GrdItem, _DataTableGrid, "SINGLE", _ActivatedColName, dbTable, False)
-                    'View_RecordGridDetail(GrdItem, _DataTableGrid, "SINGLE", _ActivatedColName)
                 End If
             End If
         ElseIf _ActivatedColName = "SPACERSTRING" Then
             GrdItem.ActiveCell.Text = GrdItem.ActiveCell.Text.ToUpper()
-            'ElseIf _ActivatedColName = "MASKING" Then
         ElseIf _ActivatedColName = "TABELEMENTS" Then
             If e.KeyCode = Keys.Enter Then
                 UpdateTabElements(GrdItem.ActiveCell.Row)
@@ -2120,13 +1944,10 @@ Public Class MainFrmDesigner
                 Exit Sub
             End If
             Dim tabNames As New List(Of String)
-            'Dim tabNumbers As New List(Of String)
             For i As Integer = 1 To tabCount
                 tabNames.Add("Tab" & i)
-                'tabNumbers.Add(i.ToString())
             Next
             GrdItem.Cell(RowNo, tabNameCol).Text = String.Join(",", tabNames)
-            'GrdItem.Cell(RowNo, tabCountNoCol).Text = String.Join(",", tabNumbers)
         Catch ex As Exception
             MessageBox.Show("TabElements update error : " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
@@ -2153,18 +1974,6 @@ Public Class MainFrmDesigner
                     Delete_Row(Grid1, Detail_DataTableGrid)
                     Call Fill_Sr_No_Item(Grid1, Detail_DataTableGrid)
             End Select
-            'ElseIf e.KeyCode = Keys.Escape Then
-            '    If MsgBox("Do You Want To Close(Y/N)", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, "Close ?") = MsgBoxResult.Yes Then
-            '        Me.Close()
-            '        Me.Dispose(True)
-            '    Else
-            '        'Txt_FormId.Focus()
-            '        txtfrmtype.Focus()
-            '        _ClearTex()
-            '        Call Ctrl_Visible_True(Me.Controls)
-            '        Clear_Grid(GrdItem, 2)
-            '        Clear_Grid(Grid1, 2)
-            '    End If
         ElseIf e.KeyCode = Keys.F1 Then
             Select Case _STRTRNOBJECT
                 Case "GRDITEM"
@@ -2239,10 +2048,8 @@ Public Class MainFrmDesigner
         Clear_Grid(Grid1, 2)
         Dim View_Filter_Condition = ""
         If Ctl_ImpformId.Text <> "" Then
-            'View_Filter_Condition = " AND  FormId=" & Ctl_ImpformId.Text & " and FormType='" & txtfrmtype.Text & "' "
             View_Filter_Condition = " AND  FormId=" & Ctl_ImpformId.Text & " "
         ElseIf Txt_FormId.Text <> "" Then
-            'View_Filter_Condition = " AND  FormId=" & Txt_FormId.Text & " and FormType='" & txtfrmtype.Text & "' "
             View_Filter_Condition = " AND  FormId=" & Txt_FormId.Text & " "
         End If
         _strQuery = New StringBuilder
@@ -2318,7 +2125,6 @@ Public Class MainFrmDesigner
         Dim View_Filter_Condition = ""
         If _Bookcode <> "" Then
             View_Filter_Condition = " AND  FormId=" & Txt_FormId.Text & " And " & _DatabaseTableNameItem & ".BookCode in ('" & _Bookcode & "') and FormType='" & txtfrmtype.Text & "'"
-            'View_Filter_Condition = " AND  FormId=" & Txt_FormId.Text & " and " & _DatabaseTableNameItem & ".BookCode in " & _Bookcode & " and FormType='" & txtfrmtype.Text & "'"
         Else
             View_Filter_Condition = " AND  FormId=" & Txt_FormId.Text & " and FormType='" & txtfrmtype.Text & "' "
         End If
@@ -2420,18 +2226,8 @@ Public Class MainFrmDesigner
 
     Private Sub Txt_FormId_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_FormId.KeyDown
         If e.KeyCode = Keys.Enter Then
-            'If _FORMMODE = "EDIT" AndAlso Txt_FormId.Text.Trim > "" AndAlso txtfrmtype.Text.Trim = "ENTRY FORM" Then
             If _FORMMODE = "EDIT" Then
                 Dim _Tmptbla As New DataTable
-                '_Tmptbla = _checkForm()
-                'If _Tmptbla.Rows.Count > 0 Then
-                '    'Ctl_BookName.Focus()
-                '    'Ctl_BookName.Select()
-                'Else
-                '    MsgBox("Record Not Found")
-                '    'Txt_FormId.Focus()
-                '    txtfrmtype.Focus()
-                'End If
                 FORM_SELECTION_FORM_NAME()
                 If MULTY_SELECTION_COLOUM_3_DATA <> "" Then
                     txtFormName.Text = MULTY_SELECTION_COLOUM_2_DATA
@@ -2492,21 +2288,14 @@ Public Class MainFrmDesigner
                 MULTY_SELECTION_COLOUM_1_DATA = ""
                 MULTY_SELECTION_COLOUM_2_DATA = ""
                 MULTY_SELECTION_COLOUM_3_DATA = ""
-                'Party_selection.dgw.Rows.Add("Value 1", "Value 2", "Value3")
-
-                'Party_selection.dgw.AllowUserToAddRows = True
-                'Party_selection.dgw.Rows.Add()
                 MsgBox("Record Not Found.", MsgBoxStyle.Information, "Soft-Tex PRO")
                 SendKeys.Send("{UP}")
                 Party_selection.Close()
                 Party_selection.Dispose()
                 Exit Sub
             End If
-
             Dim row As DataGridViewRow = Party_selection.dgw.Rows(0)
             row.Height = 30
-
-
             Party_selection.dgw.ClearSelection()
             If Party_selection.txtSearch.Text <> "" Then
                 Dim s As String = Party_selection.txtSearch.Text
@@ -2523,7 +2312,6 @@ Public Class MainFrmDesigner
                     End If
                 Next
             End If
-
             If Party_selection.txtSearch.Text = Party_selection.Label2.Text Then
             Else
                 Party_selection.txtSearch.Text = ""
@@ -2539,7 +2327,6 @@ Public Class MainFrmDesigner
             End If
             Party_selection.Owner = Main_MDI_Frm
             Party_selection.StartPosition = FormStartPosition.CenterParent
-
             Party_selection.dgw.Focus()
             Party_selection.ShowDialog()
             Party_selection.Close()
@@ -2583,7 +2370,6 @@ Public Class MainFrmDesigner
             txtfrmtype.Text = "MASTER FORM"
             Txt_mainFormSize.Text = 660
             TxtMainFormSizeY.Text = 1028
-            'txtfrmtype.Focus()
             Dim Str_Qry As String = EntryData_Invoice_Entry_txtBookName_Validated()
             Dim TblTmp As New DataTable
             Dim Last_Entry_No As Integer = 1
@@ -2612,9 +2398,6 @@ Public Class MainFrmDesigner
         If DefaltSoftTable.Rows.Count > 0 Then
             Last_Entry_No = Val(DefaltSoftTable.Rows(0).Item("FormID"))
         End If
-        'Txt_FormId.Text = Last_Entry_No
-        'txtfrmtype.Text = "MASTER FORM"
-        'txtfrmtype.Focus()
         Txt_FormId.Focus()
         Call Ctrl_Visible_True(Me.Controls)
         UC_Buttons1._ButtonEnableDisable(_FORMMODE)
@@ -3277,16 +3060,10 @@ Public Class MainFrmDesigner
                 ElseIf txtfrmtype.Text.Trim = "MASTER FORM" AndAlso Txt_FormId.Text.Trim > "" Then
                     Ctl_BookName.Text = ""
                     LoadFormDesign()
-                    'ElseIf txtfrmtype.Text.Trim = "REPORT" AndAlso Txt_FormId.Text.Trim > "" Then
-                    '    Ctl_BookName.Text = ""
-                    '    LoadFormDesign()
                 Else
                     If txtfrmtype.Text.Trim = "MASTER FORM" AndAlso Txt_FormId.Text.Trim > "" Then
                         Ctl_BookName.Text = ""
                         LoadFormDesign()
-                        'ElseIf txtfrmtype.Text.Trim = "REPORT" AndAlso Txt_FormId.Text.Trim > "" Then
-                        '    Ctl_BookName.Text = ""
-                        '    LoadFormDesign()
                     Else
                         BOOK_CATGER = ""
                         BOOK_BHEWAR = "BOOKMODIFY"
@@ -3411,7 +3188,6 @@ Public Class MainFrmDesigner
     Private Sub txtfrmtype_KeyDown(sender As Object, e As KeyEventArgs) Handles txtfrmtype.KeyDown
         If e.KeyCode = Keys.Enter Then
             If _FORMMODE = "ADD" AndAlso Not {"ENTRY FORM", "REPORT"}.Contains(txtfrmtype.Text.Trim().ToUpper()) Then
-                'If _FORMMODE = "ADD" Then
                 _FrmLoad = False
                 Dim Str_Qry As String = EntryData_Invoice_Entry_txtBookName_Validated()
                 Dim TblTmp As New DataTable
@@ -3423,8 +3199,6 @@ Public Class MainFrmDesigner
                     Last_Entry_No = Val(DefaltSoftTable.Rows(0).Item("FormID")) + 1
                 End If
                 Txt_FormId.Text = Last_Entry_No
-                'Txt_FormId.Focus()
-                'Txt_FormId.Select()
                 Ctl_BookName.Focus()
                 Ctl_Managebybook.Visible = False
             End If
@@ -3433,10 +3207,8 @@ Public Class MainFrmDesigner
                         Dim _Tmptbla As New DataTable
                         _Tmptbla = _checkForm()
                         If _Tmptbla.Rows.Count > 0 Then
-                            'Ctl_BookName.Focus()
-                            'Ctl_BookName.Select()
-                            Ctl_Managebybook.Visible = False
-                        Else
+                        Ctl_Managebybook.Visible = False
+                    Else
                             MsgBox("Record Not Found " & txtfrmtype.Text)
                             txtfrmtype.Focus()
                             Ctl_Managebybook.Visible = False

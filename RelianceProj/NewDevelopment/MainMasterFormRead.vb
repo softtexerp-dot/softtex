@@ -194,7 +194,6 @@ Public Class MainMasterFormRead
         UC_Buttons1._ButtonEnableDisable("LOAD")
         UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
     End Sub
-
     Private Sub UC_Buttons1_CloseClick()
         If _FORMMODE = "" Then
             Me.Close()
@@ -619,6 +618,8 @@ Public Class MainMasterFormRead
             End If
         Next
         MsgBox("Records Successfully Saved", MsgBoxStyle.Information + MsgBoxStyle.OkOnly, "Soft-Tex PRO")
+        ObjCls_General.Blank_Object(Me)
+        Ctrl_Visible_Falseform(Me.Controls)
         For Each dr As DataRow In _MainColumTbl.Select("Columntype='Grid'")
             Dim gridname As String = dr("CntrlName").ToString().Trim()
             Dim grd As FlexCell.Grid = TryCast(Me.Controls.Find(gridname, True).FirstOrDefault(), FlexCell.Grid)
@@ -637,9 +638,7 @@ Public Class MainMasterFormRead
                     _GridColmTotal(grd, _DataTableGrid5)
             End Select
         Next
-        ObjCls_General.Blank_Object(Me)
         _FORMMODE = ""
-        Ctrl_Visible_Falseform(Me.Controls)
     End Sub
 
     Private Sub SetGridLastCode(ByVal gridTable As DataTable, ByVal lastCode As String)
@@ -1079,7 +1078,7 @@ Public Class MainMasterFormRead
             ObjCls_General.CreateDataTable(tblFormValues, gridColumns.ToString(), "YES")
             BtnUpdatepos.Enabled = True
             btnmovecontrol.Enabled = True
-            'Initialize EDIT / DELETE
+            'Initialize EDIT/DELETE
             InitializeFormMode()
         Catch ex As Exception
             MsgBox(ex.ToString(), MsgBoxStyle.Critical, "Soft-Tex PRO")
