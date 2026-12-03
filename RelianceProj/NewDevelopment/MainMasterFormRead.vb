@@ -1061,7 +1061,9 @@ Public Class MainMasterFormRead
                 'Create Controls
                 Select Case colType.ToUpper()
                     Case "TEXTBOX"
-                        CreateTextBoxControl(dr, name, colName, x, y, w, h, tabIndex, visible, readOnlyValue, targetTab)
+                        If visible Then
+                            CreateTextBoxControl(dr, name, colName, x, y, w, h, tabIndex, visible, readOnlyValue, targetTab)
+                        End If
                     Case "IMGADD"
                         CreateImageButton(name, header, colName, x, y, targetTab, True)
                     Case "IMGVIEW"

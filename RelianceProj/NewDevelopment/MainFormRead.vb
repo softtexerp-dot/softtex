@@ -2014,6 +2014,23 @@ Public Class MainFormRead
                 End If
             End If
         End If
+        If e.KeyCode = Keys.Enter Then
+            Dim cmb As System.Windows.Forms.ComboBox = DirectCast(sender, System.Windows.Forms.ComboBox)
+            Dim spacerValue As String = cmb.Text.Trim()
+            If spacerValue.Equals("YES", StringComparison.OrdinalIgnoreCase) Then
+                e.Handled = True
+                e.SuppressKeyPress = True
+                If _UseChallanForm Is Nothing OrElse _UseChallanForm.IsDisposed Then
+                    _UseChallanForm = New UseChallanview()
+                End If
+                UseChallanview.ParentForm = Me
+                If Not _UseChallanForm.Visible Then
+                    UseChallanview.Show()
+                Else
+                    _UseChallanForm.Activate()
+                End If
+            End If
+        End If
     End Sub
 
 #End Region
