@@ -1,4 +1,5 @@
 ﻿Imports System.Text
+Imports DevExpress.PivotGrid.PivotTable
 Imports DevExpress.XtraEditors
 Imports DevExpress.XtraEditors.TextEditController.Win32
 Public Class MainMasterFormRead
@@ -156,6 +157,7 @@ Public Class MainMasterFormRead
                 End If
                 LASTCODE = _SELECTEDCOMPANYCODE & "-" & CurrentBackNumber.ToString().PadLeft(9, "0")
                 _KeyFieldValue = LASTCODE
+                'Dim tblTmp1 As DataTable = Alter_Form(_KeyFieldValue)
                 Dim tblTmp1 As DataTable = Alter_Form()
             End If
         End If
@@ -179,6 +181,7 @@ Public Class MainMasterFormRead
                 CurrentBackNumber += 1
                 LASTCODE = _SELECTEDCOMPANYCODE & "-" & CurrentBackNumber.ToString().PadLeft(9, "0")
                 _KeyFieldValue = LASTCODE
+                'Dim tblTmp1 As DataTable = Alter_Form(_KeyFieldValue)
                 Dim tblTmp1 As DataTable = Alter_Form()
             End If
         End If
@@ -220,12 +223,14 @@ Public Class MainMasterFormRead
         _FORMMODE = "REPORTS"
         UC_Buttons1._ButtonEnableDisable(_FORMMODE)
     End Sub
+    'Private Function Alter_Form(ByVal Designcode As String) As DataTable
     Private Function Alter_Form() As DataTable
         _FrmLoad = True
         Dim grd As FlexCell.Grid
         Dim gridname As String = ""
         Dim _strquery As New StringBuilder()
         Dim tblTmp As New DataTable
+        'strQuery = getAlter_Form_Query(Designcode)
         strQuery = getAlter_Form_Query()
         sqL = strQuery.ToString()
         sql_connect_slect()
@@ -871,6 +876,7 @@ Public Class MainMasterFormRead
             lblTotalText.Visible = False
         End If
     End Sub
+    'Private Function getAlter_Form_Query(ByVal Designcode As String) As String
     Private Function getAlter_Form_Query() As String
         Dim leftJoin As New StringBuilder()
         Dim joinHeader As New StringBuilder()
@@ -919,6 +925,7 @@ Public Class MainMasterFormRead
                 .Append(_KeyFieldName)
                 .Append(" = '")
                 .Append(_KeyFieldValue.Replace("'", "''"))
+                '.Append(Designcode.Replace("'", "''"))
                 .Append("' ")
                 .Append(" ORDER BY A.ID DESC")
             End With
@@ -1378,6 +1385,7 @@ Public Class MainMasterFormRead
             Dim formType As String = _MainColumTbl.Rows(0)("FormType").ToString().Trim()
             FormNameValue = _MainColumTbl.Rows(0)("Formname").ToString().Trim()
             If formType = "MASTER FORM" Then
+                Dim DesignCode As String = GetSelectedDesignCode()
                 strQuery = GetMaxCode()
                 sqL = strQuery
                 sql_connect_slect()
@@ -1389,8 +1397,13 @@ Public Class MainMasterFormRead
                     CurrentBackNumber = 1
                 End If
                 lastCode = _SELECTEDCOMPANYCODE & "-" & lastCode.PadLeft(9, "0")
-                _KeyFieldValue = lastCode
+                '_KeyFieldValue = lastCode
+
+                _KeyFieldValue = DesignCode
                 Dim tblTmp1 As DataTable = Alter_Form()
+                'If DesignCode <> "" Then
+                '    Dim tblTmp1 As DataTable = Alter_Form(DesignCode)
+                'End If
             End If
         ElseIf _FORMMODE = "DELETE" Then
             If MsgBox("Do You Want To Delete (Y/N)", MsgBoxStyle.YesNo Or MsgBoxStyle.DefaultButton2, "Delete ?") = MsgBoxResult.Yes Then
@@ -1398,6 +1411,20 @@ Public Class MainMasterFormRead
             End If
         End If
     End Sub
+
+    Private Function GetSelectedDesignCode() As String
+        Dim _LoadQuery = NewSelectionList.SINGLE_DESIGN_SELECTION("")
+        Dim DesignCode As String = ""
+        Dim selected1 = SingleAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "SINGLE")
+        If selected1 IsNot Nothing Then
+            If selected1.ContainsKey("DesignName") AndAlso selected1.ContainsKey("ACCOUNTCODE") Then
+                Dim designname As String = selected1("DesignName").ToString()
+                DesignCode = selected1("ACCOUNTCODE").ToString()
+            End If
+        End If
+        Return DesignCode
+    End Function
+
 #End Region
 #Region "Old Region"
     '    Private Sub View_Record()
@@ -2809,6 +2836,11 @@ Public Class MainMasterFormRead
                 CurrentBackNumber = 1
             End If
             Dim tblTmp1 As DataTable = Alter_Form()
+            'Dim DesignCode As String = GetSelectedDesignCode()
+            'Dim tblTmp1 As New DataTable
+            'If DesignCode <> "" Then
+            '    tblTmp1 = Alter_Form(DesignCode)
+            'End If
             tmptbl = _GetFormQuery(FormNameValue, "VIEW")
             If tmptbl.Rows.Count > 0 Then
                 'LoadViewData(tmptbl)
