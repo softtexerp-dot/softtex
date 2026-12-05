@@ -51,7 +51,8 @@ Module GetMasterDataJoinInMaster
             "LOOMNO MASTER",
             "SALESMAN MASTER",
             "TRANSPORT MASTER",
-            "BOOK MASTER"
+            "BOOK MASTER",
+            "BRAND MASTER"
         }
             Return result
         End If
@@ -141,6 +142,9 @@ Module GetMasterDataJoinInMaster
         ElseIf _SelectionMastrName = "BOOK MASTER" Then
             result.JoinHeader = ",Z3.BOOKNAME as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstBook as Z3 ON A." & _OppositCode & " = Z3.BookCode"
+        ElseIf _SelectionMastrName = "BRAND MASTER" Then
+            result.JoinHeader = ",Z4.TYPE_NAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstStoreItemType as Z4 ON A." & _OppositCode & " = Z4.TYPE_ID"
         End If
         Return result
     End Function
@@ -512,6 +516,19 @@ Module GetMasterDataJoinInMaster
                         End If
                     Next
                 End If
+            Case "BRAND MASTER"
+                Dim _LoadQuery = NewSelectionList.MstStoreItemType("")
+                Dim SelectedaccountCode As New List(Of String)
+                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Company") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Company").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
         End Select
     End Sub
     Public Sub AddToMasterList(name As String, code As String, masterName As String)
@@ -753,6 +770,14 @@ Module GetMasterDataJoinInMaster
                             Dim maxEntryTextBox As TextBox = TryCast(_MaxEntrytxt, TextBox)
                             currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
                         End If
+                    End If
+                End If
+            Case "BRAND MASTER"
+                Dim _LoadQuery = NewSelectionList.MstStoreItemType("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Company") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Company").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
                     End If
                 End If
         End Select

@@ -95,7 +95,7 @@ Public Class MainMasterFormRead
     End Sub
 
     Private Sub SamplerRateContract_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
-        UC_Buttons1.HideButtons("BtnPrint", "BtnReports")
+        UC_Buttons1.HideButtons("BtnPrint", "BtnReports", "BtnBack", "BtnNext")
     End Sub
 #Region "Button Click"
     Private Sub UC_Buttons1_AddClick()
@@ -127,13 +127,8 @@ Public Class MainMasterFormRead
         Call Ctrl_Visible_TrueForm(Me.Controls)
         UC_Buttons1._ButtonEnableDisable(_FORMMODE)
         If _FORMMODE = "DELETE" Then
-            If MsgBox("Do You Want To Delete (Y/N)",
-                  MsgBoxStyle.YesNo Or MsgBoxStyle.DefaultButton2,
-                  "Delete ?") = MsgBoxResult.Yes Then
-                Call Delete_Entry()
-            End If
-            ObjCls_General.Blank_Object(Me)
-            Ctrl_Visible_Falseform(Me.Controls)
+            Call Ctrl_Visible_TrueForm(Me.Controls)
+            _LoadDefaultData()
         End If
         Change_Grid_Data = True
         UC_Buttons1._ButtonEnableDisable("LOAD")
@@ -181,7 +176,6 @@ Public Class MainMasterFormRead
                 CurrentBackNumber += 1
                 LASTCODE = _SELECTEDCOMPANYCODE & "-" & CurrentBackNumber.ToString().PadLeft(9, "0")
                 _KeyFieldValue = LASTCODE
-                'Dim tblTmp1 As DataTable = Alter_Form(_KeyFieldValue)
                 Dim tblTmp1 As DataTable = Alter_Form()
             End If
         End If
@@ -949,7 +943,8 @@ Public Class MainMasterFormRead
         End If
         _FrmLoad = False
     End Sub
-    Private Sub Delete_Entry()
+
+    Private Sub Delete_Entry(ByVal DesignCode As String)
         _FrmLoad = True
         _strQuery = New StringBuilder
         Dim LASTCODE As String = ""
@@ -957,19 +952,11 @@ Public Class MainMasterFormRead
         If _MainColumTbl.Rows.Count > 0 Then
             formType = _MainColumTbl.Rows(0)("FormType").ToString().Trim()
         End If
+        If String.IsNullOrWhiteSpace(DesignCode) Then Return
+        _KeyFieldValue = DesignCode
         If formType = "MASTER FORM" Then
-            strQuery = GetMaxCode()
-            sqL = strQuery
-            sql_connect_slect()
-            If DefaltSoftTable.Rows.Count > 0 Then
-                LASTCODE = Val(DefaltSoftTable.Rows(0).Item(0))
-            Else
-                LASTCODE = "1"
-            End If
-            LASTCODE = _SELECTEDCOMPANYCODE & "-" & LASTCODE.PadLeft(9, "0")
-            _KeyFieldValue = LASTCODE
-            If _KeyFieldName <> "" Then
-                tblFormValues.Rows(0)(_KeyFieldName) = LASTCODE
+            If _KeyFieldName <> "" AndAlso tblFormValues IsNot Nothing AndAlso tblFormValues.Rows.Count > 0 Then
+                tblFormValues.Rows(0)(_KeyFieldName) = DesignCode
             End If
         End If
         Try
@@ -977,13 +964,14 @@ Public Class MainMasterFormRead
             sqL = strQuery.ToString
             sql_connect_slect()
             MsgBox("Entry Successfully Deleted")
+            ObjCls_General.Blank_Object(Me)
+            Ctrl_Visible_Falseform(Me.Controls)
         Catch ex As Exception
 
             MsgBox("Error While Delete Entry")
         Finally
             cmd = Nothing
         End Try
-
         _FrmLoad = False
     End Sub
 #End Region
@@ -1380,12 +1368,14 @@ Public Class MainMasterFormRead
         SetMouseEvents(chk)
     End Sub
     Private Sub InitializeFormMode()
-        If _FORMMODE = "EDIT" Then
+        If _FORMMODE = "EDIT" OrElse _FORMMODE = "DELETE" Then
             If _MainColumTbl Is Nothing OrElse _MainColumTbl.Rows.Count = 0 Then Return
             Dim formType As String = _MainColumTbl.Rows(0)("FormType").ToString().Trim()
             FormNameValue = _MainColumTbl.Rows(0)("Formname").ToString().Trim()
+            Dim DesignCode As String = ""
             If formType = "MASTER FORM" Then
-                Dim DesignCode As String = GetSelectedDesignCode()
+                DesignCode = GetSelectedDesignCode(_TblName)
+                If String.IsNullOrWhiteSpace(DesignCode) Then Return
                 strQuery = GetMaxCode()
                 sqL = strQuery
                 sql_connect_slect()
@@ -1397,31 +1387,32 @@ Public Class MainMasterFormRead
                     CurrentBackNumber = 1
                 End If
                 lastCode = _SELECTEDCOMPANYCODE & "-" & lastCode.PadLeft(9, "0")
-                '_KeyFieldValue = lastCode
-
                 _KeyFieldValue = DesignCode
                 Dim tblTmp1 As DataTable = Alter_Form()
-                'If DesignCode <> "" Then
-                '    Dim tblTmp1 As DataTable = Alter_Form(DesignCode)
-                'End If
             End If
-        ElseIf _FORMMODE = "DELETE" Then
-            If MsgBox("Do You Want To Delete (Y/N)", MsgBoxStyle.YesNo Or MsgBoxStyle.DefaultButton2, "Delete ?") = MsgBoxResult.Yes Then
-                'Call Delete_Entry()
+            If _FORMMODE = "DELETE" Then
+                If MsgBox("Do You Want To Delete (Y/N)", MsgBoxStyle.YesNo Or MsgBoxStyle.DefaultButton2, "Delete ?") = MsgBoxResult.Yes Then
+                    Call Delete_Entry(DesignCode)
+                End If
             End If
         End If
     End Sub
-
-    Private Function GetSelectedDesignCode() As String
-        Dim _LoadQuery = NewSelectionList.SINGLE_DESIGN_SELECTION("")
+    Private Function GetSelectedDesignCode(ByVal tblName As String) As String
         Dim DesignCode As String = ""
-        Dim selected1 = SingleAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "SINGLE")
-        If selected1 IsNot Nothing Then
-            If selected1.ContainsKey("DesignName") AndAlso selected1.ContainsKey("ACCOUNTCODE") Then
-                Dim designname As String = selected1("DesignName").ToString()
+        Try
+            ' Dynamic Selection Query
+            Dim _LoadQuery As String =
+            NewSelectionList.GetDynamicSelectionQuery(tblName, "")
+            If String.IsNullOrWhiteSpace(_LoadQuery) Then
+                Return ""
+            End If
+            Dim selected1 = SingleAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "SINGLE")
+            If selected1 IsNot Nothing AndAlso selected1.ContainsKey("ACCOUNTCODE") Then
                 DesignCode = selected1("ACCOUNTCODE").ToString()
             End If
-        End If
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
         Return DesignCode
     End Function
 
@@ -2836,11 +2827,6 @@ Public Class MainMasterFormRead
                 CurrentBackNumber = 1
             End If
             Dim tblTmp1 As DataTable = Alter_Form()
-            'Dim DesignCode As String = GetSelectedDesignCode()
-            'Dim tblTmp1 As New DataTable
-            'If DesignCode <> "" Then
-            '    tblTmp1 = Alter_Form(DesignCode)
-            'End If
             tmptbl = _GetFormQuery(FormNameValue, "VIEW")
             If tmptbl.Rows.Count > 0 Then
                 'LoadViewData(tmptbl)

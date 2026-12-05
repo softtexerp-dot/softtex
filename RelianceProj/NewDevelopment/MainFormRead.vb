@@ -142,10 +142,74 @@ Public Class MainFormRead
             End If
             ApplyGridFormula(grd, gridDt)
             CalculateDynamicColumnTotal(grd, gridDt, tmptbl)
+            SetGridSpacerTypeColumns(grd, gridName)
         Next
         Ctrl_Visible_Falseform(Me.Controls)
         _FrmLoad = False
         UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
+    End Sub
+    Private Sub SetGridSpacerTypeColumns(ByVal grd As FlexCell.Grid, ByVal gridName As String)
+        Try
+            If grd Is Nothing Then Exit Sub
+            Dim gridRows() As DataRow = _MainColumTbl.Select("InputType='SpacerType'", "OrderNo")
+            If gridRows.Length = 0 Then Exit Sub
+            Dim dt As DataTable = Nothing
+            Select Case gridName.ToUpper()
+                Case "GRID1"
+                    dt = _DataTableGrid1
+                Case "GRID2"
+                    dt = _DataTableGrid2
+                Case "GRID3"
+                    dt = _DataTableGrid3
+                Case "GRID4"
+                    dt = _DataTableGrid4
+                Case "GRID5"
+                    dt = _DataTableGrid5
+            End Select
+            If dt Is Nothing Then Exit Sub
+            For Each dr As DataRow In gridRows
+                Dim columnName As String = ""
+                If _MainColumTbl.Columns.Contains("DataBaseColumn") Then
+                    columnName = dr("DataBaseColumn").ToString().Trim()
+                End If
+                If String.IsNullOrWhiteSpace(columnName) Then
+                    Continue For
+                End If
+                If Not dt.Columns.Contains(columnName) Then
+                    Continue For
+                End If
+                Dim dataColumnIndex As Integer = dt.Columns.IndexOf(columnName)
+                If dataColumnIndex < 0 Then
+                    Continue For
+                End If
+                Dim flexColumnIndex As Integer = dataColumnIndex + 1
+                Dim spacerString As String = ""
+                If _MainColumTbl.Columns.Contains("SpacerString") Then
+                    If Not IsDBNull(dr("SpacerString")) Then
+                        spacerString =
+                        dr("SpacerString").ToString().Trim()
+                    End If
+                End If
+                If String.IsNullOrWhiteSpace(spacerString) Then
+                    Continue For
+                End If
+                Dim spacerItems As New List(Of String)
+                For Each item As String In spacerString.Split(","c)
+                    If Not String.IsNullOrWhiteSpace(item) Then
+                        spacerItems.Add(item.Trim())
+                    End If
+                Next
+                If spacerItems.Count = 0 Then
+                    Continue For
+                End If
+                For rowIndex As Integer = 1 To grd.Rows - 1
+                    Dim spacerIndex As Integer = (rowIndex - 1) Mod spacerItems.Count
+                    grd.Cell(rowIndex, flexColumnIndex).Text = spacerItems(spacerIndex)
+                Next
+            Next
+        Catch ex As Exception
+            MsgBox("SetGridSpacerTypeColumns Error : " & ex.Message, MsgBoxStyle.Exclamation, "Soft-Tex PRO")
+        End Try
     End Sub
     Private Sub CreateButtonsControl()
         UC_Buttons1 = New UC_Buttons()
@@ -2321,30 +2385,35 @@ Public Class MainFormRead
             End If
             GenerateTable(_DataTableGrid1, grd, _Grid1ColNames)
             GridFormatting(_DataTableGrid1, grd)
+            SetGridSpacerTypeColumns(grd, gridName)
         ElseIf gridName = "Grid2" Then
             If _Grid2ColNames Is Nothing OrElse _Grid2ColNames.Length = 0 Then
                 MsgBox("Column design is not available for '" & gridName & "'. Please configure the grid columns and try again.", "Grid Design Required", MessageBoxButtons.OK)
             End If
             GenerateTable(_DataTableGrid2, grd, _Grid2ColNames)
             GridFormatting(_DataTableGrid2, grd)
+            SetGridSpacerTypeColumns(grd, gridName)
         ElseIf gridName = "Grid3" Then
             If _Grid3ColNames Is Nothing OrElse _Grid3ColNames.Length = 0 Then
                 MsgBox("Column design is not available for '" & gridName & "'. Please configure the grid columns and try again.", "Grid Design Required", MessageBoxButtons.OK)
             End If
             GenerateTable(_DataTableGrid3, grd, _Grid3ColNames)
             GridFormatting(_DataTableGrid3, grd)
+            SetGridSpacerTypeColumns(grd, gridName)
         ElseIf gridName = "Grid4" Then
             If _Grid4ColNames Is Nothing OrElse _Grid4ColNames.Length = 0 Then
                 MsgBox("Column design is not available for '" & gridName & "'. Please configure the grid columns and try again.", "Grid Design Required", MessageBoxButtons.OK)
             End If
             GenerateTable(_DataTableGrid4, grd, _Grid4ColNames)
             GridFormatting(_DataTableGrid4, grd)
+            SetGridSpacerTypeColumns(grd, gridName)
         ElseIf gridName = "Grid5" Then
             If _Grid5ColNames Is Nothing OrElse _Grid5ColNames.Length = 0 Then
                 MsgBox("Column design is not available for '" & gridName & "'. Please configure the grid columns and try again.", "Grid Design Required", MessageBoxButtons.OK)
             End If
             GenerateTable(_DataTableGrid5, grd, _Grid5ColNames)
             GridFormatting(_DataTableGrid5, grd)
+            SetGridSpacerTypeColumns(grd, gridName)
         End If
         ApplyGridFormula(grd, gridTable)
         CalculateDynamicColumnTotal(grd, gridTable, tmptbl)
@@ -2565,6 +2634,28 @@ Public Class MainFormRead
     Private Sub Control_KeyDown(sender As Object, e As KeyEventArgs)
         Dim ctrl As Control = TryCast(sender, Control)
         If ctrl Is Nothing Then Exit Sub
+        If TypeOf ctrl Is FlexCell.Grid Then
+            Dim grd As FlexCell.Grid = DirectCast(ctrl, FlexCell.Grid)
+            ' SPACE KEY - SpacerType YES / NO
+            If e.KeyCode = Keys.Space Then
+                Dim rowIndex As Integer = grd.ActiveCell.Row
+                Dim colIndex As Integer = grd.ActiveCell.Col
+                If rowIndex <= 0 OrElse colIndex <= 0 Then Exit Sub
+                Dim columnName As String = grd.Cell(0, colIndex).Tag.ToString().Trim()
+                Dim spacerRow() As DataRow = _MainColumTbl.Select("InputType='SpacerType' AND DataBaseColumn='" & columnName.Replace("'", "''") & "'")
+                If spacerRow.Length > 0 Then
+                    e.Handled = True
+                    e.SuppressKeyPress = True
+                    Dim currentValue As String = grd.Cell(rowIndex, colIndex).Text.Trim()
+                    If currentValue.Equals("YES", StringComparison.OrdinalIgnoreCase) Then
+                        grd.Cell(rowIndex, colIndex).Text = "NO"
+                    Else
+                        grd.Cell(rowIndex, colIndex).Text = "YES"
+                    End If
+                    Exit Sub
+                End If
+            End If
+        End If
         If e.KeyCode = Keys.Enter Then
             e.SuppressKeyPress = True
             If TypeOf ctrl Is FlexCell.Grid Then
@@ -2772,8 +2863,10 @@ Public Class MainFormRead
             Dim masterName As String = dr("MASTERLIST").ToString()
             Dim ctrlNameStr As String = dr("CntrlName").ToString().Trim()
             Dim ctrl As Control = Me.Controls.Find(ctrlNameStr, True).FirstOrDefault()
-            Dim BOOKBEHAVIOUR As String = String.Join(",", _BookBehaviour.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
-            Dim bookCategory As String = String.Join(",", _Bookcategory.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
+            'Dim BOOKBEHAVIOUR As String = String.Join(",", _BookBehaviour.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
+            'Dim bookCategory As String = String.Join(",", _Bookcategory.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
+            Dim BOOKBEHAVIOUR As String = If(_BookBehaviour Is Nothing OrElse _BookBehaviour.Count = 0 OrElse _BookBehaviour.All(Function(x) String.IsNullOrWhiteSpace(x)), "''", String.Join(",", _BookBehaviour.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'")))
+            Dim bookCategory As String = If(_Bookcategory Is Nothing OrElse _Bookcategory.Count = 0 OrElse _Bookcategory.All(Function(x) String.IsNullOrWhiteSpace(x)), "''", String.Join(",", _Bookcategory.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'")))
             Dim _BookMasterFilter As String = " and A.BOOKCATEGORY IN (" & bookCategory & ")  AND BEHAVIOUR IN(" & BOOKBEHAVIOUR & ") "
             If offmastercode <> "" Then
                 HandleMasterSelection(masterName, ctrlmasterName, offmastercode, ctrl, ActivetextName, "SINGLE", _BookMasterFilter, _MainColumTbl, _FORMMODE, _MaxEntrytxt, Me)

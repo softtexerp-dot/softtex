@@ -1036,6 +1036,91 @@ Public Class NewSelectionListQuery
         End Try
         Return _strQuery.ToString
     End Function
+
+    Public Function GetDynamicSelectionQuery(ByVal tblName As String, Optional ByVal FilterString As String = "") As String
+        Try
+            Select Case tblName.Trim().ToUpper()
+            ' Account Master
+                Case "MSTMASTERACCOUNT"
+                    Return MstMasterAccount_Select(FilterString)
+                Case "MST_Acof_Supply".ToUpper()
+                    Return SINGLE_ACC_OF_SELECTION(FilterString)
+                Case "MSTTRANSPORT"
+                    Return SINGLE_TRANSPORT_SELECTION(FilterString)
+                Case "MSTSALESMAN"
+                    Return Single_SalesMan_Selection(FilterString)
+                Case "MSTINSURANCECOMPANY"
+                    Return SINGLE_INSURANCE_SELECTION(FilterString)
+                Case "MSTPOST"
+                    Return SINGLE_POST_SELECTION(FilterString)
+                Case "MSTEMPLOYEE"
+                    Return SINGLE_Employee_SELECTION(FilterString)
+                Case "MSTGRADER"
+                    Return SINGLE_GRADER_SELECTION(FilterString)
+                Case "MSTREMARK"
+                    Return SINGLE_Remark_SELECTION(FilterString)
+                Case "MSTCUTMASTER"
+                    Return SINGLE_Cut_SELECTION(FilterString)
+                Case "MSTVENDOR"
+                    Return SINGLE_VENDORMASTER_SELECTION(FilterString)
+            ' Fabric Master
+                Case "MST_FABRIC_DESIGN"
+                    Return SINGLE_DESIGN_SELECTION(FilterString)
+                Case "MSTFABRICITEM"
+                    Return MstFabricItem_Select(FilterString)
+                Case "MSTFABRICGROUP"
+                    Return Single_Fabric_Item_Group_Selection(FilterString)
+                Case "MST_FABRIC_SHADE"
+                    Return SINGLE_SHADE_SELECTION(FilterString)
+                Case "MST_SELVEDGE"
+                    Return Single_Selvedge_Selection(FilterString)
+                Case "MSTFABRICITEMGROUP"
+                    Return Single_Fabric_Item_Group_Selection(FilterString)
+            ' Yarn Master
+                Case "MSTYARNTYPE"
+                    Return Single_Yarn_Type_Selection(FilterString)
+                Case "MSTYARNCOUNT"
+                    Return SINGLE_YarnItem_SELECTION(FilterString)
+            ' Store Master
+                Case "MSTSTOREITEM"
+                    Return MstStoreItem_Select(FilterString)
+                Case "MSTSTORESUBITEM"
+                    Return SINGLE_store_Sub_Item_SELECTION(FilterString)
+                Case "MSTSTOREITEMGROUP"
+                    Return Single_Fabric_Item_Group_Selection(FilterString)
+                Case "MSTSTOREITEMTYPE"
+                    Return MstStoreItemType(FilterString)
+                Case "MSTDEPARTMENT"
+                    Return Single_STORE_DEPARTMENT_Selection(FilterString)
+                Case "MSTSIZE"
+                    Return Single_size_Selection(FilterString)
+                Case "MSTCOLOR"
+                    Return Single_Color_Selection(FilterString)
+            ' Other Master
+                Case "MSTCITY"
+                    Return SINGLE_City_SELECTION(FilterString)
+                Case "MSTSTATE"
+                    Return Single_State_Selection(FilterString)
+                Case "MSTGODOWN"
+                    Return Single_Godown_Selection(FilterString)
+                Case "MSTLOOMNO"
+                    Return Single_LoomNo_Selection(FilterString)
+                Case "MSTBOOK"
+                    Return MstBookSelection(FilterString)
+                Case "MSTBOOKCATEGORY"
+                    Return MstBookcategorySelection(FilterString)
+                Case "MSTFINGROUP"
+                    Return Bill_Agent_SELECTION(FilterString)
+                Case "MSTPROCESS"
+                    Return Single_process_Selection(FilterString)
+                Case Else
+                    Return ""
+            End Select
+        Catch ex As Exception
+            MsgBox("Selection Query Error: " & ex.Message)
+            Return ""
+        End Try
+    End Function
 #End Region
 
 #Region "Extra Query"
@@ -1094,4 +1179,5 @@ Public Class NewSelectionListQuery
         Return _StrQuer.ToString
     End Function
 #End Region
+
 End Class
