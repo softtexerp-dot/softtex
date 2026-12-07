@@ -783,7 +783,7 @@ Module GetMasterDataJoinInMaster
         End Select
     End Sub
     Public Sub SetGridValue(ByVal displayValue As String, ByVal codeValue As String, ByVal activeColName As String, ByVal offMasterCode As String, ByVal ctrl As Control)
-            If ctrl IsNot Nothing Then
+        If ctrl IsNot Nothing Then
             If TypeOf ctrl Is TextBox Then
                 Dim txt As TextBox = DirectCast(ctrl, TextBox)
                 txt.Text = displayValue
@@ -799,18 +799,53 @@ Module GetMasterDataJoinInMaster
             ElseIf TypeOf ctrl Is FlexCell.Grid Then
                 Dim grd = DirectCast(ctrl, FlexCell.Grid)
                 If ctrl.Name = "Grid1" Then
+                    If Not _DataTableGrid1.Columns.Contains(offMasterCode) Then
+                        _DataTableGrid1.Columns.Add(offMasterCode, GetType(String))
+                    End If
+                    ' FlexCell Grid में Column Add करें
+                    If _DataTableGrid1.Columns.Count > grd.Cols - 1 Then
+                        grd.Cols = _DataTableGrid1.Columns.Count + 1
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid2" Then
+                    If Not _DataTableGrid2.Columns.Contains(offMasterCode) Then
+                        _DataTableGrid2.Columns.Add(offMasterCode, GetType(String))
+                    End If
+                    ' FlexCell Grid में Column Add करें
+                    If _DataTableGrid2.Columns.Count > grd.Cols - 1 Then
+                        grd.Cols = _DataTableGrid2.Columns.Count + 1
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid2.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid2.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid3" Then
+                    If Not _DataTableGrid3.Columns.Contains(offMasterCode) Then
+                        _DataTableGrid3.Columns.Add(offMasterCode, GetType(String))
+                    End If
+                    ' FlexCell Grid में Column Add करें
+                    If _DataTableGrid3.Columns.Count > grd.Cols - 1 Then
+                        grd.Cols = _DataTableGrid3.Columns.Count + 1
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid3.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid3.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid4" Then
+                    If Not _DataTableGrid4.Columns.Contains(offMasterCode) Then
+                        _DataTableGrid4.Columns.Add(offMasterCode, GetType(String))
+                    End If
+                    ' FlexCell Grid में Column Add करें
+                    If _DataTableGrid4.Columns.Count > grd.Cols - 1 Then
+                        grd.Cols = _DataTableGrid4.Columns.Count + 1
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid4.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid4.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid5" Then
+                    If Not _DataTableGrid5.Columns.Contains(offMasterCode) Then
+                        _DataTableGrid5.Columns.Add(offMasterCode, GetType(String))
+                    End If
+                    ' FlexCell Grid में Column Add करें
+                    If _DataTableGrid5.Columns.Count > grd.Cols - 1 Then
+                        grd.Cols = _DataTableGrid5.Columns.Count + 1
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid5.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid5.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 End If
