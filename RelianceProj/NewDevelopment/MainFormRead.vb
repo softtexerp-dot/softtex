@@ -474,6 +474,7 @@ Public Class MainFormRead
     Private Function getAlter_Form_EntryQuery(ByVal EntryNo As String, ByVal _FilterTableName As String, ByVal FillColumnType As String, ByVal Tmptbl As DataTable, ByRef _bookcode1 As String) As String
         Dim leftJoin As New StringBuilder()
         Dim joinHeader As New StringBuilder()
+        Dim usedAliases As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
         Dim filterCondition As String = ""
         If FillColumnType.Equals("Grid", StringComparison.OrdinalIgnoreCase) Then
             filterCondition = "ColumnType='Grid' AND " & "DataBaseTable='" & _FilterTableName.Replace("'", "''") & "'"
@@ -500,20 +501,47 @@ Public Class MainFormRead
             Dim _DatabaseHeaderName As String = dr("UserText").ToString().Trim()
             Dim _OppositCode As String = dr("OppMasterCode").ToString().Trim()
             Dim _SelectionMastrName As String = dr("MasterList").ToString().Trim()
+            'Dim res = GetAccountMaster(_DatabaseHeaderName, _OppositCode, _SelectionMastrName)
+            'If res IsNot Nothing Then
+            '    If Not String.IsNullOrWhiteSpace(res.LeftJoin) Then
+            '        leftJoin.AppendLine(res.LeftJoin)
+            '    End If
+            '    If Not String.IsNullOrWhiteSpace(res.JoinHeader) Then
+            '        joinHeader.AppendLine(res.JoinHeader)
+            '    End If
+            'End If
+            'If Not String.IsNullOrWhiteSpace(_joinTableName) AndAlso Not String.IsNullOrWhiteSpace(databaseColumn) AndAlso Not String.IsNullOrWhiteSpace(_JoinColumnName) Then
+            '    Dim joinAlias As String = "J_" & _joinTableName.Replace(" ", "_")
+            '    Dim joinText As String = " LEFT JOIN " & _joinTableName & " AS " & joinAlias & " ON A." & databaseColumn & " = " & joinAlias & "." & _JoinColumnName
+            '    If leftJoin.ToString().IndexOf(" AS " & joinAlias & " ", StringComparison.OrdinalIgnoreCase) = -1 Then
+            '        leftJoin.AppendLine(joinText)
+            '    End If
+            'End If
             Dim res = GetAccountMaster(_DatabaseHeaderName, _OppositCode, _SelectionMastrName)
             If res IsNot Nothing Then
-                If Not String.IsNullOrWhiteSpace(res.LeftJoin) Then
-                    leftJoin.AppendLine(res.LeftJoin)
+                Dim masterJoin As String = res.LeftJoin
+                Dim masterHeader As String = res.JoinHeader
+                If Not String.IsNullOrWhiteSpace(masterJoin) Then
+                    Dim aliasMatches = System.Text.RegularExpressions.Regex.Matches(masterJoin, "\bAS\s+([A-Za-z_][A-Za-z0-9_]*)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                    For Each match As System.Text.RegularExpressions.Match In aliasMatches
+                        Dim oldAlias As String = match.Groups(1).Value
+                        Dim newAlias As String = oldAlias
+                        Dim counter As Integer = 2
+                        While usedAliases.Contains(newAlias)
+                            newAlias = oldAlias & "_" & counter
+                            counter += 1
+                        End While
+                        usedAliases.Add(newAlias)
+                        If Not oldAlias.Equals(newAlias, StringComparison.OrdinalIgnoreCase) Then
+                            Dim pattern As String = "\b" & System.Text.RegularExpressions.Regex.Escape(oldAlias) & "\b"
+                            masterJoin = System.Text.RegularExpressions.Regex.Replace(masterJoin, pattern, newAlias, System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                            masterHeader = System.Text.RegularExpressions.Regex.Replace(masterHeader, pattern, newAlias, System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                        End If
+                    Next
+                    leftJoin.AppendLine(masterJoin)
                 End If
-                If Not String.IsNullOrWhiteSpace(res.JoinHeader) Then
-                    joinHeader.AppendLine(res.JoinHeader)
-                End If
-            End If
-            If Not String.IsNullOrWhiteSpace(_joinTableName) AndAlso Not String.IsNullOrWhiteSpace(databaseColumn) AndAlso Not String.IsNullOrWhiteSpace(_JoinColumnName) Then
-                Dim joinAlias As String = "J_" & _joinTableName.Replace(" ", "_")
-                Dim joinText As String = " LEFT JOIN " & _joinTableName & " AS " & joinAlias & " ON A." & databaseColumn & " = " & joinAlias & "." & _JoinColumnName
-                If leftJoin.ToString().IndexOf(" AS " & joinAlias & " ", StringComparison.OrdinalIgnoreCase) = -1 Then
-                    leftJoin.AppendLine(joinText)
+                If Not String.IsNullOrWhiteSpace(masterHeader) Then
+                    joinHeader.AppendLine(masterHeader)
                 End If
             End If
         Next
@@ -723,7 +751,6 @@ Public Class MainFormRead
                         Next
                     End If
                 Next
-                Dim currentMandatoryCol As String = ""
                 For Each dr As DataRow In gridRows
                     Dim columnName As String = dr("DataBaseColumn").ToString().Trim()
                     If Not columnName.StartsWith("NO COLUMN USE", StringComparison.OrdinalIgnoreCase) Then
@@ -1353,6 +1380,7 @@ Public Class MainFormRead
                     Dim txt As New TextBox With {.Name = Name, .Left = leftPos + 130, .Top = topPos, .Width = width, .Height = height, .TabIndex = Tabindex}
                     Dim userTextValue As String = dr("UserText").ToString().Trim()
                     Dim databaseColumn As String = dr("DataBaseColumn").ToString().Trim()
+                    txt.Text = dr("SaveDefaultvalue").ToString().Trim()
                     txt.AccessibleDescription = databaseColumn
                     If userTextValue.StartsWith("Attach Image", StringComparison.OrdinalIgnoreCase) Then
                         txt.Tag = userTextValue

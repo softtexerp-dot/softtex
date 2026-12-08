@@ -767,10 +767,17 @@ Module GetMasterDataJoinInMaster
                         Dim currentForm As MainFormRead = TryCast(FormNameCurrent, MainFormRead)
                         If currentForm IsNot Nothing Then
                             Dim selectedBookCode As String = selected("ACCOUNTCODE").ToString()
+                            Dim selectedBookName As String = selected("BookName").ToString()
                             Dim maxEntryTextBox As TextBox = TryCast(_MaxEntrytxt, TextBox)
-                            currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
+                            If selectedBookName = "UNIT - I" Then
+
+                            ElseIf selectedBookName <> "UNIT - I" Then
+                                currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
+                            Else
+                                currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
+                            End If
                         End If
-                    End If
+                        End If
                 End If
             Case "BRAND MASTER"
                 Dim _LoadQuery = NewSelectionList.MstStoreItemType("")
@@ -806,6 +813,10 @@ Module GetMasterDataJoinInMaster
                     If _DataTableGrid1.Columns.Count > grd.Cols - 1 Then
                         grd.Cols = _DataTableGrid1.Columns.Count + 1
                     End If
+                    Dim codeColIndex As Integer = _DataTableGrid1.Columns.IndexOf(offMasterCode) + 1
+                    If codeColIndex > 0 Then
+                        grd.Column(codeColIndex).Visible = False
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid2" Then
@@ -815,6 +826,10 @@ Module GetMasterDataJoinInMaster
                     ' FlexCell Grid में Column Add करें
                     If _DataTableGrid2.Columns.Count > grd.Cols - 1 Then
                         grd.Cols = _DataTableGrid2.Columns.Count + 1
+                    End If
+                    Dim codeColIndex As Integer = _DataTableGrid2.Columns.IndexOf(offMasterCode) + 1
+                    If codeColIndex > 0 Then
+                        grd.Column(codeColIndex).Visible = False
                     End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid2.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid2.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
@@ -826,6 +841,10 @@ Module GetMasterDataJoinInMaster
                     If _DataTableGrid3.Columns.Count > grd.Cols - 1 Then
                         grd.Cols = _DataTableGrid3.Columns.Count + 1
                     End If
+                    Dim codeColIndex As Integer = _DataTableGrid3.Columns.IndexOf(offMasterCode) + 1
+                    If codeColIndex > 0 Then
+                        grd.Column(codeColIndex).Visible = False
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid3.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid3.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid4" Then
@@ -836,6 +855,10 @@ Module GetMasterDataJoinInMaster
                     If _DataTableGrid4.Columns.Count > grd.Cols - 1 Then
                         grd.Cols = _DataTableGrid4.Columns.Count + 1
                     End If
+                    Dim codeColIndex As Integer = _DataTableGrid4.Columns.IndexOf(offMasterCode) + 1
+                    If codeColIndex > 0 Then
+                        grd.Column(codeColIndex).Visible = False
+                    End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid4.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid4.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
                 ElseIf ctrl.Name = "Grid5" Then
@@ -845,6 +868,10 @@ Module GetMasterDataJoinInMaster
                     ' FlexCell Grid में Column Add करें
                     If _DataTableGrid5.Columns.Count > grd.Cols - 1 Then
                         grd.Cols = _DataTableGrid5.Columns.Count + 1
+                    End If
+                    Dim codeColIndex As Integer = _DataTableGrid5.Columns.IndexOf(offMasterCode) + 1
+                    If codeColIndex > 0 Then
+                        grd.Column(codeColIndex).Visible = False
                     End If
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid5.Columns.IndexOf(activeColName) + 1).Text = displayValue
                     grd.Cell(grd.ActiveCell.Row, _DataTableGrid5.Columns.IndexOf(offMasterCode) + 1).Text = codeValue
