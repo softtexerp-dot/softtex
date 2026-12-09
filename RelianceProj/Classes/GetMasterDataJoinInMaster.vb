@@ -56,8 +56,7 @@ Module GetMasterDataJoinInMaster
         }
             Return result
         End If
-
-        'Z1....13 use
+        'Z1....14 use
         If _SelectionMastrName = "ACCOUNT MASTER" Then
             result.JoinHeader = ",Z4.Accountname as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstMasterAccount as Z4 ON A." & _OppositCode & " = Z4.ACCOUNTCODE"
@@ -88,6 +87,9 @@ Module GetMasterDataJoinInMaster
         ElseIf _SelectionMastrName = "YARN SHADE MASTER" Then
             result.JoinHeader = ",Z13.CountName as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstYarnCount as Z13 ON A." & _OppositCode & " = Z13.CountCode"
+        ElseIf _SelectionMastrName = "BRAND MASTER" Then
+            result.JoinHeader = ",Z14.TYPE_NAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstStoreItemType as Z14 ON A." & _OppositCode & " = Z14.TYPE_ID"
         ElseIf _SelectionMastrName = "GENRAL ITEM MASTER" Then
             result.JoinHeader = ",L.ItemName as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstStoreItem as L ON A." & _OppositCode & " = L.ItemCode"
@@ -142,9 +144,6 @@ Module GetMasterDataJoinInMaster
         ElseIf _SelectionMastrName = "BOOK MASTER" Then
             result.JoinHeader = ",Z3.BOOKNAME as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstBook as Z3 ON A." & _OppositCode & " = Z3.BookCode"
-        ElseIf _SelectionMastrName = "BRAND MASTER" Then
-            result.JoinHeader = ",Z4.TYPE_NAME as [" & _DatabaseHeaderName & "]"
-            result.LeftJoin = " LEFT JOIN MstStoreItemType as Z4 ON A." & _OppositCode & " = Z4.TYPE_ID"
         End If
         Return result
     End Function
@@ -153,9 +152,7 @@ Module GetMasterDataJoinInMaster
         Select Case masterName
             Case "ACCOUNT MASTER"
                 Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select("")
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", "MULTIPLE")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim list = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -168,7 +165,6 @@ Module GetMasterDataJoinInMaster
             Case "AGENT MASTER"
                 Dim _LoadQuery = NewSelectionList.Bill_Agent_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim list = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -181,7 +177,6 @@ Module GetMasterDataJoinInMaster
             Case "CITY MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_City_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim list = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -194,7 +189,6 @@ Module GetMasterDataJoinInMaster
             Case "STATE MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_State_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim list = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -207,7 +201,6 @@ Module GetMasterDataJoinInMaster
             Case "FABRIC ITEM MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_ITEM_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -220,7 +213,6 @@ Module GetMasterDataJoinInMaster
             Case "FABRIC DESIGN MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_DESIGN_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -233,7 +225,6 @@ Module GetMasterDataJoinInMaster
             Case "FABRIC SHADE MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_SHADE_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -246,7 +237,6 @@ Module GetMasterDataJoinInMaster
             Case "FABRIC SELVEDGE MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Selvedge_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -259,7 +249,6 @@ Module GetMasterDataJoinInMaster
             Case "YARN MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Yarn_Type_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -272,7 +261,6 @@ Module GetMasterDataJoinInMaster
             Case "YARN SHADE MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_YarnItem_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -285,7 +273,6 @@ Module GetMasterDataJoinInMaster
             Case "GENRAL ITEM MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_storeItem_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -298,7 +285,6 @@ Module GetMasterDataJoinInMaster
             Case "SUBITEM MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_store_Sub_Item_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -311,7 +297,6 @@ Module GetMasterDataJoinInMaster
             Case "SIZE MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_size_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -324,7 +309,6 @@ Module GetMasterDataJoinInMaster
             Case "COLOR MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Color_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -337,7 +321,6 @@ Module GetMasterDataJoinInMaster
             Case "REMARK MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_Remark_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -350,7 +333,6 @@ Module GetMasterDataJoinInMaster
             Case "PROCESS MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_process_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -363,7 +345,6 @@ Module GetMasterDataJoinInMaster
             Case "CUT MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_Cut_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -376,7 +357,6 @@ Module GetMasterDataJoinInMaster
             Case "DEPARTMENT MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_STORE_DEPARTMENT_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -389,7 +369,6 @@ Module GetMasterDataJoinInMaster
             Case "POST MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_POST_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -402,7 +381,6 @@ Module GetMasterDataJoinInMaster
             Case "EMPLOYEE MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_Employee_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -415,7 +393,6 @@ Module GetMasterDataJoinInMaster
             Case "FABRIC GROUP MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Fabric_Item_Group_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -428,7 +405,6 @@ Module GetMasterDataJoinInMaster
             Case "GODOWN MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Godown_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -441,7 +417,6 @@ Module GetMasterDataJoinInMaster
             Case "GRADER MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_GRADER_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -454,7 +429,6 @@ Module GetMasterDataJoinInMaster
             Case "INSURANCE MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_INSURANCE_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -467,7 +441,6 @@ Module GetMasterDataJoinInMaster
             Case "LOOMNO MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_LoomNo_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -480,7 +453,6 @@ Module GetMasterDataJoinInMaster
             Case "SALESMAN MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_SalesMan_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -493,7 +465,6 @@ Module GetMasterDataJoinInMaster
             Case "TRANSPORT MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_TRANSPORT_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -506,7 +477,6 @@ Module GetMasterDataJoinInMaster
             Case "BOOK MASTER"
                 Dim _LoadQuery = NewSelectionList.MstBookSelection("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -519,7 +489,6 @@ Module GetMasterDataJoinInMaster
             Case "BRAND MASTER"
                 Dim _LoadQuery = NewSelectionList.MstStoreItemType("")
                 Dim SelectedaccountCode As New List(Of String)
-                'Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Master_frm), "", listtype)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                 If selected IsNot Nothing Then
                     Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
@@ -543,7 +512,6 @@ Module GetMasterDataJoinInMaster
         Select Case masterName
             Case "ACCOUNT MASTER"
                 Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select("")
-                'Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, "SINGLE")
                 Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
                 If selected IsNot Nothing Then
                     If selected.ContainsKey("AccountName") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
@@ -878,7 +846,6 @@ Module GetMasterDataJoinInMaster
                 End If
             End If
         End If
-        'Dim listByControl = _UniqueValues.Where(Function(x) String.Equals(x.Item1, ctrl.Name, StringComparison.OrdinalIgnoreCase)).ToList()
     End Sub
 
     Public Function SelectBookType(ByVal SearchText As String) As Dictionary(Of String, Object)

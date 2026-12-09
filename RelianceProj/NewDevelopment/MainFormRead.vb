@@ -501,22 +501,6 @@ Public Class MainFormRead
             Dim _DatabaseHeaderName As String = dr("UserText").ToString().Trim()
             Dim _OppositCode As String = dr("OppMasterCode").ToString().Trim()
             Dim _SelectionMastrName As String = dr("MasterList").ToString().Trim()
-            'Dim res = GetAccountMaster(_DatabaseHeaderName, _OppositCode, _SelectionMastrName)
-            'If res IsNot Nothing Then
-            '    If Not String.IsNullOrWhiteSpace(res.LeftJoin) Then
-            '        leftJoin.AppendLine(res.LeftJoin)
-            '    End If
-            '    If Not String.IsNullOrWhiteSpace(res.JoinHeader) Then
-            '        joinHeader.AppendLine(res.JoinHeader)
-            '    End If
-            'End If
-            'If Not String.IsNullOrWhiteSpace(_joinTableName) AndAlso Not String.IsNullOrWhiteSpace(databaseColumn) AndAlso Not String.IsNullOrWhiteSpace(_JoinColumnName) Then
-            '    Dim joinAlias As String = "J_" & _joinTableName.Replace(" ", "_")
-            '    Dim joinText As String = " LEFT JOIN " & _joinTableName & " AS " & joinAlias & " ON A." & databaseColumn & " = " & joinAlias & "." & _JoinColumnName
-            '    If leftJoin.ToString().IndexOf(" AS " & joinAlias & " ", StringComparison.OrdinalIgnoreCase) = -1 Then
-            '        leftJoin.AppendLine(joinText)
-            '    End If
-            'End If
             Dim res = GetAccountMaster(_DatabaseHeaderName, _OppositCode, _SelectionMastrName)
             If res IsNot Nothing Then
                 Dim masterJoin As String = res.LeftJoin
