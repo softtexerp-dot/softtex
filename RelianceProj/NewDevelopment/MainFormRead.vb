@@ -2875,8 +2875,6 @@ Public Class MainFormRead
             Dim masterName As String = dr("MASTERLIST").ToString()
             Dim ctrlNameStr As String = dr("CntrlName").ToString().Trim()
             Dim ctrl As Control = Me.Controls.Find(ctrlNameStr, True).FirstOrDefault()
-            'Dim BOOKBEHAVIOUR As String = String.Join(",", _BookBehaviour.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
-            'Dim bookCategory As String = String.Join(",", _Bookcategory.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'"))
             Dim BOOKBEHAVIOUR As String = If(_BookBehaviour Is Nothing OrElse _BookBehaviour.Count = 0 OrElse _BookBehaviour.All(Function(x) String.IsNullOrWhiteSpace(x)), "''", String.Join(",", _BookBehaviour.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'")))
             Dim bookCategory As String = If(_Bookcategory Is Nothing OrElse _Bookcategory.Count = 0 OrElse _Bookcategory.All(Function(x) String.IsNullOrWhiteSpace(x)), "''", String.Join(",", _Bookcategory.SelectMany(Function(x) x.Split(","c)).Select(Function(x) "'" & x.Trim().Replace("'", "''") & "'")))
             Dim _BookMasterFilter As String = " and A.BOOKCATEGORY IN (" & bookCategory & ")  AND BEHAVIOUR IN(" & BOOKBEHAVIOUR & ") "
