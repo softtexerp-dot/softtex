@@ -32,8 +32,8 @@ Module GetMasterDataJoinInMaster
             "FABRIC DESIGN MASTER",
             "FABRIC SHADE MASTER",
             "FABRIC SELVEDGE MASTER",
-            "YARN MASTER",
-            "YARN SHADE MASTER",
+            "YARN TYPE MASTER",
+            "YARN SHADE COUNT MASTER",
             "GENRAL ITEM MASTER",
             "SUBITEM MASTER",
             "SIZE MASTER",
@@ -52,11 +52,24 @@ Module GetMasterDataJoinInMaster
             "SALESMAN MASTER",
             "TRANSPORT MASTER",
             "BOOK MASTER",
-            "BRAND MASTER"
+            "BRAND MASTER",
+            "AC OF MASTER",
+            "FINANCE GROUP MASTER",
+            "UNIT MASTER",
+            "LOCATION MASTER",
+            "YARN SHADE MASTER",
+            "GENRAL ITEM GROUP MASTER",
+            "LOOM TYPE MASTER",
+            "NARATION MASTER",
+            "MILL SHADE MASTER",
+            "FINANCE SCHEDULE MASTER",
+            "FABRIC HEAD MASTER",
+            "WEAVER TYPE MASTER",
+            "INSURANCE COMPANY MASTER"
         }
             Return result
         End If
-        'Z1....14 use
+        'Z1....27 use
         If _SelectionMastrName = "ACCOUNT MASTER" Then
             result.JoinHeader = ",Z4.Accountname as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstMasterAccount as Z4 ON A." & _OppositCode & " = Z4.ACCOUNTCODE"
@@ -81,15 +94,54 @@ Module GetMasterDataJoinInMaster
         ElseIf _SelectionMastrName = "FABRIC SELVEDGE MASTER" Then
             result.JoinHeader = ",Z11.SELVEDGE_NAME as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN Mst_selvedge as Z11 ON A." & _OppositCode & " = Z11.Id"
-        ElseIf _SelectionMastrName = "YARN MASTER" Then
+        ElseIf _SelectionMastrName = "YARN TYPE MASTER" Then
             result.JoinHeader = ",Z12.YarnTypeName as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstYarnType as Z12 ON A." & _OppositCode & " = Z12.YarnTypeCode"
-        ElseIf _SelectionMastrName = "YARN SHADE MASTER" Then
+        ElseIf _SelectionMastrName = "YARN SHADE COUNT MASTER" Then
             result.JoinHeader = ",Z13.CountName as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstYarnCount as Z13 ON A." & _OppositCode & " = Z13.CountCode"
         ElseIf _SelectionMastrName = "BRAND MASTER" Then
             result.JoinHeader = ",Z14.TYPE_NAME as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstStoreItemType as Z14 ON A." & _OppositCode & " = Z14.TYPE_ID"
+        ElseIf _SelectionMastrName = "AC OF MASTER" Then
+            result.JoinHeader = ",Z15.AC_NAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN Mst_Acof_Supply as Z15 ON A." & _OppositCode & " = Z15.ID"
+        ElseIf _SelectionMastrName = "FINANCE GROUP MASTER" Then
+            result.JoinHeader = ",Z16.GROUPNAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstFinGroup as Z16 ON A." & _OppositCode & " = Z16.GROUPCODE"
+        ElseIf _SelectionMastrName = "UNIT MASTER" Then
+            result.JoinHeader = ",Z17.ToUnit as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstUnitMaster as Z17 ON A." & _OppositCode & " = Z17.UnitID"
+        ElseIf _SelectionMastrName = "RACK MASTER" Then
+            result.JoinHeader = ",Z18.Location as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstLocation as Z18 ON A." & _OppositCode & " = Z18.locationCode"
+        ElseIf _SelectionMastrName = "YARN SHADE MASTER" Then
+            result.JoinHeader = ",Z19.YARN_SHADE_NAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstYarnItemShade as Z19 ON A." & _OppositCode & " = Z19.ID"
+        ElseIf _SelectionMastrName = "GENRAL ITEM GROUP MASTER" Then
+            result.JoinHeader = ",Z20.GroupName as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstStoreItemGroup as Z20 ON A." & _OppositCode & " = Z20.GroupCode"
+        ElseIf _SelectionMastrName = "LOOM TYPE MASTER" Then
+            result.JoinHeader = ",Z21.LOOM_TYPE as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstLoomType as Z21 ON A." & _OppositCode & " = Z21.ID"
+        ElseIf _SelectionMastrName = "NARATION MASTER" Then
+            result.JoinHeader = ",Z22.Narration as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstNarration as Z22 ON A." & _OppositCode & " = Z22.NarrCode"
+        ElseIf _SelectionMastrName = "MILL SHADE MASTER" Then
+            result.JoinHeader = ",Z23.MILLNAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstMillShade as Z23 ON A." & _OppositCode & " = Z23.SHADECODE"
+        ElseIf _SelectionMastrName = "FINANCE SCHEDULE MASTER" Then
+            result.JoinHeader = ",Z24.ScheduleName as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstFinSchedule as Z24 ON A." & _OppositCode & " = Z24.ID"
+        ElseIf _SelectionMastrName = "FABRIC HEAD MASTER" Then
+            result.JoinHeader = ",Z25.FABRICHEAD as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstFabricHead as Z25 ON A." & _OppositCode & " = Z25.ID"
+        ElseIf _SelectionMastrName = "WEAVER TYPE MASTER" Then
+            result.JoinHeader = ",Z26.WeaveTypename as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstWeaveType as Z26 ON A." & _OppositCode & " = Z26.WeaveTypecode"
+        ElseIf _SelectionMastrName = "INSURANCE COMPANY MASTER" Then
+            result.JoinHeader = ",Z27.COMPANYNAME as [" & _DatabaseHeaderName & "]"
+            result.LeftJoin = " LEFT JOIN MstInsuranceCompany as Z27 ON A." & _OppositCode & " = Z27.ID"
         ElseIf _SelectionMastrName = "GENRAL ITEM MASTER" Then
             result.JoinHeader = ",L.ItemName as [" & _DatabaseHeaderName & "]"
             result.LeftJoin = " LEFT JOIN MstStoreItem as L ON A." & _OppositCode & " = L.ItemCode"
@@ -246,7 +298,7 @@ Module GetMasterDataJoinInMaster
                         End If
                     Next
                 End If
-            Case "YARN MASTER"
+            Case "YARN TYPE MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Yarn_Type_Selection("")
                 Dim SelectedaccountCode As New List(Of String)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
@@ -258,7 +310,7 @@ Module GetMasterDataJoinInMaster
                         End If
                     Next
                 End If
-            Case "YARN SHADE MASTER"
+            Case "YARN SHADE COUNT MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_YarnItem_SELECTION("")
                 Dim SelectedaccountCode As New List(Of String)
                 Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
@@ -498,6 +550,162 @@ Module GetMasterDataJoinInMaster
                         End If
                     Next
                 End If
+            Case "AC OF MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_ACC_OF_SELECTION("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("A/C Of") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("A/C Of").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "FINANCE GROUP MASTER"
+                Dim _LoadQuery = NewSelectionList.Finance_Group_SELECTION("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Group Name") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Group Name").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "UNIT MASTER"
+                Dim _LoadQuery = NewSelectionList.Unit_Master_SELECTION("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Unit Type") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Unit Type").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "LOCATION MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_Location("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Location") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Location").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "YARN SHADE MASTER"
+                Dim _LoadQuery = NewSelectionList.Yarn_Shade_selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Yarn Shade") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Yarn Shade").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "GENRAL ITEM GROUP MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_StoreItemGroup_SELECTION("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("GroupName") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("GroupName").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "LOOM TYPE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_LoomType_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Loom Type") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Loom Type").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "NARATION MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_Voucher_Narration("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Narration") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Narration").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "MILL SHADE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_MillShade_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("MILLNAME") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("MILLNAME").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "FINANCE SCHEDULE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Finance_Schedule_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("ScheduleName") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("ScheduleName").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "FABRIC HEAD MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Fabric_Head_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Fabric Head Name") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Fabric Head Name").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "WEAVER TYPE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Weaver_Name_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Weaver Name") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Weaver Name").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
+            Case "INSURANCE COMPANY MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Insurance_Company_Selection("")
+                Dim SelectedaccountCode As New List(Of String)
+                Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                    For Each dict In List
+                        If dict.ContainsKey("Company Name") AndAlso dict.ContainsKey("ACCOUNTCODE") Then
+                            AddToMasterList(dict("Company Name").ToString(), dict("ACCOUNTCODE").ToString(), masterName)
+                        End If
+                    Next
+                End If
         End Select
     End Sub
     Public Sub AddToMasterList(name As String, code As String, masterName As String)
@@ -574,7 +782,7 @@ Module GetMasterDataJoinInMaster
                         SetGridValue(selected("SelvedgeName").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
                     End If
                 End If
-            Case "YARN MASTER"
+            Case "YARN TYPE MASTER"
                 Dim _LoadQuery = NewSelectionList.Single_Yarn_Type_Selection("")
                 Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
                 If selected IsNot Nothing Then
@@ -582,7 +790,7 @@ Module GetMasterDataJoinInMaster
                         SetGridValue(selected("YarnType").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
                     End If
                 End If
-            Case "YARN SHADE MASTER"
+            Case "YARN SHADE COUNT MASTER"
                 Dim _LoadQuery = NewSelectionList.SINGLE_YarnItem_SELECTION("")
                 Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
                 If selected IsNot Nothing Then
@@ -745,7 +953,7 @@ Module GetMasterDataJoinInMaster
                                 currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
                             End If
                         End If
-                        End If
+                    End If
                 End If
             Case "BRAND MASTER"
                 Dim _LoadQuery = NewSelectionList.MstStoreItemType("")
@@ -753,6 +961,110 @@ Module GetMasterDataJoinInMaster
                 If selected IsNot Nothing Then
                     If selected.ContainsKey("Company") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
                         SetGridValue(selected("Company").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "AC OF MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_ACC_OF_SELECTION("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("A/C Of") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("A/C Of").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "FINANCE GROUP MASTER"
+                Dim _LoadQuery = NewSelectionList.Finance_Group_SELECTION("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Group Name") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Group Name").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "UNIT MASTER"
+                Dim _LoadQuery = NewSelectionList.Unit_Master_SELECTION("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Unit Type") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Unit Type").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "LOCATION MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_Location("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Location") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Location").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "YARN SHADE MASTER"
+                Dim _LoadQuery = NewSelectionList.Yarn_Shade_selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Yarn Shade") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Yarn Shade").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "GENRAL ITEM GROUP MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_StoreItemGroup_SELECTION("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("GroupName") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("GroupName").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "LOOM TYPE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_LoomType_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Loom Type") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Loom Type").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "NARATION MASTER"
+                Dim _LoadQuery = NewSelectionList.SINGLE_Voucher_Narration("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Narration") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Narration").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "MILL SHADE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_MillShade_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("MILLNAME") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("MILLNAME").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "FINANCE SCHEDULE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Finance_Schedule_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ScheduleName") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("ScheduleName").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "FABRIC HEAD MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Fabric_Head_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Fabric Head Name") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Fabric Head Name").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "WEAVER TYPE MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Weaver_Name_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Weaver Name") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Weaver Name").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
+                    End If
+                End If
+            Case "INSURANCE COMPANY MASTER"
+                Dim _LoadQuery = NewSelectionList.Single_Insurance_Company_Selection("")
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), ActivetextName, listtype)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("Company Name") AndAlso selected.ContainsKey("ACCOUNTCODE") Then
+                        SetGridValue(selected("Company Name").ToString(), selected("ACCOUNTCODE").ToString(), activeColName, offMasterCode, CntrlName)
                     End If
                 End If
         End Select

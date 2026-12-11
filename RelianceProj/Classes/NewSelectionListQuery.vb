@@ -205,6 +205,8 @@ Public Class NewSelectionListQuery
 
         Return _strQuery.ToString()
     End Function
+
+
     Public Function SINGLE_City_SELECTION(ByVal FilterString As String)
         Dim _strQuery As New StringBuilder
 
@@ -1110,7 +1112,30 @@ Public Class NewSelectionListQuery
                 Case "MSTBOOKCATEGORY"
                     Return MstBookcategorySelection(FilterString)
                 Case "MSTFINGROUP"
-                    Return Bill_Agent_SELECTION(FilterString)
+                    'Return Bill_Agent_SELECTION(FilterString)
+                    Return Finance_Group_SELECTION(FilterString)
+                Case "MSTUNITMASTER"
+                    Return Unit_Master_SELECTION(FilterString)
+                Case "MSTLOCATION"
+                    Return SINGLE_Location(FilterString)
+                Case "MSTYARNITEMSHADE"
+                    Return Yarn_Shade_selection(FilterString)
+                Case "MSTSTOREITEMGROUP"
+                    Return SINGLE_StoreItemGroup_SELECTION(FilterString)
+                Case "MSTLOOMTYPE"
+                    Return Single_LoomType_Selection(FilterString)
+                Case "MSTNARRATION"
+                    Return SINGLE_Voucher_Narration(FilterString)
+                Case "MSTMILLSHADE"
+                    Return Single_MillShade_Selection(FilterString)
+                Case "MSTFINSCHEDULE"
+                    Return Single_Finance_Schedule_Selection(FilterString)
+                Case "MSTFABRICHEAD"
+                    Return Single_Fabric_Head_Selection(FilterString)
+                Case "MSTWEAVETYPE"
+                    Return Single_Weaver_Name_Selection(FilterString)
+                Case "MSTINSURANCECOMPANY"
+                    Return Single_Insurance_Company_Selection(FilterString)
                 Case "MSTPROCESS"
                     Return Single_process_Selection(FilterString)
                 Case Else
@@ -1121,6 +1146,280 @@ Public Class NewSelectionListQuery
             Return ""
         End Try
     End Function
+    Public Function Finance_Group_SELECTION(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT  ")
+                .Append(" 'False' as TickMark,  ")
+                .Append(" A.GROUPNAME AS [Group Name], ")
+                .Append(" B.SCHEDULENAME AS [Schedule Name], ")
+                .Append(" A.GROUPCODE As ACCOUNTCODE")
+                .Append(" FROM MSTFINGROUP A,MSTFINSCHEDULE B ")
+                .Append(" WHERE 1=1 ")
+                .Append(" AND A.SCHEDULECODE=B.SrNo ")
+                '.Append(" AND A.GROUPNAME LIKE 'SUNDRY%' ")
+                .Append(FilterString)
+                .Append(" ORDER BY A.GROUPNAME,B.SCHEDULENAME ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Unit_Master_SELECTION(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" Select ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.ToUnit as [Unit Type]")
+                .Append(" ,A.ConversionFactor")
+                .Append(" ,A.UnitID As ACCOUNTCODE")
+                '.Append(" ,A.UnitID")
+                '.Append(" ,A.UnitID")
+                .Append(" FROM MstUnitMaster A")
+                .Append(" where 1=1 ")
+                .Append(" AND A.IsActive='YES'")
+                .Append(FilterString)
+                '.Append(GROUP_WISE_MULTY_PARTY_SELECT)
+                .Append(" ORDER BY  A.FromUnit ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function SINGLE_Location(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,ISNULL(LocationName,'.') AS Location ")
+                .Append(" ,'' AS REMARK ")
+                .Append(" ,LocationCode as ACCOUNTCODE ")
+                '.Append(" ,LocationCode ")
+                '.Append(" ,LocationCode ")
+                .Append(" FROM MstLocation ")
+                .Append(" WHERE 1=1 ")
+                .Append(FilterString)
+                .Append(" GROUP BY LocationName,LocationCode ")
+                .Append(" ORDER BY LocationName ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Yarn_Shade_selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT  ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.YARN_SHADE_NAME  as [Yarn Shade] ")
+                .Append(" ,B.ACCOUNTNAME AS [Mill Name]  ")
+                .Append(" ,A.ID as ACCOUNTCODE")
+                .Append("  FROM MstYarnItemShade A  ")
+                .Append(" ,MstMasterAccount as B ")
+                .Append("  WHERE 1=1 ")
+                .Append(FilterString)
+                '.Append(" AND A.YARN_SHADE_NAME LIKE '%" & _SearchText.ToString.Trim & "%' ")
+                .Append("  AND  A.OP1=B.ACCOUNTCODE")
+                .Append("  ORDER BY A.YARN_SHADE_NAME ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function SINGLE_StoreItemGroup_SELECTION(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT  ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.GroupName ")
+                .Append(" ,A.OP1 AS [Pur Rate] ")
+                .Append(" ,A.GroupCode as ACCOUNTCODE")
+                .Append("  FROM MstStoreItemGroup As A")
+                .Append("  WHERE 1=1 ")
+                .Append(FilterString)
+                .Append("ORDER BY A.GroupName")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_LoomType_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT  ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.LOOM_TYPE as [Loom Type] ")
+                .Append(" ,'' as Remark ")
+                .Append(" ,A.ID as ACCOUNTCODE")
+                .Append("  FROM MstLoomType As A")
+                .Append("  WHERE 1=1 ")
+                .Append(FilterString)
+                .Append("ORDER BY A.LOOM_TYPE")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function SINGLE_Voucher_Narration(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT  ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.Narration as Narration  ")
+                .Append(" ,B.BookName")
+                .Append(" ,A.NarrCode As ACCOUNTCODE")
+                .Append(" FROM MstNarration A ,MstBook as B")
+                .Append("  WHERE 1=1 ")
+                .Append(" and A.BookCode =B.Bookcode")
+                .Append(FilterString)
+                .Append(" ORDER BY A.Narration")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_MillShade_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,a.SHADENAME + '(' + a.MILLNAME + ')' as [Shade]  ")
+                .Append(" ,a.SHADETYPE as [Type]  ")
+                .Append(" ,a.SHADECODE as ACCOUNTCODE")
+                .Append(" ,B.SHADE as [Fab. Shade]  ")
+                .Append(" ,C.ITENNAME as [Fab. Item] ")
+                .Append(" ,a.MILLNAME ")
+                .Append(" FROM MSTMILLSHADE as a ")
+                .Append(" ,Mst_Fabric_Shade AS B")
+                .Append(" ,MstFabricItem AS C")
+                .Append(" where 1=1 ")
+                .Append(" AND A.FABRICSHADECODE=B.ID")
+                .Append(" AND A.OP2=C.ID")
+                .Append(FilterString)
+                '.Append(GROUP_WISE_MULTY_PARTY_SELECT)
+                .Append(" ORDER BY a.SHADENAME ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_Finance_Schedule_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.ScheduleName ")
+                .Append(" ,a.ScheduleType ")
+                .Append(" ,a.ID as ACCOUNTCODE")
+                .Append(" FROM MstFinSchedule as a ")
+                .Append(" where 1=1 ")
+                .Append(FilterString)
+                .Append(" ORDER BY a.ScheduleName ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_Fabric_Head_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.FABRICHEAD AS [Fabric Head Name] ")
+                .Append(" ,a.REMARK ")
+                .Append(" ,a.ID as ACCOUNTCODE")
+                .Append(" FROM MstFabricHead as a ")
+                .Append(" where 1=1 ")
+                .Append(FilterString)
+                .Append(" ORDER BY a.FABRICHEAD ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_Weaver_Name_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.WeaveTypename as [Weaver Name] ")
+                .Append(" ,a.REMARK ")
+                .Append(" ,a.WeaveTypecode as ACCOUNTCODE")
+                .Append(" FROM MstWeaveType as a ")
+                .Append(" where 1=1 ")
+                .Append(FilterString)
+                .Append(" ORDER BY a.WeaveTypename ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+    Public Function Single_Insurance_Company_Selection(ByVal FilterString As String)
+        Dim _strQuery As New StringBuilder
+        Try
+            With _strQuery
+                .Append(" SELECT ")
+                .Append(" 'False' as TickMark  ")
+                .Append(" ,A.COMPANYNAME as [Company Name] ")
+                .Append(" ,A.POLICYNO as [Policy No] ")
+                .Append(" ,A.ID as ACCOUNTCODE")
+                .Append(" FROM MstInsuranceCompany as a ")
+                .Append(" where 1=1 ")
+                .Append(FilterString)
+                .Append(" ORDER BY a.CompanyName ")
+            End With
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+
+        Return _strQuery.ToString()
+    End Function
+
 #End Region
 
 #Region "Extra Query"
