@@ -580,22 +580,22 @@ Public Class MainFormRead
                             dt.Rows.Add(FieldDr)
                         End If
                     Else
-                        Dim FieldDr As DataRow = dt.NewRow()
-                        Dim isRowBlank As Boolean = True
-                        For j As Integer = 1 To grd.Cols - 1
-                            Dim cellValue As String = grd.Cell(i, j).Text.Trim()
-                            If cellValue <> "" Then
-                                isRowBlank = False
-                            End If
-                            If dt.Columns(j - 1).DataType IsNot GetType(String) Then
-                                FieldDr(j - 1) = If(cellValue = "", DBNull.Value, Val(cellValue))
-                            Else
-                                FieldDr(j - 1) = cellValue
-                            End If
-                        Next
-                        If Not isRowBlank Then
-                            dt.Rows.Add(FieldDr)
-                        End If
+                        'Dim FieldDr As DataRow = dt.NewRow()
+                        'Dim isRowBlank As Boolean = True
+                        'For j As Integer = 1 To grd.Cols - 1
+                        '    Dim cellValue As String = grd.Cell(i, j).Text.Trim()
+                        '    If cellValue <> "" Then
+                        '        isRowBlank = False
+                        '    End If
+                        '    If dt.Columns(j - 1).DataType IsNot GetType(String) Then
+                        '        FieldDr(j - 1) = If(cellValue = "", DBNull.Value, Val(cellValue))
+                        '    Else
+                        '        FieldDr(j - 1) = cellValue
+                        '    End If
+                        'Next
+                        'If Not isRowBlank Then
+                        '    dt.Rows.Add(FieldDr)
+                        'End If
                     End If
                 Next
             Next
@@ -2687,9 +2687,30 @@ Public Class MainFormRead
                 If gridDt Is Nothing Then Exit Sub
                 _ActivatedColName = Trim(UCase(grd.Cell(0, grd.ActiveCell.Col).Tag))
                 Dim ActivetextName As String = grd.Cell(grd.ActiveCell.Row, gridDt.Columns.IndexOf(_ActivatedColName) + 1).Text
-                If grd.Rows - 1 = grd.ActiveCell.Row Then
-                    grd.Rows = grd.Rows + 1
-                    Call Fill_Sr_No_Item(grd, gridDt)
+                'If grd.Rows - 1 = grd.ActiveCell.Row Then
+                '    grd.Rows = grd.Rows + 1
+                '    Call Fill_Sr_No_Item(grd, gridDt)
+                '    'grd.Cell(Newrowno, gridDt.Columns.IndexOf(_ActivatedColName) + 1).Text = grd.Cell(grd.ActiveCell.Row - 1, gridDt.Columns.IndexOf(_ActivatedColName) + 1).Text
+                'End If
+                Dim gridRows() As DataRow = _MainColumTbl.Select("ColumnType='Grid' AND CntrlName='" & grd.Name & "' AND FormDesignType='GRID DETAIL DESIGN' " & "AND DataBaseTable IS NOT NULL AND DataBaseTable<>''", "OrderNo")
+                Dim activeColIndex As Integer = gridDt.Columns.IndexOf(_ActivatedColName)
+                If activeColIndex >= 0 AndAlso grd.Rows - 1 = grd.ActiveCell.Row Then
+                    ' Active column metadata find karein
+                    Dim activeRow As DataRow = gridRows.FirstOrDefault(Function(x) x("DataBaseColumn").ToString().Trim() = _ActivatedColName)
+                    If activeRow IsNot Nothing AndAlso activeRow("InsertAfternewColumn").ToString().Trim().ToUpper() = "Y" Then
+                        Dim oldRowNo As Integer = grd.ActiveCell.Row
+                        Dim newRowNo As Integer = grd.Rows
+                        grd.Rows += 1
+                        ' RepeatColumnextRow = Y wale columns ka data copy karein
+                        For Each dr As DataRow In gridRows
+                            Dim colName As String = dr("DataBaseColumn").ToString().Trim()
+                            Dim colIndex As Integer = gridDt.Columns.IndexOf(colName)
+                            If colIndex >= 0 Then
+                                grd.Cell(newRowNo, colIndex + 1).Text = grd.Cell(oldRowNo, colIndex + 1).Text
+                            End If
+                        Next
+                        Call Fill_Sr_No_Item(grd, gridDt)
+                    End If
                 End If
                 _savedefaultrowBlank(grd, gridDt)
                 ApplyGridFormula(grd, gridDt)
@@ -2856,6 +2877,7 @@ Public Class MainFormRead
                 Double.TryParse(grd.Cell(i, colIndex1).Text, val1)
                 Double.TryParse(grd.Cell(i, colIndex2).Text, val2)
                 Dim result As Double = val1 * val2
+                total = result
                 grd.Cell(i, colResultIndex).Text = result.ToString("")
                 grd.Cell(i, colResultIndex).Locked = True
             Next
@@ -2865,7 +2887,7 @@ Public Class MainFormRead
             Else
                 grd.Cell(grd.Rows - 1, colResultIndex).Text = total.ToString("0.00")
                 grd.Cell(grd.Rows - 1, colResultIndex).Locked = True
-            End If
+                End If
             grd.Cell(grd.Rows - 1, colResultIndex).Locked = True
         Next
     End Sub

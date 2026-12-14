@@ -511,6 +511,8 @@ Public Class MainFrmDesigner
             .Append(",Masking")
             .Append(",Managebook")
             .Append(",FormType")
+            .Append(",InsertAfternewColumn")
+            .Append(",RepeatColumnextRow")
             .Append(",RowID")
         End With
         Detail_GridColType = New StringBuilder
@@ -549,6 +551,8 @@ Public Class MainFrmDesigner
             .Append(",SpacerString:Spacer String")
             .Append(",SaveDefaultvalue:Default Text")
             .Append(",UseHeaderColumn:Use Header Column")
+            .Append(",InsertAfternewColumn:Ins. After New Column")
+            .Append(",RepeatColumnextRow:Repeat Column Next Row")
             .Append(",Masking:Decimal Value")
         End With
         Detail_FieldHeaderAlignment = New StringBuilder
@@ -576,6 +580,8 @@ Public Class MainFrmDesigner
             .Append(",Masterlist:L")
             .Append(",OppMasterCode:L")
             .Append(",DataBaseColumn:L")
+            .Append(",InsertAfternewColumn:L")
+            .Append(",RepeatColumnextRow:L")
             .Append(",Masking:R")
         End With
         Detail_FieldAlignMent = New StringBuilder
@@ -603,6 +609,8 @@ Public Class MainFrmDesigner
             .Append(",Masterlist:L")
             .Append(",OppMasterCode:L")
             .Append(",DataBaseColumn:L")
+            .Append(",InsertAfternewColumn:L")
+            .Append(",RepeatColumnextRow:L")
             .Append(",Masking:R")
         End With
         Detail_FieldNotVisibile = New StringBuilder
@@ -657,6 +665,8 @@ Public Class MainFrmDesigner
             .Append(",UseMasterKey:N")
             .Append(",Masterlist:Y")
             .Append(",OppMasterCode:Y")
+            .Append(",InsertAfternewColumn:Y")
+            .Append(",RepeatColumnextRow:Y")
             .Append(",Masking:Y")
             .Append(",FormDesignType:N")
             .Append(",Managebook:N")
@@ -692,6 +702,8 @@ Public Class MainFrmDesigner
             .Append(",UseMaster:8")
             .Append(",Masterlist:13")
             .Append(",OppMasterCode:8")
+            .Append(",InsertAfternewColumn:8")
+            .Append(",RepeatColumnextRow:8")
             .Append(",Masking:10")
         End With
         Detail_FieldDefaultValues = New StringBuilder
@@ -710,6 +722,8 @@ Public Class MainFrmDesigner
             .Append(",ReadOnly:Y")
             .Append(",SaveYN:Y")
             .Append(",UseMaster:Y")
+            .Append(",InsertAfternewColumn:Y")
+            .Append(",RepeatColumnextRow:Y")
             .Append(",TextAlign:Y")
         End With
         Detail_FieldMasking = New StringBuilder
@@ -876,7 +890,8 @@ Public Class MainFrmDesigner
         If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("USEMASTER") + 1).Text = "" Then Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("USEMASTER") + 1).Text = "NO"
         If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("READONLY") + 1).Text = "" Then Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("READONLY") + 1).Text = "N"
         If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("FormDesignType") + 1).Text = "" Then Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("FormDesignType") + 1).Text = "GRID DETAIL DESIGN"
-
+        If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "" Then Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "N"
+        If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "" Then Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "N"
         If _ActivatedColName = "COLUMNTYPE" Then
             If e.KeyCode = Keys.Space Then
                 If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("COLUMNTYPE") + 1).Text = "TextBox" Then
@@ -967,6 +982,22 @@ Public Class MainFrmDesigner
                     Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("VISIBLE") + 1).Text = "N"
                 ElseIf Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("VISIBLE") + 1).Text = "N" Then
                     Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("VISIBLE") + 1).Text = "Y"
+                End If
+            End If
+        ElseIf _ActivatedColName = "INSERTAFTERNEWCOLUMN" Then
+            If e.KeyCode = Keys.Space Then
+                If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "Y" Then
+                    Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "N"
+                ElseIf Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "N" Then
+                    Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("INSERTAFTERNEWCOLUMN") + 1).Text = "Y"
+                End If
+            End If
+        ElseIf _ActivatedColName = "REPEATCOLUMNEXTROW" Then
+            If e.KeyCode = Keys.Space Then
+                If Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "Y" Then
+                    Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "N"
+                ElseIf Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "N" Then
+                    Grid1.Cell(Grid1.ActiveCell.Row, Detail_DataTableGrid.Columns.IndexOf("REPEATCOLUMNEXTROW") + 1).Text = "Y"
                 End If
             End If
         ElseIf _ActivatedColName = "TEXTALIGN" Then
@@ -1144,6 +1175,8 @@ Public Class MainFrmDesigner
             If actualGridName.StartsWith("Grid", StringComparison.OrdinalIgnoreCase) Then
                 SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "CntrlName", actualGridName, True)
                 SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "VISIBLE", "Y")
+                SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "INSERTAFTERNEWCOLUMN", "N")
+                SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "REPEATCOLUMNEXTROW", "N")
                 SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "FormDesignType", "GRID DETAIL DESIGN")
                 SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "SizeHeight", "20")
                 SetCellVal(_GetGrid, _GridDatatbl, _ActiverownoHeader, "SizeWidth", "10")
@@ -2198,6 +2231,10 @@ Public Class MainFrmDesigner
         TxtMainFormSizeY.Text = r("MainFormSizeY").ToString()
         TxtMainFormLocaY.Text = r("MainFormLocationY").ToString()
         _LastBookCode = r("BookCode").ToString()
+        If Not IsDBNull(r("BookCode")) AndAlso r("BookCode").ToString().Trim() <> "" Then
+            _BookCode = r("BookCode").ToString().Trim()
+        End If
+        Ctl_BookName.Text = r("BookName").ToString()
         Ctl_BookName.ReadOnly = True
         Ctl_Managebybook.Text = r("ManageBook").ToString().Trim()
         If Ctl_ImpformId.Text <> "" Then
@@ -3054,9 +3091,30 @@ Public Class MainFrmDesigner
                             End If
                         Else
                             BOOK_CATGER = ""
+                            Dim _Filterstring As String = ""
+                            Dim SelectedaccountCode As New List(Of String)
+                            Dim ExtracolumnsToHide = {""}
+                            Dim _LoadQuery = NewSelectionList.MstBookcategorySelection(_Filterstring)
+                            Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
+                            If selected IsNot Nothing Then
+                                Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
+                                Dim Bookcategory As New List(Of String)
+                                Dim BEHAVIOUR As New List(Of String)
+                                For Each dict In List
+                                    If dict.ContainsKey("Bookcategory") AndAlso dict.ContainsKey("BEHAVIOUR") Then
+                                        Bookcategory.Add(Convert.ToString(dict("Bookcategory")))
+                                        BEHAVIOUR.Add(Convert.ToString(dict("BEHAVIOUR")))
+                                        AddToMasterList(Convert.ToString(dict("Bookcategory")), Convert.ToString(dict("BEHAVIOUR")), "")
+                                    End If
+                                Next
+                                Ctl_BookName.Text = String.Join(", ", Bookcategory)
+                                Ctl_BookName.ReadOnly = True
+                                _BookCode = String.Join(",", BEHAVIOUR)
+                                Txt_mainFormSize.Focus()
+                            End If
                         End If
                     End If
-                    LoadFormDesignAfteredit(_BookCode)
+                    'LoadFormDesignAfteredit(_BookCode)
                 ElseIf txtfrmtype.Text.Trim = "MASTER FORM" AndAlso Txt_FormId.Text.Trim > "" Then
                     Ctl_BookName.Text = ""
                     LoadFormDesign()

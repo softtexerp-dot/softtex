@@ -946,7 +946,7 @@ Module GetMasterDataJoinInMaster
                             Dim selectedBookName As String = selected("BookName").ToString()
                             Dim maxEntryTextBox As TextBox = TryCast(_MaxEntrytxt, TextBox)
                             If selectedBookName = "UNIT - I" Then
-
+                                'currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
                             ElseIf selectedBookName <> "UNIT - I" Then
                                 currentForm._GetMaxEntryNo(selectedBookCode, _MainColumTbl, _GetFormMode, maxEntryTextBox, currentForm)
                             Else
