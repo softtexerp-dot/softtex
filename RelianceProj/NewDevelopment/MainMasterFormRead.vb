@@ -72,7 +72,8 @@ Public Class MainMasterFormRead
     Private CurrentTabPage As TabPage = Nothing
     Dim lblTotalText As New Label()
     Dim allowedTotalCols_Grid_1 As New List(Of String)
-    Dim mandatoryCol As String = ""
+    'Dim mandatoryCol As String = ""
+    Dim madatoryCol As New List(Of String)
     Private Sub CreateButtonsControl()
         UC_Buttons1 = New UC_Buttons()
         With UC_Buttons1
@@ -340,42 +341,35 @@ Public Class MainMasterFormRead
                     If String.Equals(gridname, "Grid1", StringComparison.OrdinalIgnoreCase) Then
                         If tblTmp.Rows.Count > 0 Then
                             Fill_Records(tblTmp, Grid1_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
+                            'grd.Rows = grd.Rows + 1
                             Fill_Sr_No_Item(grd, _DataTableGrid1)
                         End If
                     End If
                     If String.Equals(gridname, "Grid2", StringComparison.OrdinalIgnoreCase) Then
                         If tblTmp.Rows.Count > 0 Then
                             Fill_Records(tblTmp, Grid2_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
+                            'grd.Rows = grd.Rows + 1
                             Fill_Sr_No_Item(grd, _DataTableGrid2)
                         End If
                     End If
                     If String.Equals(gridname, "Grid3", StringComparison.OrdinalIgnoreCase) Then
                         If tblTmp.Rows.Count > 0 Then
                             Fill_Records(tblTmp, Grid3_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
+                            'grd.Rows = grd.Rows + 1
                             Fill_Sr_No_Item(grd, _DataTableGrid3)
-                        End If
-                    End If
-                    If String.Equals(gridname, "Grid1", StringComparison.OrdinalIgnoreCase) Then
-                        If tblTmp.Rows.Count > 0 Then
-                            Fill_Records(tblTmp, Grid1_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
-                            Fill_Sr_No_Item(grd, _DataTableGrid1)
                         End If
                     End If
                     If String.Equals(gridname, "Grid4", StringComparison.OrdinalIgnoreCase) Then
                         If tblTmp.Rows.Count > 0 Then
                             Fill_Records(tblTmp, Grid4_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
+                            'grd.Rows = grd.Rows + 1
                             Fill_Sr_No_Item(grd, _DataTableGrid4)
                         End If
                     End If
                     If String.Equals(gridname, "Grid5", StringComparison.OrdinalIgnoreCase) Then
                         If tblTmp.Rows.Count > 0 Then
                             Fill_Records(tblTmp, Grid5_Table_ColNames, grd, 0, True, "", False)
-                            grd.Rows = grd.Rows + 1
+                            'grd.Rows = grd.Rows + 1
                             Fill_Sr_No_Item(grd, _DataTableGrid5)
                         End If
                     End If
@@ -667,7 +661,22 @@ Public Class MainMasterFormRead
                 Dim dt As DataTable = gridTableMap(gridname)
                 dt.Rows.Clear()
                 For i As Integer = 1 To grd.Rows - 1
-                    If Val(grd.Cell(i, _DataTableGrid1.Columns.IndexOf(mandatoryCol) + 1).Text) > 0 Then
+                    'If Val(grd.Cell(i, _DataTableGrid1.Columns.IndexOf(mandatoryCol) + 1).Text) > 0 Then
+                    Dim isMandatoryValid As Boolean = True
+
+                    For Each colName As String In madatoryCol
+
+                        Dim colIndex As Integer = dt.Columns.IndexOf(colName)
+
+                        If colIndex >= 0 Then
+                            If Val(grd.Cell(i, colIndex + 1).Text) <= 0 Then
+                                isMandatoryValid = False
+                                Exit For
+                            End If
+                        End If
+
+                    Next
+                    If isMandatoryValid Then
                         Dim FieldDr As DataRow = dt.NewRow()
                         Dim isRowBlank As Boolean = True
                         For j As Integer = 1 To grd.Cols - 1
@@ -685,22 +694,22 @@ Public Class MainMasterFormRead
                             dt.Rows.Add(FieldDr)
                         End If
                     Else
-                        Dim FieldDr As DataRow = dt.NewRow()
-                        Dim isRowBlank As Boolean = True
-                        For j As Integer = 1 To grd.Cols - 1
-                            Dim cellValue As String = grd.Cell(i, j).Text.Trim()
-                            If cellValue <> "" Then
-                                isRowBlank = False
-                            End If
-                            If dt.Columns(j - 1).DataType IsNot GetType(String) Then
-                                FieldDr(j - 1) = If(cellValue = "", DBNull.Value, Val(cellValue))
-                            Else
-                                FieldDr(j - 1) = cellValue
-                            End If
-                        Next
-                        If Not isRowBlank Then
-                            dt.Rows.Add(FieldDr)
-                        End If
+                        'Dim FieldDr As DataRow = dt.NewRow()
+                        'Dim isRowBlank As Boolean = True
+                        'For j As Integer = 1 To grd.Cols - 1
+                        '    Dim cellValue As String = grd.Cell(i, j).Text.Trim()
+                        '    If cellValue <> "" Then
+                        '        isRowBlank = False
+                        '    End If
+                        '    If dt.Columns(j - 1).DataType IsNot GetType(String) Then
+                        '        FieldDr(j - 1) = If(cellValue = "", DBNull.Value, Val(cellValue))
+                        '    Else
+                        '        FieldDr(j - 1) = cellValue
+                        '    End If
+                        'Next
+                        'If Not isRowBlank Then
+                        '    dt.Rows.Add(FieldDr)
+                        'End If
                     End If
                 Next
             Next
@@ -713,7 +722,7 @@ Public Class MainMasterFormRead
     Private Function GridDetailsSaveQuery(ByRef arr_object(,) As String) As String
         Try
             _FieldNotVisibile = New StringBuilder()
-            Dim strFilterString As String = ""
+            'Dim strFilterString As String = ""
             Dim QueryDetailTable As String = ""
             Dim tables As New List(Of DataTable) From {_DataTableGrid1, _DataTableGrid2, _DataTableGrid3, _DataTableGrid4, _DataTableGrid5}
             Dim totalRows As Integer = tables.Sum(Function(t) If(t IsNot Nothing, t.Rows.Count, 0))
@@ -737,9 +746,10 @@ Public Class MainMasterFormRead
                 Next
                 If rowIndex >= totalRows Then Exit For
             Next
-            If mandatoryCol <> "" Then
-                strFilterString = mandatoryCol & ">0"
-            End If
+            'If mandatoryCol <> "" Then
+            '    strFilterString = mandatoryCol & ">0"
+            'End If
+            Dim strFilterString As String = If(madatoryCol.Count > 0, String.Join(" AND ", madatoryCol.Select(Function(col) col & " > 0")), "")
             Dim _extrafielddatatable As New StringBuilder()
             Dim _extrafield_values_datatable As New StringBuilder()
             For Each dr As DataRow In _MainColumTbl.Select("(ColumnType='TextBox' OR ColumnType='CheckBox') AND " & "(UseMaster='NO' OR " & "(UseMaster='YES' AND " & "(OppMasterCode<>'' OR OppMasterCode='')))")
@@ -2629,11 +2639,47 @@ Public Class MainMasterFormRead
             e.SuppressKeyPress = True
             If TypeOf ctrl Is FlexCell.Grid Then
                 Dim grd As FlexCell.Grid = DirectCast(ctrl, FlexCell.Grid)
+                Dim gridDt As DataTable = Nothing
+                If grd.Name = "Grid1" Then
+                    gridDt = _DataTableGrid1
+                ElseIf grd.Name = "Grid2" Then
+                    gridDt = _DataTableGrid2
+                ElseIf grd.Name = "Grid3" Then
+                    gridDt = _DataTableGrid3
+                ElseIf grd.Name = "Grid4" Then
+                    gridDt = _DataTableGrid4
+                ElseIf grd.Name = "Grid5" Then
+                    gridDt = _DataTableGrid5
+                End If
+                If gridDt Is Nothing Then Exit Sub
                 _ActivatedColName = Trim(UCase(grd.Cell(0, grd.ActiveCell.Col).Tag))
-                Dim ActivetextName = grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(_ActivatedColName) + 1).Text
-                If grd.Rows - 1 = grd.ActiveCell.Row Then
-                    grd.Rows = grd.Rows + 1
-                    Call Fill_Sr_No_Item(grd, _DataTableGrid1)
+                Dim ActivetextName As String = grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(_ActivatedColName) + 1).Text
+                'Dim ActivetextName = grd.Cell(grd.ActiveCell.Row, _DataTableGrid1.Columns.IndexOf(_ActivatedColName) + 1).Text
+                'If grd.Rows - 1 = grd.ActiveCell.Row Then
+                '    grd.Rows = grd.Rows + 1
+                '    Call Fill_Sr_No_Item(grd, _DataTableGrid1)
+                'End If
+                Dim gridRows() As DataRow = _MainColumTbl.Select("ColumnType='Grid' AND CntrlName='" & grd.Name & "' AND FormDesignType='GRID DETAIL DESIGN' " & "AND DataBaseTable IS NOT NULL AND DataBaseTable<>''", "OrderNo")
+                Dim activeColIndex As Integer = _DataTableGrid1.Columns.IndexOf(_ActivatedColName)
+                If activeColIndex >= 0 AndAlso grd.Rows - 1 = grd.ActiveCell.Row Then
+                    ' Active column metadata find karein
+                    Dim activeRow As DataRow = gridRows.FirstOrDefault(Function(x) x("DataBaseColumn").ToString().Trim() = _ActivatedColName)
+                    If activeRow IsNot Nothing AndAlso activeRow("InsertAfternewColumn").ToString().Trim().ToUpper() = "Y" Then
+                        Dim oldRowNo As Integer = grd.ActiveCell.Row
+                        Dim newRowNo As Integer = grd.Rows
+                        grd.Rows += 1
+                        ' RepeatColumnextRow = Y wale columns ka data copy karein
+                        For Each dr As DataRow In gridRows
+                            If dr("RepeatColumnextRow").ToString().Trim().ToUpper() = "Y" Then
+                                Dim colName As String = dr("DataBaseColumn").ToString().Trim()
+                                Dim colIndex As Integer = _DataTableGrid1.Columns.IndexOf(colName)
+                                For colIndex = 0 To _DataTableGrid1.Columns.Count - 1
+                                    grd.Cell(newRowNo, colIndex + 1).Text = grd.Cell(oldRowNo, colIndex + 1).Text
+                                Next
+                            End If
+                        Next
+                        Call Fill_Sr_No_Item(grd, _DataTableGrid1)
+                    End If
                 End If
                 _savedefaultrowBlank(grd, _DataTableGrid1)
                 ApplyGridFormula(grd, _DataTableGrid1)
@@ -2658,24 +2704,48 @@ Public Class MainMasterFormRead
         End If
     End Sub
     Private Sub _savedefaultrowBlank(grd As FlexCell.Grid, dt As DataTable)
+        'Dim formulaStr As String = GetQuery(tmptbl, "SAVEMEDETORYCOLUMNNAME", "TOTAL COLUMN")
+        'If String.IsNullOrWhiteSpace(formulaStr) Then Exit Sub
+        'mandatoryCol = formulaStr.Trim().ToUpper()
+        'If String.IsNullOrWhiteSpace(mandatoryCol) Then Exit Sub
+        'For r As Integer = 1 To grd.Rows - 1
+        '    Dim isRowBlank As Boolean = True
+        '    For c As Integer = 1 To grd.Cols - 1
+        '        Dim val As String = grd.Cell(r, c).Text.Trim()
+        '        If val <> "" AndAlso val <> "0" AndAlso val <> "0.00" Then
+        '            isRowBlank = False
+        '            Exit For
+        '        End If
+        '    Next
+        '    If isRowBlank Then Continue For
+        '    For c As Integer = 1 To grd.Cols - 1
+        '        If grd.Cell(0, c).Text.ToUpper() = mandatoryCol Then
+        '            Dim val As String = grd.Cell(r, c).Text.Trim()
+        '            If val = "" Then
+        '                grd.Cell(r, c).Text = "0"
+        '            End If
+        '        End If
+        '    Next
+        'Next
         Dim formulaStr As String = GetQuery(tmptbl, "SAVEMEDETORYCOLUMNNAME", "TOTAL COLUMN")
         If String.IsNullOrWhiteSpace(formulaStr) Then Exit Sub
-        mandatoryCol = formulaStr.Trim().ToUpper()
-        If String.IsNullOrWhiteSpace(mandatoryCol) Then Exit Sub
+        madatoryCol = formulaStr.Trim().ToUpper().Split(","c).Select(Function(x) x.Trim()).Where(Function(x) x <> "").ToList()
+        If madatoryCol.Count = 0 Then Exit Sub
         For r As Integer = 1 To grd.Rows - 1
             Dim isRowBlank As Boolean = True
             For c As Integer = 1 To grd.Cols - 1
-                Dim val As String = grd.Cell(r, c).Text.Trim()
-                If val <> "" AndAlso val <> "0" AndAlso val <> "0.00" Then
+                Dim cellValue As String = grd.Cell(r, c).Text.Trim()
+                If cellValue <> "" AndAlso cellValue <> "0" AndAlso cellValue <> "0.00" Then
                     isRowBlank = False
                     Exit For
                 End If
             Next
             If isRowBlank Then Continue For
             For c As Integer = 1 To grd.Cols - 1
-                If grd.Cell(0, c).Text.ToUpper() = mandatoryCol Then
-                    Dim val As String = grd.Cell(r, c).Text.Trim()
-                    If val = "" Then
+                Dim colName As String = grd.Cell(0, c).Text.Trim().ToUpper()
+                If madatoryCol.Contains(colName) Then
+                    Dim cellValue As String = grd.Cell(r, c).Text.Trim()
+                    If cellValue = "" Then
                         grd.Cell(r, c).Text = "0"
                     End If
                 End If
@@ -2809,6 +2879,9 @@ Public Class MainMasterFormRead
     Private Sub _LoadDefaultData()
         View_Record()
         FormNameValue = _getformName()
+        'If _FORMMODE = "LOAD" Then
+        '    tmptbl = _GetFormQuery(FormNameValue, "TOTAL COLUMN")
+        'End If
         If _FORMMODE = "VIEW" Then
             Dim LASTCODE As String = ""
             strQuery = GetMaxCode()
@@ -2980,6 +3053,7 @@ Public Class MainMasterFormRead
 
 
     Private Sub MainMasterFormRead_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        _FORMMODE = "LOAD"
         _SELECTEDCOMPANYCODE = COMPANY_TBL.Rows(0).Item("Comp_Year_Code").ToString.Trim.PadLeft(4, "0")
         Me.KeyPreview = True
         Me.Location = New POINT(0, 0)
