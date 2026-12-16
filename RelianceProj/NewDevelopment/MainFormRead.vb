@@ -386,9 +386,11 @@ Public Class MainFormRead
                     delQry.AppendLine(AllQueries)
                     sqL = delQry.ToString
                     sql_Data_Save_Delete_Update()
+                    Interaction.MsgBox("Records Successfully Saved", MsgBoxStyle.Information, "Soft-Tex PRO")
+                Else
+                    'Interaction.MsgBox("Unable to save records. Please check all mandatory fields.", MsgBoxStyle.Exclamation, "Soft-Tex PRO - Validation Error")
                 End If
                 Dim Pcs_Row_No As Integer = 0
-                Interaction.MsgBox("Records Successfully Saved", MsgBoxStyle.Information, "Soft-Tex PRO")
                 ObjCls_General.Blank_Object(Me)
                 For Each dr As DataRow In _MainColumTbl.Select("Columntype='Grid'")
                     Dim gridname As String = dr("CntrlName").ToString().Trim()
@@ -554,6 +556,7 @@ Public Class MainFormRead
             _DataTableGrid3.Rows.Clear()
             _DataTableGrid4.Rows.Clear()
             _DataTableGrid5.Rows.Clear()
+            Dim isGridValid As Boolean = True
             Dim gridTableMap As New Dictionary(Of String, DataTable) From {{"Grid1", _DataTableGrid1}, {"Grid2", _DataTableGrid2}, {"Grid3", _DataTableGrid3}, {"Grid4", _DataTableGrid4}, {"Grid5", _DataTableGrid5}}
             Dim distinctGrids = _MainColumTbl.AsEnumerable().Where(Function(r) r("Columntype").ToString() = "Grid").Select(Function(r) r("CntrlName").ToString()).Distinct()
             For Each gridname As String In distinctGrids
@@ -563,7 +566,6 @@ Public Class MainFormRead
                 Dim dt As DataTable = gridTableMap(gridname)
                 dt.Rows.Clear()
                 For i As Integer = 1 To grd.Rows - 1
-                    'If Val(grd.Cell(i, _DataTableGrid1.Columns.IndexOf(madatoryCol) + 1).Text) > 0 Then
                     Dim isMandatoryValid As Boolean = True
 
                     For Each colName As String In madatoryCol
@@ -576,23 +578,50 @@ Public Class MainFormRead
                                 Exit For
                             End If
                         End If
-
                     Next
                     If isMandatoryValid Then
                         Dim FieldDr As DataRow = dt.NewRow()
                         Dim isRowBlank As Boolean = True
                         For j As Integer = 1 To grd.Cols - 1
                             Dim cellValue As String = grd.Cell(i, j).Text.Trim()
+                            Dim colName As String = dt.Columns(j - 1).ColumnName
                             If cellValue <> "" Then
                                 isRowBlank = False
                             End If
-                            If dt.Columns(j - 1).DataType IsNot GetType(String) Then
-                                FieldDr(j - 1) = If(cellValue = "", DBNull.Value, Val(cellValue))
+                            Dim inputRow As DataRow = _MainColumTbl.AsEnumerable().FirstOrDefault(Function(r) r("CntrlName").ToString().Trim().Equals(gridname.Trim(), StringComparison.OrdinalIgnoreCase) AndAlso r("DataBaseColumn").ToString().Replace(" ", "").Replace("_", "").Trim().Equals(colName.Replace(" ", "").Replace("_", "").Trim(), StringComparison.OrdinalIgnoreCase))
+                            Dim inputType As String = If(inputRow IsNot Nothing, inputRow("InputType").ToString().Trim(), "")
+                            'Is Numeric and Normal value zero and Blank is hold
+                            Dim excludeColumns As String() = {"BOOKTRTYPE", "BOOKVNO", "BOOKCODE"}
+                            Dim isExcluded As Boolean = excludeColumns.Contains(colName.Trim(), StringComparer.OrdinalIgnoreCase)
+                            If Not isExcluded AndAlso (inputType.Equals("Numeric", StringComparison.OrdinalIgnoreCase) OrElse inputType.Equals("Normal", StringComparison.OrdinalIgnoreCase)) AndAlso String.IsNullOrWhiteSpace(cellValue) Then
+                                Dim columnCaption As String = colName
+                                If inputRow IsNot Nothing AndAlso inputRow.Table.Columns.Contains("UserText") AndAlso Not String.IsNullOrWhiteSpace(inputRow("UserText").ToString()) Then
+                                    columnCaption = inputRow("UserText").ToString().Trim()
+                                End If
+                                MessageBox.Show("Mandatory field '" & columnCaption & "' is required in " & gridname & "." & vbCrLf & "Please enter the required value before saving.", "Soft-Tex PRO - Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                                isMandatoryValid = False
+                                isGridValid = False
+                                Exit For
+                            End If
+                            If inputType.Equals("Numeric", StringComparison.OrdinalIgnoreCase) Then
+                                ' Numeric InputType: Blank = 0
+                                If String.IsNullOrWhiteSpace(cellValue) Then
+                                    FieldDr(j - 1) = 0
+                                Else
+                                    FieldDr(j - 1) = Val(cellValue)
+                                End If
+                            ElseIf dt.Columns(j - 1).DataType IsNot GetType(String) Then
+                                ' Other Numeric DataType
+                                If String.IsNullOrWhiteSpace(cellValue) Then
+                                    FieldDr(j - 1) = 0
+                                Else
+                                    FieldDr(j - 1) = Val(cellValue)
+                                End If
                             Else
                                 FieldDr(j - 1) = cellValue
                             End If
                         Next
-                        If Not isRowBlank Then
+                        If Not isRowBlank AndAlso isMandatoryValid Then
                             dt.Rows.Add(FieldDr)
                         End If
                     Else
@@ -614,7 +643,14 @@ Public Class MainFormRead
                         'End If
                     End If
                 Next
+
             Next
+            If Not isGridValid Then
+                For Each dt As DataTable In gridTableMap.Values
+                    dt.Rows.Clear()
+                Next
+                Exit Sub
+            End If
         Catch ex As Exception
             MsgBox(ex.ToString)
         Finally
@@ -830,7 +866,7 @@ Public Class MainFormRead
     End Function
 
     Private Function SqlValue(value As String) As String
-        If String.IsNullOrWhiteSpace(value) Then Return "NULL"
+        If String.IsNullOrWhiteSpace(value) Then Return "0"
         If IsNumeric(value) Then Return value
         Return "'" & value.Replace("'", "''") & "'"
     End Function
@@ -1517,576 +1553,6 @@ Public Class MainFormRead
             Me.Controls.Add(ctrl)
         End If
     End Sub
-#End Region
-
-#Region "Old view Region"
-    '    Private Sub View_Record()
-    '        Try
-    '            Dim EntryNo As Integer = 1
-    '            Dim _Grid1ColNames As New StringBuilder()
-    '            Dim _Grid1HeaderNames As New List(Of String)
-    '            Dim View_Filter_Condition As String = " AND FormName='" & MainLoadFormName & "' "
-    '            UseChallanview.MainLoadFormName1 = MainLoadFormName
-    '            DynamicTabControl = Nothing
-    '            CurrentTabPage = Nothing
-    '            Dim CurrentDynamicTabControl As TabControl = Nothing
-    '            Dim DynamicTabControls As New List(Of TabControl)
-    '            If MainLoadFormName = "" Then
-    '                BtnUpdatepos.Enabled = False
-    '                btnmovecontrol.Enabled = False
-    '                Exit Sub
-    '            End If
-    '            If _MainColumTbl IsNot Nothing AndAlso _MainColumTbl.Rows.Count > 0 Then
-    '                For Each dr As DataRow In _MainColumTbl.Select("IsNull(CntrlId,0) <> 0")
-    '                    Dim oldName As String = dr("CntrlName").ToString().Trim()
-    '                    RemoveControlIfExists(oldName)
-    '                    RemoveControlIfExists("Lbl_" & oldName)
-    '                Next
-    '            End If
-    '            _strQuery = New StringBuilder()
-    '            With _strQuery
-    '                .Append("Select * FROM " & _DatabaseTableName & " WHERE 1=1 ")
-    '                .Append(View_Filter_Condition)
-    '            End With
-    '            RS = _strQuery.ToString
-    '            MenuDesign_QueryLoad()
-    '            _MainColumTbl = DefaltSoftTable.Copy
-    '            Dim _UseMasterTabl As New DataTable
-    '            _UseMasterTabl = _MainColumTbl.Clone()
-    '            '_Bookcode = ""
-    '            For Each dr As DataRow In _MainColumTbl.Select("USEMASTER='YES'")
-    '                _UseMasterTabl.ImportRow(dr)
-    '            Next
-    '#Region "Dynamic Form Controls"
-    '            Dim _CntlMasterTabl As New DataTable
-    '            _CntlMasterTabl = _MainColumTbl.Clone()
-    '            Dim topPos As Integer = 0
-    '            Dim leftPos As Integer = 0
-    '            Dim height As Integer = 25
-    '            Dim width As Integer = 100
-    '            For Each dr As DataRow In _MainColumTbl.Select("IsNull(CntrlId,0) <> 0")
-    '                Dim colType As String = dr("ColumnType").ToString().Trim()
-    '                If Not colType.Equals("TabControl", StringComparison.OrdinalIgnoreCase) Then
-    '                    Continue For
-    '                End If
-    '                Dim Name As String = dr("CntrlName").ToString().Trim()
-    '                Dim Tag As String = dr("DataBaseColumn").ToString().Trim()
-    '                leftPos = Val(dr("LocationX").ToString())
-    '                topPos = Val(dr("LocationY").ToString())
-    '                width = Val(dr("SizeWidth").ToString())
-    '                height = Val(dr("SizeHeight").ToString())
-    '                Dim tabControl As New TabControl()
-    '                Dim tabControlName As String = Name
-    '                If String.IsNullOrWhiteSpace(tabControlName) Then
-    '                    tabControlName = "TabControl"
-    '                End If
-    '                Dim baseName As String = tabControlName
-    '                Dim counter As Integer = 1
-    '                While Me.Controls.ContainsKey(tabControlName)
-    '                    tabControlName = baseName & "_" & counter.ToString()
-    '                    counter += 1
-    '                End While
-    '                tabControl.Name = tabControlName
-    '                tabControl.Left = leftPos + 130
-    '                tabControl.Top = topPos
-    '                tabControl.Width = width
-    '                tabControl.Height = height
-    '                tabControl.Tag = Tag
-    '                tabControl.TabIndex = TabIndex
-    '                Dim tabNames As New List(Of String)
-    '                If _MainColumTbl.Columns.Contains("TabName") Then
-    '                    Dim tabNameValue As String = dr("TabName").ToString().Trim()
-    '                    If tabNameValue <> "" Then
-    '                        tabNames = tabNameValue.Split(","c).Select(Function(x) x.Trim()).Where(Function(x) x <> "").ToList()
-    '                    End If
-    '                End If
-    '                Dim tabElements As Integer = 0
-    '                If _MainColumTbl.Columns.Contains("TabElements") Then
-    '                    Integer.TryParse(dr("TabElements").ToString().Trim(), tabElements)
-    '                End If
-    '                If tabElements <= 0 Then
-    '                    tabElements = tabNames.Count
-    '                End If
-    '                For tabNo As Integer = 1 To tabElements
-    '                    If tabNo > tabNames.Count Then
-    '                        Exit For
-    '                    End If
-    '                    Dim tabCaption As String = tabNames(tabNo - 1).Trim()
-    '                    If String.IsNullOrWhiteSpace(tabCaption) Then
-    '                        Continue For
-    '                    End If
-    '                    Dim tabPage As New TabPage()
-    '                    tabPage.Name = tabControl.Name & "_Tab" & tabNo.ToString()
-    '                    tabPage.Text = tabCaption
-    '                    tabPage.Tag = tabNo
-    '                    tabControl.TabPages.Add(tabPage)
-    '                Next
-    '                Me.Controls.Add(tabControl)
-    '                DynamicTabControls.Add(tabControl)
-    '                If CurrentDynamicTabControl Is Nothing Then
-    '                    CurrentDynamicTabControl = tabControl
-    '                    DynamicTabControl = tabControl
-    '                    If tabControl.TabPages.Count > 0 Then
-    '                        tabControl.SelectedIndex = 0
-    '                        CurrentTabPage = tabControl.TabPages(0)
-    '                    End If
-    '                End If
-    '                AddHandler tabControl.SelectedIndexChanged,
-    '                        Sub(sender As Object, e As EventArgs)
-    '                            Dim tc As TabControl = TryCast(sender, TabControl)
-    '                            If tc Is Nothing Then Return
-    '                            If tc.SelectedTab Is Nothing Then Return
-    '                            CurrentDynamicTabControl = tc
-    '                            DynamicTabControl = tc
-    '                            CurrentTabPage = tc.SelectedTab
-    '                        End Sub
-    '                AddHandler tabControl.MouseDown, AddressOf Control_MouseDown
-    '                AddHandler tabControl.MouseMove, AddressOf Control_MouseMove
-    '                AddHandler tabControl.MouseUp, AddressOf Control_MouseUp
-    '            Next
-    '            If DynamicTabControls.Count > 0 Then
-    '                CurrentDynamicTabControl = DynamicTabControls(0)
-    '                DynamicTabControl = DynamicTabControls(0)
-    '                If DynamicTabControls(0).TabPages.Count > 0 Then
-    '                    DynamicTabControls(0).SelectedIndex = 0
-    '                    CurrentTabPage = DynamicTabControls(0).TabPages(0)
-    '                End If
-    '            End If
-    '            For Each dr As DataRow In _MainColumTbl.Select("IsNull(CntrlId,0) <> 0")
-    '                Dim _InputType As String = dr("INPUTTYPE").ToString().Trim()
-    '                Dim usemasterkey As String = dr("USEMASTERKEY").ToString().Trim()
-    '                Dim colType As String = dr("ColumnType").ToString().Trim()
-    '                Dim HeaderName As String = dr("UserText").ToString().Trim()
-    '                Dim Name As String = dr("CntrlName").ToString().Trim()
-    '                Dim visible As String = dr("Visible").ToString().Trim()
-    '                Dim controlTableRows() As DataRow = _MainColumTbl.Select("CntrlName='" & Name.Replace("'", "''") & "' AND " & "DataBaseTable IS NOT NULL AND " & "DataBaseTable<>''")
-    '                If controlTableRows.Length > 0 Then
-    '                    _TblName = controlTableRows(0)("DataBaseTable").ToString().Trim()
-    '                Else
-    '                    _TblName = ""
-    '                End If
-    '                Dim Tabindex As Integer = 0
-    '                Integer.TryParse(dr("Tabindex").ToString(), Tabindex)
-    '                Dim code As String = dr("Bookcode").ToString().Trim()
-    '                If code <> "" AndAlso Not _BookBehaviour.Contains(code) Then
-    '                    _BookBehaviour.Add(code)
-    '                End If
-    '                Dim categorycode As String = dr("BookName").ToString().Trim()
-    '                If categorycode <> "" AndAlso Not _Bookcategory.Contains(categorycode) Then
-    '                    _Bookcategory.Add(categorycode)
-    '                End If
-    '                Dim colName As String = dr("DataBaseColumn").ToString().Trim()
-    '                Dim formtype As String = dr("FormType").ToString().Trim()
-    '                If formtype = "ENTRY FORM" Then
-    '                    If _FORMMODE = "EDIT" Or _FORMMODE = "DELETE" Then
-    '                        'EntryNo = _GetMaxEntryNo(_Bookcode)
-    '                    End If
-    '                End If
-    '                If usemasterkey = "Y" Then
-    '                    _KeyFieldName = colName
-    '                End If
-    '                Dim Tag As String = dr("DataBaseColumn").ToString()
-    '                Dim oppMasterCode As String = dr("OppMasterCode").ToString()
-    '                Dim _Readonly As String = dr("ReadOnly").ToString()
-    '                FormId = dr("FormId").ToString()
-    '                Id = dr("Id").ToString()
-    '                If colType.Equals("TabControl", StringComparison.OrdinalIgnoreCase) Then
-    '                    Continue For
-    '                End If
-    '                leftPos = Val(dr("LocationX").ToString())
-    '                topPos = Val(dr("LocationY").ToString())
-    '                width = Val(dr("SizeWidth").ToString())
-    '                height = Val(dr("SizeHeight").ToString())
-    '                Dim tabCountNo As Integer = 0
-    '                If _MainColumTbl.Columns.Contains("TabCountNo") Then
-    '                    If Not IsDBNull(dr("TabCountNo")) Then
-    '                        Integer.TryParse(dr("TabCountNo").ToString().Trim(), tabCountNo)
-    '                    End If
-    '                End If
-    '                Dim targetTabControlName As String = ""
-    '                If _MainColumTbl.Columns.Contains("TabControlName") Then
-    '                    If Not IsDBNull(dr("TabControlName")) Then
-    '                        targetTabControlName = dr("TabControlName").ToString().Trim()
-    '                    End If
-    '                End If
-    '                Dim targetTabControl As TabControl = Nothing
-    '                Dim targetTabPage As TabPage = Nothing
-    '                Dim tabNo As Integer = 0
-    '                Integer.TryParse(dr("TabCountNo").ToString().Trim(), tabNo)
-    '                If targetTabControlName <> "" Then
-    '                    For Each tc As TabControl In DynamicTabControls
-    '                        For Each tp As TabPage In tc.TabPages
-    '                            Dim pageNo As Integer = 0
-    '                            Integer.TryParse(tp.Tag?.ToString(), pageNo)
-    '                            If pageNo = tabNo Then
-    '                                targetTabPage = tp
-    '                                Exit For
-    '                            End If
-    '                        Next
-    '                        If targetTabPage IsNot Nothing Then Exit For
-    '                    Next
-    '                End If
-    '                If targetTabControl Is Nothing AndAlso DynamicTabControls.Count = 1 Then
-    '                    targetTabControl = DynamicTabControls(0)
-    '                End If
-    '                'Dim targetTabPage As TabPage = Nothing
-    '                If tabCountNo >= 1 AndAlso targetTabControl IsNot Nothing Then
-    '                    If tabCountNo <= targetTabControl.TabPages.Count Then
-    '                        targetTabPage = targetTabControl.TabPages(tabCountNo - 1)
-    '                    End If
-    '                End If
-    '                If _InputType.Equals("SpacerType", StringComparison.OrdinalIgnoreCase) Then
-    '                    Dim lblSpacer As New Label()
-    '                    lblSpacer.Name = "Lbl_" & Name
-    '                    lblSpacer.Text = HeaderName
-    '                    lblSpacer.AutoSize = False
-    '                    lblSpacer.Width = 120
-    '                    lblSpacer.Height = height
-    '                    lblSpacer.Visible = dr("Visible").ToString().Trim().Equals("Y", StringComparison.OrdinalIgnoreCase)
-    '                    lblSpacer.TextAlign = ContentAlignment.MiddleLeft
-    '                    If leftPos < 0 Then
-    '                        lblSpacer.Left = leftPos + 10
-    '                    Else
-    '                        lblSpacer.Left = leftPos
-    '                    End If
-    '                    lblSpacer.Top = topPos
-    '                    If targetTabPage IsNot Nothing Then
-    '                        targetTabPage.Controls.Add(lblSpacer)
-    '                    Else
-    '                        If CurrentDynamicTabControl Is Nothing Then
-    '                            Me.Controls.Add(lblSpacer)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    End If
-    '                    Dim cmb As New System.Windows.Forms.ComboBox()
-    '                    cmb.Name = Name.Trim()
-    '                    cmb.Left = leftPos + 130
-    '                    cmb.Top = topPos
-    '                    cmb.Width = width
-    '                    cmb.Height = height
-    '                    cmb.DropDownStyle = ComboBoxStyle.DropDownList
-    '                    cmb.TabIndex = Tabindex
-    '                    cmb.Tag = colName
-    '                    cmb.Visible = dr("Visible").ToString().Trim().Equals("Y", StringComparison.OrdinalIgnoreCase)
-    '                    cmb.AccessibleName = colName
-    '                    cmb.AccessibleDescription = colName
-    '                    Dim spacerValue As String = ""
-    '                    If _MainColumTbl.Columns.Contains("SpacerString") Then
-    '                        If Not IsDBNull(dr("SpacerString")) Then
-    '                            spacerValue = dr("SpacerString").ToString().Trim()
-    '                        End If
-    '                    End If
-    '                    cmb.Items.Clear()
-    '                    If spacerValue <> "" Then
-    '                        For Each item As String In spacerValue.Split(","c)
-    '                            Dim itemValue As String = item.Trim()
-    '                            If itemValue <> "" Then
-    '                                cmb.Items.Add(itemValue)
-    '                            End If
-    '                        Next
-    '                    End If
-    '                    If cmb.Items.Count > 0 Then
-    '                        Dim gridColumnIndex As Integer = 0
-    '                        If Not IsDBNull(dr("OrderNo")) Then
-    '                            Integer.TryParse(dr("OrderNo").ToString(), gridColumnIndex)
-    '                        End If
-    '                        gridColumnIndex = gridColumnIndex Mod cmb.Items.Count
-    '                        cmb.SelectedIndex = gridColumnIndex
-    '                    Else
-    '                        cmb.SelectedIndex = -1
-    '                    End If
-    '                    If targetTabPage IsNot Nothing Then
-    '                        targetTabPage.Controls.Add(cmb)
-    '                    Else
-    '                        If CurrentDynamicTabControl Is Nothing Then
-    '                            Me.Controls.Add(cmb)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    End If
-    '                    Dim useChallan As String = ""
-
-    '                    If _MainColumTbl.Columns.Contains("UseChallan") AndAlso Not IsDBNull(dr("UseChallan")) Then
-    '                        useChallan = dr("UseChallan").ToString().Trim()
-    '                    End If
-    '                    AddHandler lblSpacer.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler lblSpacer.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler lblSpacer.MouseUp, AddressOf Control_MouseUp
-    '                    AddHandler cmb.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler cmb.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler cmb.MouseUp, AddressOf Control_MouseUp
-    '                    If useChallan.Equals("YES", StringComparison.OrdinalIgnoreCase) Then
-    '                        AddHandler cmb.KeyDown, AddressOf SpacerComboBox_KeyDown
-    '                    Else
-    '                        'AddHandler cmb.KeyDown, AddressOf SpacerComboBox_KeyDown
-    '                    End If
-    '                    Continue For
-    '                End If
-    '                Dim NeedLabel As Boolean = True
-    '                If colType.Equals("CheckBox", StringComparison.OrdinalIgnoreCase) OrElse colType.Equals("ImgAdd", StringComparison.OrdinalIgnoreCase) OrElse colType.Equals("ImgView", StringComparison.OrdinalIgnoreCase) OrElse colType.Equals("Grid", StringComparison.OrdinalIgnoreCase) OrElse colType.Equals("TabControl", StringComparison.OrdinalIgnoreCase) Then
-    '                    NeedLabel = False
-    '                End If
-    '                If Name.Equals("Grid1", StringComparison.OrdinalIgnoreCase) OrElse Name.Equals("Grid2", StringComparison.OrdinalIgnoreCase) OrElse Name.Equals("Grid3", StringComparison.OrdinalIgnoreCase) OrElse Name.Equals("Grid4", StringComparison.OrdinalIgnoreCase) OrElse Name.Equals("Grid5", StringComparison.OrdinalIgnoreCase) Then
-    '                    NeedLabel = False
-    '                End If
-    '                If visible.Equals("N", StringComparison.OrdinalIgnoreCase) Then
-    '                    NeedLabel = False
-    '                End If
-    '                If HeaderName <> "" AndAlso NeedLabel Then
-    '                    Dim lbl As New Label()
-    '                    lbl.Name = "Lbl_" & Name
-    '                    lbl.Text = HeaderName
-    '                    lbl.Left = Math.Max(5, leftPos)
-    '                    lbl.Top = topPos
-    '                    lbl.Width = 120
-    '                    lbl.Height = Math.Max(20, height)
-    '                    lbl.TextAlign = ContentAlignment.MiddleLeft
-    '                    lbl.AutoSize = False
-    '                    If tabCountNo > 0 Then
-    '                        If targetTabPage IsNot Nothing Then
-    '                            targetTabPage.Controls.Add(lbl)
-    '                        End If
-    '                    Else
-    '                        Me.Controls.Add(lbl)
-    '                    End If
-    '                    AddHandler lbl.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler lbl.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler lbl.MouseUp, AddressOf Control_MouseUp
-    '                End If
-    '                If colType.Equals("TextBox", StringComparison.OrdinalIgnoreCase) AndAlso visible.Equals("Y", StringComparison.OrdinalIgnoreCase) Then
-    '                    Dim txt As New TextBox()
-    '                    txt.Name = Name
-    '                    txt.Left = leftPos + 130
-    '                    txt.Top = topPos
-    '                    txt.Width = width
-    '                    txt.Height = height
-    '                    txt.TabIndex = Tabindex
-    '                    Dim userTextValue As String = dr("UserText").ToString().Trim()
-    '                    Dim databaseColumn As String = dr("DataBaseColumn").ToString().Trim()
-    '                    If userTextValue.StartsWith("Attach Image", StringComparison.OrdinalIgnoreCase) Then
-    '                        txt.Tag = userTextValue
-    '                        txt.AccessibleName = databaseColumn
-    '                        txt.AccessibleDescription = ""
-    '                    Else
-    '                        txt.AccessibleDescription = databaseColumn
-    '                        If dr("UseMaster").ToString().Trim().Equals("YES", StringComparison.OrdinalIgnoreCase) Then
-    '                            'txt.Tag = userTextValue
-    '                            txt.Tag = databaseColumn
-    '                            Dim fields As New StringBuilder()
-    '                            Dim values As New StringBuilder()
-    '                            Dim columnName As String = dr("DataBaseColumn").ToString().Trim()
-    '                            Dim ctrlName As String = dr("CntrlName").ToString().Trim()
-    '                            Dim oppMasterCode1 As String = dr("OppMasterCode").ToString().Trim()
-    '                            If Not String.IsNullOrWhiteSpace(oppMasterCode1) Then
-    '                                Dim existingItem = _UniqueValues.FirstOrDefault(Function(x) String.Equals(x.Item1, ctrlName, StringComparison.OrdinalIgnoreCase))
-    '                                If existingItem IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(existingItem.Item3.ToString().Trim()) Then
-    '                                    _Bookcode = existingItem.Item3.ToString().Trim()
-    '                                End If
-    '                                If _Bookcode <> "" Then
-    '                                    sqL = "select * from mstbook where bookcode='" & _Bookcode & "'"
-    '                                    sql_connect_slect()
-    '                                    If DefaltSoftTable.Rows.Count > 0 Then
-    '                                        _Booktrtype = DefaltSoftTable.Rows(0).Item("booktrtype").ToString()
-    '                                    Else
-    '                                        MsgBox("Book Not Find Please Define Book", MsgBoxStyle.Critical)
-    '                                    End If
-    '                                End If
-    '                            End If
-    '                        Else
-    '                            txt.Tag = databaseColumn
-    '                            txt.AccessibleDescription = databaseColumn
-    '                        End If
-    '                    End If
-
-    '                    If _Readonly.Equals("Y", StringComparison.OrdinalIgnoreCase) Then
-    '                        txt.ReadOnly = True
-    '                    Else
-    '                        txt.ReadOnly = False
-    '                    End If
-    '                    If tabCountNo > 0 Then
-    '                        If targetTabPage IsNot Nothing Then
-    '                            targetTabPage.Controls.Add(txt)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    Else
-    '                        Me.Controls.Add(txt)
-    '                    End If
-    '                    If formtype = "ENTRY FORM" Then
-    '                        If Tag = "ENTRYNO" Then
-    '                            txtEntryno = Name
-    '                            'If _FORMMODE = "EDIT" Or _FORMMODE = "DELETE" Or _FORMMODE = "VIEW" Then
-    '                            If _FORMMODE = "EDIT" Or _FORMMODE = "DELETE" Then
-    '                                AddHandler txt.KeyDown, AddressOf EntryNoControl_KeyDown
-    '                            End If
-    '                        End If
-    '                        If _InputType.Equals("DateBox", StringComparison.OrdinalIgnoreCase) Then
-    '                            txt.MaxLength = 10
-    '                            txt.Text = Today.ToString("dd/MM/yyyy")
-    '                            AddHandler txt.KeyPress, AddressOf DateBox_KeyPress
-    '                            AddHandler txt.Leave, AddressOf DateBox_Validate
-    '                        End If
-    '                        If txt.TabIndex = 1 Then
-    '                            txt.Focus()
-    '                        End If
-    '                    End If
-    '                    AddHandler txt.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler txt.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler txt.MouseUp, AddressOf Control_MouseUp
-    '                    AddHandler txt.KeyDown, AddressOf Control_KeyDown
-
-    '                End If
-    '                If colType.Equals("ImgAdd", StringComparison.OrdinalIgnoreCase) Then
-    '                    Dim btn As New SimpleButton()
-    '                    btn.Name = Name
-    '                    btn.Left = leftPos + 130
-    '                    btn.Top = topPos
-    '                    btn.Width = 65
-    '                    btn.Height = 30
-    '                    btn.Text = HeaderName
-    '                    btn.Font = New Font("Verdana", 10, FontStyle.Bold)
-    '                    If Me.SBimgadd.ImageOptions.Image IsNot Nothing Then
-    '                        btn.ImageOptions.Image = New Bitmap(Me.SBimgadd.ImageOptions.Image)
-    '                    End If
-    '                    btn.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter
-    '                    Dim buttonNo As Integer = 0
-    '                    If Name.StartsWith("ImgAdd", StringComparison.OrdinalIgnoreCase) Then
-    '                        Dim numberPart As String = Name.Substring("ImgAdd".Length)
-    '                        If Integer.TryParse(numberPart, buttonNo) Then
-    '                            btn.Tag = "Attach Image" & buttonNo.ToString()
-    '                        Else
-    '                            btn.Tag = Tag
-    '                        End If
-    '                    Else
-    '                        btn.Tag = Tag
-    '                    End If
-    '                    If tabCountNo > 0 Then
-    '                        If targetTabPage IsNot Nothing Then
-    '                            targetTabPage.Controls.Add(btn)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    Else
-    '                        Me.Controls.Add(btn)
-    '                    End If
-    '                    AddHandler btn.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler btn.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler btn.MouseUp, AddressOf Control_MouseUp
-    '                    AddHandler btn.Click, AddressOf ButtonImgAdd_Click
-    '                End If
-    '                If colType.Equals("ImgView", StringComparison.OrdinalIgnoreCase) Then
-    '                    Dim btn As New SimpleButton()
-    '                    btn.Name = Name
-    '                    btn.Left = leftPos + 130
-    '                    btn.Top = topPos
-    '                    btn.Width = 65
-    '                    btn.Height = 30
-    '                    btn.Text = HeaderName
-    '                    btn.Font = New Font("Verdana", 10, FontStyle.Bold)
-    '                    If Me.SBImgView.ImageOptions.Image IsNot Nothing Then
-    '                        btn.ImageOptions.Image = New Bitmap(Me.SBImgView.ImageOptions.Image)
-    '                    End If
-    '                    btn.ImageOptions.ImageToTextAlignment = DevExpress.XtraEditors.ImageAlignToText.LeftCenter
-    '                    Dim buttonNo As Integer = 0
-    '                    If Name.StartsWith("ImgView", StringComparison.OrdinalIgnoreCase) Then
-    '                        Dim numberPart As String = Name.Substring("ImgView".Length)
-    '                        If Integer.TryParse(numberPart, buttonNo) Then
-    '                            btn.Tag = "Attach Image" & buttonNo.ToString()
-    '                        Else
-    '                            btn.Tag = Tag
-    '                        End If
-    '                    Else
-    '                        btn.Tag = Tag
-    '                    End If
-    '                    If tabCountNo > 0 Then
-    '                        If targetTabPage IsNot Nothing Then
-    '                            targetTabPage.Controls.Add(btn)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    Else
-    '                        Me.Controls.Add(btn)
-    '                    End If
-    '                    AddHandler btn.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler btn.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler btn.MouseUp, AddressOf Control_MouseUp
-    '                    AddHandler btn.Click, AddressOf ButtonImgAdd_Click
-    '                End If
-    '                If colType.Equals("CheckBox", StringComparison.OrdinalIgnoreCase) Then
-    '                    Dim chk As New CheckBox()
-    '                    chk.Name = Name.Trim()
-    '                    chk.Text = HeaderName
-    '                    chk.Left = leftPos + 130
-    '                    chk.Top = topPos
-    '                    chk.Width = width
-    '                    chk.Height = height
-    '                    chk.TabIndex = Tabindex
-    '                    chk.Tag = colName
-    '                    chk.AccessibleName = colName
-    '                    chk.AccessibleDescription = colName
-    '                    If tabCountNo > 0 Then
-    '                        If targetTabPage IsNot Nothing Then
-    '                            targetTabPage.Controls.Add(chk)
-    '                        Else
-    '                            Continue For
-    '                        End If
-    '                    Else
-    '                        Me.Controls.Add(chk)
-    '                    End If
-    '                    AddHandler chk.MouseDown, AddressOf Control_MouseDown
-    '                    AddHandler chk.MouseMove, AddressOf Control_MouseMove
-    '                    AddHandler chk.MouseUp, AddressOf Control_MouseUp
-    '                End If
-    '                If colType = "Grid" Then
-    '                    Dim gridname As String = dr("CntrlName").ToString().Trim()
-    '                    If gridname = "Grid1" Then
-    '                        Dim grid1 As FlexCell.Grid = SetupFlexGrid(gridname, _DataTableGrid1, leftPos, topPos, width, height, oppMasterCode, Tabindex)
-    '                        'Fill_Current_Row_Sr_No(_DataTableGrid1, grid1)
-    '                        If grid1 IsNot Nothing Then
-    '                            grid1.Visible = True
-    '                            grid1.Enabled = True
-    '                            Fill_Current_Row_Sr_No(_DataTableGrid1, grid1)
-    '                        End If
-    '                    ElseIf gridname = "Grid2" Then
-    '                        Dim grid2 As FlexCell.Grid = SetupFlexGrid(gridname, _DataTableGrid2, leftPos, topPos, width, height, oppMasterCode, Tabindex)
-    '                        If grid2 IsNot Nothing Then
-    '                            grid2.Visible = True
-    '                            grid2.Enabled = True
-    '                            Fill_Current_Row_Sr_No(_DataTableGrid2, grid2)
-    '                        End If
-    '                    ElseIf gridname = "Grid3" Then
-    '                        Dim grid3 As FlexCell.Grid = SetupFlexGrid(gridname, _DataTableGrid3, leftPos, topPos, width, height, oppMasterCode, Tabindex)
-    '                        If grid3 IsNot Nothing Then
-    '                            grid3.Visible = True
-    '                            grid3.Enabled = True
-    '                            Fill_Current_Row_Sr_No(_DataTableGrid3, grid3)
-    '                        End If
-    '                    ElseIf gridname = "Grid4" Then
-    '                        Dim grid4 As FlexCell.Grid = SetupFlexGrid(gridname, _DataTableGrid4, leftPos, topPos, width, height, oppMasterCode, Tabindex)
-    '                        If grid4 IsNot Nothing Then
-    '                            grid4.Visible = True
-    '                            grid4.Enabled = True
-    '                            Fill_Current_Row_Sr_No(_DataTableGrid4, grid4)
-    '                        End If
-    '                    ElseIf gridname = "Grid5" Then
-    '                        Dim grid5 As FlexCell.Grid = SetupFlexGrid(gridname, _DataTableGrid5, leftPos, topPos, width, height, oppMasterCode, Tabindex)
-    '                        If grid5 IsNot Nothing Then
-    '                            grid5.Visible = True
-    '                            grid5.Enabled = True
-    '                            Fill_Current_Row_Sr_No(_DataTableGrid5, grid5)
-    '                        End If
-    '                    End If
-    '                End If
-    '            Next
-    '#End Region
-    '            BtnUpdatepos.Enabled = True
-    '            btnmovecontrol.Enabled = True
-    '        Catch ex As Exception
-    '            MsgBox(ex.ToString(), MsgBoxStyle.Critical, "Soft-Tex PRO")
-    '        Finally
-    '        End Try
-    '    End Sub
 #End Region
 #Region "Use Challan"
     Private Sub SpacerComboBox_KeyDown(sender As Object, e As KeyEventArgs)
@@ -2829,29 +2295,6 @@ Public Class MainFormRead
         End If
     End Sub
     Private Sub _savedefaultrowBlank(grd As FlexCell.Grid, dt As DataTable)
-        'Dim formulaStr As String = GetQuery(tmptbl, "SAVEMEDETORYCOLUMNNAME", "TOTAL COLUMN")
-        'If String.IsNullOrWhiteSpace(formulaStr) Then Exit Sub
-        'madatoryCol = formulaStr.Trim().ToUpper()
-        'If String.IsNullOrWhiteSpace(madatoryCol) Then Exit Sub
-        'For r As Integer = 1 To grd.Rows - 1
-        '    Dim isRowBlank As Boolean = True
-        '    For c As Integer = 1 To grd.Cols - 1
-        '        Dim val As String = grd.Cell(r, c).Text.Trim()
-        '        If val <> "" AndAlso val <> "0" AndAlso val <> "0.00" Then
-        '            isRowBlank = False
-        '            Exit For
-        '        End If
-        '    Next
-        '    If isRowBlank Then Continue For
-        '    For c As Integer = 1 To grd.Cols - 1
-        '        If grd.Cell(0, c).Text.ToUpper() = madatoryCol Then
-        '            Dim val As String = grd.Cell(r, c).Text.Trim()
-        '            If val = "" Then
-        '                grd.Cell(r, c).Text = "0"
-        '            End If
-        '        End If
-        '    Next
-        'Next
         Dim formulaStr As String = GetQuery(tmptbl, "SAVEMEDETORYCOLUMNNAME", "TOTAL COLUMN")
         If String.IsNullOrWhiteSpace(formulaStr) Then Exit Sub
         madatoryCol = formulaStr.Trim().ToUpper().Split(","c).Select(Function(x) x.Trim()).Where(Function(x) x <> "").ToList()

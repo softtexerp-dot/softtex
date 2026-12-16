@@ -3119,7 +3119,7 @@ Public Class MainFrmDesigner
                     'LoadFormDesignAfteredit(_BookCode)
                 ElseIf txtfrmtype.Text.Trim = "MASTER FORM" AndAlso Txt_FormId.Text.Trim > "" Then
                     Ctl_BookName.Text = ""
-                    LoadFormDesign()
+                    'LoadFormDesign()
                 Else
                     If txtfrmtype.Text.Trim = "MASTER FORM" AndAlso Txt_FormId.Text.Trim > "" Then
                         Ctl_BookName.Text = ""
@@ -3153,7 +3153,6 @@ Public Class MainFrmDesigner
                             Dim _LoadQuery = NewSelectionList.MstBookcategorySelection("")
                             Dim SelectedaccountCode As New List(Of String)
                             Dim ExtracolumnsToHide = {""}
-
                             Dim selected = MultyAccountSelectionForm(_LoadQuery, GetType(Store_Item), "", "MULTY", SelectedaccountCode, ExtracolumnsToHide)
                             If selected IsNot Nothing Then
                                 Dim List = CType(selected, List(Of Dictionary(Of String, Object)))
