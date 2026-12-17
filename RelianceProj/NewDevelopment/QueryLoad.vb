@@ -1,4 +1,5 @@
 ﻿Imports System.Text
+Imports DevExpress.XtraRichEdit.Import.OpenXml
 
 Public Class QueryLoad
 
@@ -23,11 +24,23 @@ Public Class QueryLoad
 
     Dim filePath As String
     Private CurrentBackNumber As Integer = 0
+    Private ActiveTxtTypeTextBox As TextBox = Nothing
+    Private PendingLastCode As String = ""
+    Private MainMasterId As Int64 = 0
 
     Private Sub QueryLoad_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.KeyPreview = True
         Me.Location = New Point(0, 60)
         _FrmLoad = True
+        Dim lst As New ListBox
+        lst.Name = "lstTxtType"
+        lst.Visible = False
+        lst.Items.AddRange(New String() {"VIEW", "PRINT", "TOTAL COLUMN", "USE CHALLAN"})
+        Me.Controls.Add(lst)
+        lst.BringToFront()
+        'AddHandler lst.Click, AddressOf lstTxtType_Click
+        AddHandler lst.KeyDown, AddressOf lstTxtType_KeyDown
+        AddHandler lst.SelectedIndexChanged, AddressOf lstTxtType_SelectedIndexChanged
         TxtType.Text = "VIEW"
         Txt_Active.Text = "YES"
         'GetformName = MainFormRead._getformName()
@@ -41,6 +54,37 @@ Public Class QueryLoad
         UC_Buttons1._ButtonEnableDisable("LOAD")
         AttachButtonFocusEvents(Me)
         _FrmLoad = False
+    End Sub
+    Private Sub lstTxtType_KeyDown(sender As Object, e As KeyEventArgs)
+        If e.KeyCode = Keys.Enter Then
+            lstTxtType_Click(sender, EventArgs.Empty)
+            e.SuppressKeyPress = True
+        ElseIf e.KeyCode = Keys.Escape Then
+            DirectCast(sender, ListBox).Visible = False
+            If TxtType IsNot Nothing Then
+                TxtType.Focus()
+            End If
+        End If
+    End Sub
+    Private Sub lstTxtType_Click(sender As Object, e As EventArgs)
+        Dim lst As ListBox = DirectCast(sender, ListBox)
+        If lst.SelectedItem Is Nothing Then Exit Sub
+        TxtType.Text = lst.SelectedItem.ToString()
+        lst.Visible = False
+        If TxtType.Text.Trim().ToUpper() = "TOTAL COLUMN" Then
+            Label3.Visible = True
+            Label2.Visible = True
+            Txt_CntrlName.Visible = True
+        Else
+            Label3.Visible = False
+            Label2.Visible = False
+            Txt_CntrlName.Visible = False
+        End If
+        ' Selection ke baad ALTER_FORM execute hoga
+        If _FORMMODE = "EDIT" AndAlso PendingLastCode <> "" Then
+            ALTER_FORM(PendingLastCode, TxtType.Text, MainMasterId)
+        End If
+        TxtType.Focus()
     End Sub
     Private Sub CreateButtonsControl()
 
@@ -62,7 +106,7 @@ Public Class QueryLoad
         AddHandler UC_Buttons1.CloseClick, AddressOf UC_Buttons1_CloseClick
     End Sub
     Private Sub SamplerRateContract_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
-        UC_Buttons1.HideButtons("BtnPrint", "BtnReports", "BtnView")
+        UC_Buttons1.HideButtons("BtnBack", "BtnNext", "BtnPrint", "BtnReports", "BtnView")
     End Sub
 #Region "Button Click"
     Private Sub UC_Buttons1_AddClick()
@@ -71,33 +115,27 @@ Public Class QueryLoad
         _FrmLoad = False
         Call Ctrl_Visible_True(Me.Controls)
         UC_Buttons1._ButtonEnableDisable(_FORMMODE)
+        'If Validate_Form_Values() = False Then Exit Sub
         If _FORMMODE = "ADD" Then
             TxtType.Focus()
             Txt_CntrlName.Visible = False
         End If
         UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
     End Sub
+
     Private Sub UC_Buttons1_EditClick()
+        Call Ctrl_Visible_True(Me.Controls)
         _FORMMODE = "EDIT"
         Txt_CntrlName.Visible = False
         _FrmLoad = False
-        Call Ctrl_Visible_True(Me.Controls)
         UC_Buttons1._ButtonEnableDisable(_FORMMODE)
-        Dim LASTCODE As String = ""
-        If _FORMMODE = "EDIT" Then
-            TxtType.Focus()
-            _GetMaxId()
-            If DefaltSoftTable.Rows.Count > 0 Then
-                LASTCODE = Val(DefaltSoftTable.Rows(0).Item("MainId"))
-            Else
-                LASTCODE = 1
-            End If
-        Else
-            LASTCODE = _KeyFieldValue
-        End If
-        If LASTCODE <> "" Then
-            ALTER_FORM(LASTCODE)
-        End If
+        TxtType.Focus()
+        '_GetMaxId()
+        'If DefaltSoftTable.Rows.Count > 0 Then
+        '    PendingLastCode = Val(DefaltSoftTable.Rows(0).Item("MainId")).ToString()
+        'Else
+        '    PendingLastCode = "1"
+        'End If
         Change_Grid_Data = True
         UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
     End Sub
@@ -116,7 +154,7 @@ Public Class QueryLoad
             End If
         End If
         If LASTCODE <> "" Then
-            ALTER_FORM(LASTCODE)
+            ALTER_FORM(LASTCODE, TxtType.Text, MainMasterId)
         End If
         'Call Ctrl_Visible_True(Me.Controls)
         'UC_Buttons1._ButtonEnableDisable(_FORMMODE)
@@ -135,7 +173,7 @@ Public Class QueryLoad
             End If
         End If
         If LASTCODE <> "" Then
-            ALTER_FORM(LASTCODE)
+            ALTER_FORM(LASTCODE, TxtType.Text, MainMasterId)
         End If
         UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
     End Sub
@@ -216,7 +254,7 @@ Public Class QueryLoad
     End Sub
     Private Sub Clear()
         Txt_Active.Text = "YES"
-        TxtType.Text = "VIEW"
+        'TxtType.Text = "VIEW"
         RTBQuery.Text = ""
     End Sub
 
@@ -233,6 +271,20 @@ Public Class QueryLoad
     End Sub
 
     Private Sub txttype_KeyDown(sender As Object, e As KeyEventArgs) Handles TxtType.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            ActiveTxtTypeTextBox = TryCast(sender, TextBox)
+            If ActiveTxtTypeTextBox Is Nothing Then Exit Sub
+            Dim lst As ListBox = DirectCast(Me.Controls("lstTxtType"), ListBox)
+            lst.Location = New Point(TxtType.Left, TxtType.Bottom)
+            lst.Width = TxtType.Width
+            lst.Height = 80
+            lst.Visible = True
+            lst.BringToFront()
+            'lst.Focus()
+
+            e.SuppressKeyPress = True
+            'Exit Sub
+        End If
         If TxtType.Text.Trim() = "TOTAL COLUMN" Then
             If e.KeyCode = Keys.Enter Then
                 Label3.Visible = True
@@ -244,6 +296,38 @@ Public Class QueryLoad
                 Label2.Visible = False
                 Txt_CntrlName.Visible = False
                 'Exit Sub
+            End If
+
+        End If
+    End Sub
+    Private Sub lstTxtType_SelectedIndexChanged(sender As Object, e As EventArgs)
+        Dim lst As ListBox = DirectCast(sender, ListBox)
+        If lst.SelectedItem IsNot Nothing Then
+            TxtType.Text = lst.SelectedItem.ToString()
+            ' List Hide
+            lst.Visible = False
+            _GetMaxId()
+            If DefaltSoftTable.Rows.Count > 0 Then
+                PendingLastCode = Val(DefaltSoftTable.Rows(0).Item("MainId")).ToString()
+            Else
+                PendingLastCode = "1"
+            End If
+            If _FORMMODE = "EDIT" Then
+                ALTER_FORM(PendingLastCode, TxtType.Text, MainMasterId)
+            Else
+                If Validate_Form_Values() = False Then Exit Sub
+            End If
+            If TxtType.Text.Trim().ToUpper() = "TOTAL COLUMN" Then
+                Label3.Visible = True
+                Label2.Visible = True
+                Txt_CntrlName.Visible = True
+            Else
+                Label3.Visible = False
+                Label2.Visible = False
+                Txt_CntrlName.Visible = False
+            End If
+            If _FORMMODE = "ADD" Then
+                RTBQuery.Focus()
             End If
         End If
     End Sub
@@ -257,7 +341,7 @@ Public Class QueryLoad
         If _FORMMODE = "ADD" Then
             RS = "SELECT TOP 1  * FROM " & _TblName & " WHERE  1=1 ORDER BY " & _KeyFieldName & " DESC"
         Else
-            RS = "SELECT TOP 1  * FROM " & _TblName & " WHERE  1=1 AND FormName='" & GetformName & "' ORDER BY " & _KeyFieldName & " DESC"
+            RS = "SELECT TOP 1  * FROM " & _TblName & " WHERE  1=1 AND FormName='" & GetformName & "' and Type='" & TxtType.Text.Trim() & "' ORDER BY " & _KeyFieldName & " DESC"
         End If
         'RS = "SELECT TOP 1  * FROM " & _TblName & " WHERE  1=1 ORDER BY " & _KeyFieldName & " DESC"
         MenuDesign_QueryLoad()
@@ -265,6 +349,7 @@ Public Class QueryLoad
             If _FORMMODE = "DELETE" Or _FORMMODE = "EDIT" Then
                 txtMainId = DefaltSoftTable.Rows(0).Item("MainId")
                 _KeyFieldValue = txtMainId
+                MainMasterId = DefaltSoftTable.Rows(0).Item("MainMasterId")
             Else
                 txtMainId = DefaltSoftTable.Rows(0).Item("MainId") + 1
             End If
@@ -280,11 +365,11 @@ Public Class QueryLoad
         End If
         Return GetName
     End Function
-    Private Function getAlter_Form_Query(ByVal strKeyID As String) As String
+    Private Function getAlter_Form_Query(ByVal strKeyID As String, ByVal txttypevalue As String, ByVal _MainMasterId As Integer) As String
         _strQuery = New StringBuilder
         With _strQuery
             .Append(" SELECT A.* ")
-            .Append(" FROM " & _TblName & " A WHERE 1=1 AND FormName='" & GetformName & "' AND " & _KeyFieldName & " =" & strKeyID & "")
+            .Append(" FROM " & _TblName & " A WHERE 1=1 AND Type='" & txttypevalue & "' and FormName='" & GetformName & "' and MainMasterId=" & _MainMasterId & " AND " & _KeyFieldName & " =" & strKeyID & "")
             '.Append(" FROM " & _TblName & " A WHERE 1=1 AND " & _KeyFieldName & " =" & strKeyID & "")
         End With
         Return _strQuery.ToString
@@ -339,16 +424,17 @@ Public Class QueryLoad
     End Function
 #End Region
 #Region "ALTER FORM METHOD"
-    Private Sub ALTER_FORM(ByVal strKeyID As String)
+    Private Sub ALTER_FORM(ByVal strKeyID As String, ByVal txttypevalue As String, ByVal _MainmasterId As Integer)
         Dim tblTmp As New DataTable
         '_FORMMODE = "EDIT"
-        RS = getAlter_Form_Query(strKeyID)
+        RS = getAlter_Form_Query(strKeyID, txttypevalue, _MainmasterId)
         MenuDesign_QueryLoad()
         tblTmp = DefaltSoftTable
         tblFormValues.Rows.Clear()
 
         If tblTmp.Rows.Count > 0 Then
             txtMainId = tblTmp.Rows(0).Item("MainId")
+            MainMasterId = tblTmp.Rows(0).Item("MainMasterId")
             _KeyFieldValue = txtMainId
             TxtType.Text = tblTmp.Rows(0).Item("Type").ToString()
             RTBQuery.Text = tblTmp.Rows(0).Item("QueryText").ToString()
@@ -374,7 +460,7 @@ Public Class QueryLoad
                 Label3.Visible = False
                 Label2.Visible = False
                 Txt_Active.Text = "YES"
-                TxtType.Text = "VIEW"
+                'TxtType.Text = "VIEW"
                 UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                 'Call Ctrl_Visible_False(Me.Controls)
                 MsgBox("Record Not Found")
@@ -406,21 +492,22 @@ Public Class QueryLoad
 
     Private Sub QueryLoad_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
-            If MsgBox("Do You Want To Close(Y/N)", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, "Close ?") = MsgBoxResult.Yes Then
-                _FrmLoad = True
+            'If MsgBox("Do You Want To Close(Y/N)", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, "Close ?") = MsgBoxResult.Yes Then
+            _FrmLoad = True
                 If _FORMMODE = "" Then
                     Me.Close()
                     Dispose(True)
                 ElseIf _FORMMODE <> "" Then
-                    _FORMMODE = ""
-                    ObjCls_General.Blank_Object(Me)
-                    _KeyFieldValue = 0
+                ObjCls_General.Blank_Object(Me)
+                _KeyFieldValue = 0
                     Call Ctrl_Visible_False(Me.Controls)
-                    'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
-                    UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
-                    _FrmLoad = False
-                End If
+                'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
+                UC_Buttons1._ButtonEnableDisable("LOAD")
+                UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
+                _FORMMODE = ""
+                _FrmLoad = False
             End If
+            'End If
         End If
     End Sub
 #End Region

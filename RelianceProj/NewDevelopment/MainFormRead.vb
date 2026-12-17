@@ -442,7 +442,6 @@ Public Class MainFormRead
         getSaveQuery = _strQuery.ToString
     End Function
 
-
     Private Sub BtnLayOutSave_Click(sender As Object, e As EventArgs) Handles BtnLayOutSave.Click
 
     End Sub
@@ -560,18 +559,17 @@ Public Class MainFormRead
             Dim gridTableMap As New Dictionary(Of String, DataTable) From {{"Grid1", _DataTableGrid1}, {"Grid2", _DataTableGrid2}, {"Grid3", _DataTableGrid3}, {"Grid4", _DataTableGrid4}, {"Grid5", _DataTableGrid5}}
             Dim distinctGrids = _MainColumTbl.AsEnumerable().Where(Function(r) r("Columntype").ToString() = "Grid").Select(Function(r) r("CntrlName").ToString()).Distinct()
             For Each gridname As String In distinctGrids
+                If Not isGridValid Then Exit For
                 Dim grd As FlexCell.Grid = TryCast(Me.Controls.Find(gridname, True).FirstOrDefault(), FlexCell.Grid)
                 If grd Is Nothing Then Continue For
                 If Not gridTableMap.ContainsKey(gridname) Then Continue For
                 Dim dt As DataTable = gridTableMap(gridname)
                 dt.Rows.Clear()
                 For i As Integer = 1 To grd.Rows - 1
+                    If Not isGridValid Then Exit For
                     Dim isMandatoryValid As Boolean = True
-
                     For Each colName As String In madatoryCol
-
                         Dim colIndex As Integer = dt.Columns.IndexOf(colName)
-
                         If colIndex >= 0 Then
                             If Val(grd.Cell(i, colIndex + 1).Text) <= 0 Then
                                 isMandatoryValid = False
@@ -598,7 +596,7 @@ Public Class MainFormRead
                                 If inputRow IsNot Nothing AndAlso inputRow.Table.Columns.Contains("UserText") AndAlso Not String.IsNullOrWhiteSpace(inputRow("UserText").ToString()) Then
                                     columnCaption = inputRow("UserText").ToString().Trim()
                                 End If
-                                MessageBox.Show("Mandatory field '" & columnCaption & "' is required in " & gridname & "." & vbCrLf & "Please enter the required value before saving.", "Soft-Tex PRO - Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                                'MessageBox.Show("Mandatory field '" & columnCaption & "' is required in " & gridname & "." & vbCrLf & "Please enter the required value before saving.", "Soft-Tex PRO - Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                                 isMandatoryValid = False
                                 isGridValid = False
                                 Exit For
@@ -621,6 +619,7 @@ Public Class MainFormRead
                                 FieldDr(j - 1) = cellValue
                             End If
                         Next
+                        If Not isGridValid Then Exit For
                         If Not isRowBlank AndAlso isMandatoryValid Then
                             dt.Rows.Add(FieldDr)
                         End If
@@ -643,9 +642,9 @@ Public Class MainFormRead
                         'End If
                     End If
                 Next
-
             Next
             If Not isGridValid Then
+                MessageBox.Show("Mandatory field Please enter the required value before saving.", "Soft-Tex PRO - Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 For Each dt As DataTable In gridTableMap.Values
                     dt.Rows.Clear()
                 Next
@@ -866,7 +865,7 @@ Public Class MainFormRead
     End Function
 
     Private Function SqlValue(value As String) As String
-        If String.IsNullOrWhiteSpace(value) Then Return "0"
+        If String.IsNullOrWhiteSpace(value) Then Return "NULL"
         If IsNumeric(value) Then Return value
         Return "'" & value.Replace("'", "''") & "'"
     End Function
@@ -2178,15 +2177,25 @@ Public Class MainFormRead
                     If activeRow IsNot Nothing AndAlso activeRow("InsertAfternewColumn").ToString().Trim().ToUpper() = "Y" Then
                         Dim oldRowNo As Integer = grd.ActiveCell.Row
                         Dim newRowNo As Integer = grd.Rows
+                        ' New Row Add
                         grd.Rows += 1
-                        ' RepeatColumnextRow = Y wale columns ka data copy karein
+                        ' Sirf RepeatColumnextRow = Y wale column ka data copy karein
                         For Each dr As DataRow In gridRows
                             If dr("RepeatColumnextRow").ToString().Trim().ToUpper() = "Y" Then
                                 Dim colName As String = dr("DataBaseColumn").ToString().Trim()
+                                Dim oppMasterCode As String = dr("OppMasterCode").ToString().Trim()
                                 Dim colIndex As Integer = gridDt.Columns.IndexOf(colName)
-                                For colIndex = 0 To gridDt.Columns.Count - 1
+                                If colIndex >= 0 Then
+                                    ' Display Value Copy
                                     grd.Cell(newRowNo, colIndex + 1).Text = grd.Cell(oldRowNo, colIndex + 1).Text
-                                Next
+                                End If
+                                ' OppMasterCode Copy
+                                If oppMasterCode <> "" AndAlso gridDt.Columns.Contains(oppMasterCode) Then
+                                    Dim codeIndex As Integer = gridDt.Columns.IndexOf(oppMasterCode)
+                                    If codeIndex >= 0 Then
+                                        grd.Cell(newRowNo, codeIndex + 1).Text = grd.Cell(oldRowNo, codeIndex + 1).Text
+                                    End If
+                                End If
                             End If
                         Next
                         Call Fill_Sr_No_Item(grd, gridDt)

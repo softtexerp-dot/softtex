@@ -145,6 +145,7 @@ Partial Class QueryLoad
         Me.Txt_CntrlName.Tag = "FormID"
         Me.Txt_CntrlName.TransparentBox = True
         Me.Txt_CntrlName.UpDownKeyRequired = ctl_TextBox.ctl_TextBox.ArrowKeyRequired.yes
+        Me.Txt_CntrlName.Visible = False
         '
         'TxtType
         '
@@ -186,10 +187,9 @@ Partial Class QueryLoad
         Me.TxtType.RegularExpressionErrorMessage = Nothing
         Me.TxtType.ShowMessage = False
         Me.TxtType.Size = New System.Drawing.Size(956, 22)
-        Me.TxtType.SpacerString = "VIEW,PRINT,TOTAL COLUMN,USE CHALLAN"
+        Me.TxtType.SpacerString = ""
         Me.TxtType.TabIndex = 1
         Me.TxtType.Tag = ""
-        Me.TxtType.Text = "VIEW"
         Me.TxtType.TransparentBox = True
         Me.TxtType.UpDownKeyRequired = ctl_TextBox.ctl_TextBox.ArrowKeyRequired.yes
         '
