@@ -436,6 +436,38 @@ Public Class Main_MDI_Frm
         Packing_JobCard.Show()
     End Sub
 
+    Private Sub BaleImportToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BaleImportToolStripMenuItem.Click
+        ReadyMadeBaleRegister.Show()
+    End Sub
+
+    Private Sub PDFUploadToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PDFUploadToolStripMenuItem.Click
+        PDFuploader.Show()
+    End Sub
+
+    Private Sub RayonDespEntryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonDespEntryToolStripMenuItem.Click
+        Rayon_Desp_Entry.Show()
+    End Sub
+
+    Private Sub RayonRCPTEntryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonRCPTEntryToolStripMenuItem.Click
+        Rayon_Rcpt_Entry.Show()
+    End Sub
+
+    Private Sub RayonDespChallanPrintToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonDespChallanPrintToolStripMenuItem.Click
+        Rayon_DespChallnPrint.Show()
+    End Sub
+
+    Private Sub RayonStockInOutRegisterToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonStockInOutRegisterToolStripMenuItem.Click
+        Rayon_StockInOutRegister.Show()
+    End Sub
+
+    Private Sub RayonStockReportToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonStockReportToolStripMenuItem.Click
+        Rayon_StockReports.Show()
+    End Sub
+
+    Private Sub RayonTransferToOtherToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RayonTransferToOtherToolStripMenuItem.Click
+        Rayon_TransferToOtherProcess.Show()
+    End Sub
+
     'Private Sub ReportselectionToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ReportselectionToolStripMenuItem.Click
     '    'ReportsSelectionSettingForm.Show()
     'End Sub

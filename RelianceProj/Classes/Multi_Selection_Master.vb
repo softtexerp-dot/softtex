@@ -3623,6 +3623,7 @@ Public Class Multi_Selection_Master
 
         End Try
     End Sub
+
     Public Sub MULTY_Agent_SELECTION()
 
         Try
@@ -6996,6 +6997,7 @@ Public Class Multi_Selection_Master
                 .Append(" where A.Y_JOB_WORKER_STK_OWN='Mismatch Cost Setting' AND A.BOOKNAME='" & _SundaryType & "' ")
                 .Append("  ORDER BY  BookName ")
             End With
+            '.Append(" where A.Y_JOB_WORKER_STK_OWN='Cost Sheet Setting' AND BOOKNAME='" & _SundaryType & "' ")
             sqL = _strQuery.ToString
             sql_connect_slect()
             Party_selection.dgw.DataSource = DefaltSoftTable.Copy
@@ -12917,6 +12919,73 @@ Public Class Multi_Selection_Master
         End With
         Return strQuery.ToString
     End Function
+    Public Sub MULTY_Bill_Printing_SELECTION()
+        Try
+            Party_selection_multy.dgw.CancelEdit()
+            Party_selection_multy.dgw.DataSource = Nothing
+            Party_selection_multy.dgw.Rows.Clear()
+
+            Party_selection_multy.TextBox1.SelectAll()
+            ''''''''''''''''''--------------------------------------------Grey Challan Printing ---------------------------------------------------------------------------''''''''
+            If Grey_Challan_Printing.lblbuttonname.Text = "Party Wise" Then
+                sqL = "select distinct(trnGrey.ChallanNo " & "+" & "'/'" & "+" & " MACC.ACCOUNTNAME),trnGrey.EntryNo,trnGrey.BOOKVNO,trnGrey.BOOKVNO,trnGrey.BOOKVNO from TrnGreyDesp as trnGrey inner join MstMasterAccount as MACC on MACC.ACCOUNTCODE=trnGrey.AccountCode where trnGrey.BOOKCODE='" & Grey_Challan_Printing.BOOK_CODE.Text & "'  AND MACC.ACCOUNTCODE='" & Grey_Challan_Printing.lblpartyAccountcode.Text & "' ORDER BY trnGrey.ENTRYNO "
+
+            ElseIf Grey_Challan_Printing.lblbuttonname.Text = "Selected  Challan" Then
+                sqL = "select distinct(trnGrey.ChallanNo " & "+" & "'/'" & "+" & " MACC.ACCOUNTNAME),trnGrey.EntryNo,trnGrey.BOOKVNO,trnGrey.BOOKVNO,trnGrey.BOOKVNO from TrnGreyDesp as trnGrey inner join MstMasterAccount as MACC on MACC.ACCOUNTCODE=trnGrey.AccountCode WHERE trnGrey.BOOKCODE='" & Grey_Challan_Printing.BOOK_CODE.Text & "'  AND (trnGrey.CHALLANDATE>='" & Grey_Challan_Printing.DT_FOM & "' AND trnGrey.CHALLANDATE<='" & Grey_Challan_Printing.DT_TO & "')  ORDER BY trnGrey.ENTRYNO"
 
 
+            ElseIf Process_Challan_Printing.lblbuttonname.Text = "Selected  Challan" Then
+                sqL = "select distinct(TFR.ChallanNo " & "+" & " '/' " & "+" & " PartyProcess.ACCOUNTNAME),TFR.EntryNo,TFR.BOOKVNO,TFR.BOOKVNO,TFR.BOOKVNO from TrnFinishRcpt as TFR inner join TrnGreyDesp as  trnGrey on TFR.Grey_Desp_Pcs_ID=trnGrey.Grey_Desp_Pcs_ID inner join MstMasterAccount as PartyProcess on PartyProcess.ACCOUNTCODE=trnGrey.ProcessCode   WHERE TFR.BOOKCODE='" & Process_Challan_Printing.BOOK_CODE.Text & "'  AND (TFR.CHALLANDATE>='" & Process_Challan_Printing.DT_FOM & "' AND TFR.CHALLANDATE<='" & Process_Challan_Printing.DT_TO & "')  ORDER BY TFR.ENTRYNO"
+
+                ''''''''''''''''''-------------------------------------------Invoice Bill Printing ---------------------------------------------------------------------------''''''''
+
+            ElseIf Offer_Printing.BOOKCATEGORY.Text = "INVOICE" And Offer_Printing.lblbuttonname.Text = "Party Wise" Then
+                sqL = "Select distinct(TIH.BILLNO " & "+" & "'/'" & "+" & " PartyAccount.ACCOUNTNAME),TIH.ENTRYNO,TIH.ENTRYNO,TIH.ENTRYNO,TIH.ENTRYNO from MstMasterAccount as PartyAccount inner join TrnInvoiceHeader as TIH on PartyAccount.ACCOUNTCODE=TIH.ACCOUNTCODE where PartyAccount.ACCOUNTCODE='" & Offer_Printing.lblpartyaccountcode.Text & "'"
+
+            ElseIf Offer_Printing.BOOKCATEGORY.Text = "INVOICE" And Offer_Printing.lblbuttonname.Text = "Agent Wise" Then
+                sqL = "Select (TIH.BILLNO +'/'+ partyAgent.ACCOUNTNAME),TIH.ENTRYNO,TIH.ENTRYNO, TIH.ENTRYNO, TIH.ENTRYNO from MstMasterAccount as PartyAccount  inner join TrnInvoiceHeader as TIH on PartyAccount.ACCOUNTCODE=TIH.ACCOUNTCODE inner join MstMasterAccount as partyAgent on PartyAccount.ACCOUNTCODE=partyAgent.ACCOUNTCODE where PartyAccount.ACCOUNTCODE='" & Offer_Printing.lblagentcode.Text & "'"
+
+            ElseIf Offer_Printing.BOOKCATEGORY.Text = "INVOICE" And Offer_Printing.lblbuttonname.Text = "Selected No Wise" Then
+                sqL = "Select distinct(TIH.BILLNO " & "+" & "'/'" & "+" & " PartyAccount.ACCOUNTNAME),TIH.ENTRYNO,TIH.ENTRYNO,TIH.ENTRYNO,TIH.ENTRYNO from MstMasterAccount as PartyAccount inner join TrnInvoiceHeader as TIH on PartyAccount.ACCOUNTCODE=TIH.ACCOUNTCODE"
+
+                ''''''''''''''''''--------------------------------------------Packing Slip Printing ---------------------------------------------------------------------------''''''''
+            ElseIf Offer_Printing.BOOKCATEGORY.Text = "PACKING" And Offer_Printing.lblbuttonname.Text = "Party Wise" Then
+                sqL = "Select distinct(packSlip.PACK_SLIP_NO " & "+" & "'/'" & "+" & "  PartyMaster.ACCOUNTNAME),packSlip.ENTRYNO, packSlip.ENTRYNO, packSlip.ENTRYNO, packSlip.ENTRYNO from TrnPackingSlip as packSlip inner join MstMasterAccount as PartyMaster on PartyMaster.ACCOUNTCODE=packSlip.AccountCode where PartyMaster.ACCOUNTCODE='" & Offer_Printing.lblpartyaccountcode.Text & "'"
+
+            ElseIf Offer_Printing.BOOKCATEGORY.Text = "PACKING" And Offer_Printing.lblbuttonname.Text = "Selected No Wise" Then
+                sqL = "Select distinct(packSlip.PACK_SLIP_NO " & "+" & "'/'" & "+" & "  PartyMaster.ACCOUNTNAME),packSlip.ENTRYNO, packSlip.ENTRYNO, packSlip.ENTRYNO, packSlip.ENTRYNO from TrnPackingSlip as packSlip inner join MstMasterAccount as PartyMaster on PartyMaster.ACCOUNTCODE=packSlip.AccountCode "
+
+            End If
+
+            sql_connect_slect()
+
+            Party_selection_multy.dgw.DataSource = DefaltSoftTable.Copy
+
+            Dim Chk As New DataGridViewCheckBoxColumn()
+
+            Party_selection_multy.dgw.Columns.Add(Chk)
+
+            Party_selection_multy.dgw.Columns(2).Visible = False
+            Party_selection_multy.dgw.Columns(3).Visible = False
+            Party_selection_multy.dgw.Columns(4).Visible = False
+            'Party_selection_multy.dgw.Columns.Insert(5, checkBoxColumn)
+
+            Party_selection_multy.dgw.Columns(0).Width = 400
+            Party_selection_multy.dgw.Columns(1).Width = 180
+            Party_selection_multy.dgw.Columns(2).Width = 190
+            Party_selection_multy.dgw.Columns(5).Width = 30
+            Party_selection_multy.Width = 644
+            Party_selection_multy.dgw.Columns(0).HeaderText = "Bill No./Party"
+            Party_selection_multy.dgw.Columns(1).HeaderText = "Entry No."
+            'Party_selection_multy.dgw.Columns(2).HeaderText = "Entry No."
+            Party_selection_multy.dgw.Columns(5).HeaderText = "Chk"
+
+            SELECTION_LIST_FIRST_multy_SELECTION()
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+            cmd.Dispose()
+            conn.Close()
+        End Try
+    End Sub
 End Class

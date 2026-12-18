@@ -5,9 +5,9 @@ Imports CrystalDecisions.CrystalReports.Engine
 
 
 Module Module2
-    Public databaseconnecton As String = "Data Source=DESKTOP-TBSN6SV\SQLEXPRESS;database=Accounts24_342025104153;Integrated Security=SSPI;persist security info=True"
-    'Public databaseconnecton As String = "Data Source=DESKTOP-TBSN6SV\SQLEXPRESS;database=Accounts36_142025104653;Integrated Security=SSPI;persist security info=True"
-    'Public databaseconnecton As String = "Data Source=DESKTOP-JJFE5D4;database=Accounts24_342025104153;Integrated Security=SSPI;persist security info=True"
+    'Public databaseconnecton As String = "Server=103.173.204.69,1430;Database=Accounts11_305202695258;User Id=sa;Password=tex@123;TrustServerCertificate=True;"
+    'Public databaseconnecton As String = "Data Source=DESKTOP-TBSN6SV\SQLEXPRESS;database=Accounts24_342025104153;Integrated Security=SSPI;persist security info=True"
+    Public databaseconnecton As String = "Data Source=DESKTOP-TBSN6SV\SQLEXPRESS;database=Accounts4_14202683517;Integrated Security=SSPI;persist security info=True"
 
     Public _UserReportPassword As String = "SOFTTEXMS"
 
@@ -329,13 +329,14 @@ Module Module2
     Public _BillNotSaveLedger As Boolean = False
     Public _SoftMode As String = ""
     Public _NewYearConnectonAddress As String = ""
-    Public DataBasePasswordSet As String = "M#@softtex2025"
+    'Public DataBasePasswordSet As String = "M#@softtex2025"
+    Public DataBasePasswordSet As String = "@MP#softtexnext2027$"
 
     Public SqlServerConnectionString As String = ""
     Public Sub databaseconnection()
         Dim appPath As String = My.Application.Info.DirectoryPath
-        MSA_CONN1.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & appPath + "\SQLDB.mdb"
-        'MSA_CONN1.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & appPath + "\SQLDB.mdb;Jet OLEDB:Database Password=" & DataBasePasswordSet & ""
+        'MSA_CONN1.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & appPath + "\SQLDB.mdb"
+        MSA_CONN1.ConnectionString = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & appPath + "\SQLDB.mdb;Jet OLEDB:Database Password=" & DataBasePasswordSet & ""
         MSA_CONN1.Open()
     End Sub
     Public Sub SELECT_DATABSE()
@@ -504,23 +505,53 @@ Module Module2
         End Try
 
     End Sub
+    'Public Sub MenuDesign_QuerySaveUpdateDelete()
+    '    Try
+    '        MenuDesignConn()
+    '        MSA_CMD = New OleDb.OleDbCommand(RS, MenuDesignConnection)
+    '        MSA_CMD.ExecuteNonQuery()
+    '        MSA_CMD.Dispose()
+    '        MenuDesignConnection.Close()
+    '        Dim Err As String = ""
+    '    Catch ex As Exception
+    '        MsgBox(ex.ToString, MsgBoxStyle.Critical, "Database Error")
+    '        Dim Err As String = ""
+    '        Err = ex.ToString
+    '    Finally
+    '        If MenuDesignConnection.State = ConnectionState.Open Then
+    '            MenuDesignConnection.Close()
+    '        End If
+    '    End Try
+    'End Sub
     Public Sub MenuDesign_QuerySaveUpdateDelete()
+
         Try
             MenuDesignConn()
-            MSA_CMD = New OleDb.OleDbCommand(RS, MenuDesignConnection)
-            MSA_CMD.ExecuteNonQuery()
-            MSA_CMD.Dispose()
-            MenuDesignConnection.Close()
-            Dim Err As String = ""
+
+            Using cmd As New OleDb.OleDbCommand(RS, MenuDesignConnection)
+
+                ' Example:
+                ' cmd.Parameters.AddWithValue("@VIEWQUERY", ViewQuery)
+
+                cmd.ExecuteNonQuery()
+
+            End Using
+
         Catch ex As Exception
-            MsgBox(ex.ToString, MsgBoxStyle.Critical, "Database Error")
-            Dim Err As String = ""
-            Err = ex.ToString
+
+            MsgBox(ex.ToString(), MsgBoxStyle.Critical, "Database Error")
+
         Finally
-            If MenuDesignConnection.State = ConnectionState.Open Then
+
+            If MenuDesignConnection IsNot Nothing AndAlso
+           MenuDesignConnection.State = ConnectionState.Open Then
+
                 MenuDesignConnection.Close()
+
             End If
+
         End Try
+
     End Sub
 #End Region
 
@@ -755,6 +786,7 @@ Module Module2
         End Try
         Return DefaltSoftTable
     End Function
+
     Public Function sql_connect_slect1()
         Try
             DefaltSoftTable.Reset()
@@ -844,6 +876,5 @@ Module Module2
         Finally
         End Try
     End Sub
-
 End Module
 

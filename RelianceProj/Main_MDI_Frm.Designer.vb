@@ -55,6 +55,9 @@ Partial Class Main_MDI_Frm
         Me.ChartformToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.JobcardToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.OrderFormToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.JobcardoldToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BaleImportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PDFUploadToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.FiberProductionToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.StockEntryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.RequisitionToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
@@ -121,7 +124,13 @@ Partial Class Main_MDI_Frm
         Me.RawToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.RawBulkContractToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.RawWestageEntryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.JobcardoldToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonProcesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonDespEntryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonRCPTEntryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonDespChallanPrintToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonStockInOutRegisterToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonStockReportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RayonTransferToOtherToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -156,7 +165,7 @@ Partial Class Main_MDI_Frm
         'MenuStrip1
         '
         Me.MenuStrip1.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.FiberProductionToolStripMenuItem, Me.APIToolStripMenuItem, Me.PetBottelsProductionToolStripMenuItem, Me.RawMaterialsProductionToolStripMenuItem})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.FiberProductionToolStripMenuItem, Me.APIToolStripMenuItem, Me.PetBottelsProductionToolStripMenuItem, Me.RawMaterialsProductionToolStripMenuItem, Me.RayonProcesToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
         Me.MenuStrip1.Size = New System.Drawing.Size(1200, 24)
@@ -165,7 +174,7 @@ Partial Class Main_MDI_Frm
         '
         'FileToolStripMenuItem
         '
-        Me.FileToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DashbordToolStripMenuItem, Me.StoreConsToolStripMenuItem, Me.LogbookToolStripMenuItem, Me.ReadMadeStockReportToolStripMenuItem, Me.GetChallanDetailsToolStripMenuItem, Me.ComplaintdetailToolStripMenuItem, Me.CostdetailToolStripMenuItem, Me.CostdetailnewToolStripMenuItem, Me.SundaryTypeToolStripMenuItem, Me.BlankRateUpdateToolStripMenuItem, Me.OfferWiseBeamStockreportToolStripMenuItem, Me.TableformToolStripMenuItem, Me.TableDetailToolStripMenuItem, Me.MasterFormDetailToolStripMenuItem, Me.QueryToolStripMenuItem, Me.MenuMasterToolStripMenuItem, Me.MenuLoadToolStripMenuItem, Me.DToolStripMenuItem, Me.QrcodeToolStripMenuItem, Me.ScanToolStripMenuItem, Me.TestToolStripMenuItem, Me.UserMenuUpdateToolStripMenuItem1, Me.BookMasterToolStripMenuItem, Me.MismatchTypeToolStripMenuItem, Me.MismatchcostingToolStripMenuItem, Me.ChartformToolStripMenuItem, Me.JobcardToolStripMenuItem, Me.OrderFormToolStripMenuItem, Me.JobcardoldToolStripMenuItem})
+        Me.FileToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.DashbordToolStripMenuItem, Me.StoreConsToolStripMenuItem, Me.LogbookToolStripMenuItem, Me.ReadMadeStockReportToolStripMenuItem, Me.GetChallanDetailsToolStripMenuItem, Me.ComplaintdetailToolStripMenuItem, Me.CostdetailToolStripMenuItem, Me.CostdetailnewToolStripMenuItem, Me.SundaryTypeToolStripMenuItem, Me.BlankRateUpdateToolStripMenuItem, Me.OfferWiseBeamStockreportToolStripMenuItem, Me.TableformToolStripMenuItem, Me.TableDetailToolStripMenuItem, Me.MasterFormDetailToolStripMenuItem, Me.QueryToolStripMenuItem, Me.MenuMasterToolStripMenuItem, Me.MenuLoadToolStripMenuItem, Me.DToolStripMenuItem, Me.QrcodeToolStripMenuItem, Me.ScanToolStripMenuItem, Me.TestToolStripMenuItem, Me.UserMenuUpdateToolStripMenuItem1, Me.BookMasterToolStripMenuItem, Me.MismatchTypeToolStripMenuItem, Me.MismatchcostingToolStripMenuItem, Me.ChartformToolStripMenuItem, Me.JobcardToolStripMenuItem, Me.OrderFormToolStripMenuItem, Me.JobcardoldToolStripMenuItem, Me.BaleImportToolStripMenuItem, Me.PDFUploadToolStripMenuItem})
         Me.FileToolStripMenuItem.Name = "FileToolStripMenuItem"
         Me.FileToolStripMenuItem.Size = New System.Drawing.Size(45, 20)
         Me.FileToolStripMenuItem.Text = "File"
@@ -339,6 +348,24 @@ Partial Class Main_MDI_Frm
         Me.OrderFormToolStripMenuItem.Name = "OrderFormToolStripMenuItem"
         Me.OrderFormToolStripMenuItem.Size = New System.Drawing.Size(272, 22)
         Me.OrderFormToolStripMenuItem.Text = "OrderForm"
+        '
+        'JobcardoldToolStripMenuItem
+        '
+        Me.JobcardoldToolStripMenuItem.Name = "JobcardoldToolStripMenuItem"
+        Me.JobcardoldToolStripMenuItem.Size = New System.Drawing.Size(272, 22)
+        Me.JobcardoldToolStripMenuItem.Text = "jobcardold"
+        '
+        'BaleImportToolStripMenuItem
+        '
+        Me.BaleImportToolStripMenuItem.Name = "BaleImportToolStripMenuItem"
+        Me.BaleImportToolStripMenuItem.Size = New System.Drawing.Size(272, 22)
+        Me.BaleImportToolStripMenuItem.Text = "BaleImport"
+        '
+        'PDFUploadToolStripMenuItem
+        '
+        Me.PDFUploadToolStripMenuItem.Name = "PDFUploadToolStripMenuItem"
+        Me.PDFUploadToolStripMenuItem.Size = New System.Drawing.Size(272, 22)
+        Me.PDFUploadToolStripMenuItem.Text = "PDFUpload"
         '
         'FiberProductionToolStripMenuItem
         '
@@ -740,11 +767,48 @@ Partial Class Main_MDI_Frm
         Me.RawWestageEntryToolStripMenuItem.Size = New System.Drawing.Size(256, 22)
         Me.RawWestageEntryToolStripMenuItem.Text = "RawWestageEntry"
         '
-        'JobcardoldToolStripMenuItem
+        'RayonProcesToolStripMenuItem
         '
-        Me.JobcardoldToolStripMenuItem.Name = "JobcardoldToolStripMenuItem"
-        Me.JobcardoldToolStripMenuItem.Size = New System.Drawing.Size(272, 22)
-        Me.JobcardoldToolStripMenuItem.Text = "jobcardold"
+        Me.RayonProcesToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.RayonDespEntryToolStripMenuItem, Me.RayonRCPTEntryToolStripMenuItem, Me.RayonDespChallanPrintToolStripMenuItem, Me.RayonStockInOutRegisterToolStripMenuItem, Me.RayonStockReportToolStripMenuItem, Me.RayonTransferToOtherToolStripMenuItem})
+        Me.RayonProcesToolStripMenuItem.Name = "RayonProcesToolStripMenuItem"
+        Me.RayonProcesToolStripMenuItem.Size = New System.Drawing.Size(125, 20)
+        Me.RayonProcesToolStripMenuItem.Text = "Rayon Process"
+        '
+        'RayonDespEntryToolStripMenuItem
+        '
+        Me.RayonDespEntryToolStripMenuItem.Name = "RayonDespEntryToolStripMenuItem"
+        Me.RayonDespEntryToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonDespEntryToolStripMenuItem.Text = "Rayon Desp Entry"
+        '
+        'RayonRCPTEntryToolStripMenuItem
+        '
+        Me.RayonRCPTEntryToolStripMenuItem.Name = "RayonRCPTEntryToolStripMenuItem"
+        Me.RayonRCPTEntryToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonRCPTEntryToolStripMenuItem.Text = "Rayon RCPT Entry"
+        '
+        'RayonDespChallanPrintToolStripMenuItem
+        '
+        Me.RayonDespChallanPrintToolStripMenuItem.Name = "RayonDespChallanPrintToolStripMenuItem"
+        Me.RayonDespChallanPrintToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonDespChallanPrintToolStripMenuItem.Text = "Rayon Desp challan Print"
+        '
+        'RayonStockInOutRegisterToolStripMenuItem
+        '
+        Me.RayonStockInOutRegisterToolStripMenuItem.Name = "RayonStockInOutRegisterToolStripMenuItem"
+        Me.RayonStockInOutRegisterToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonStockInOutRegisterToolStripMenuItem.Text = "Rayon Stock In Out Register"
+        '
+        'RayonStockReportToolStripMenuItem
+        '
+        Me.RayonStockReportToolStripMenuItem.Name = "RayonStockReportToolStripMenuItem"
+        Me.RayonStockReportToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonStockReportToolStripMenuItem.Text = "Rayon Stock Report"
+        '
+        'RayonTransferToOtherToolStripMenuItem
+        '
+        Me.RayonTransferToOtherToolStripMenuItem.Name = "RayonTransferToOtherToolStripMenuItem"
+        Me.RayonTransferToOtherToolStripMenuItem.Size = New System.Drawing.Size(276, 22)
+        Me.RayonTransferToOtherToolStripMenuItem.Text = "Rayon Transfer To Other"
         '
         'Main_MDI_Frm
         '
@@ -869,4 +933,13 @@ Partial Class Main_MDI_Frm
     Friend WithEvents JobcardToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents OrderFormToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents JobcardoldToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents BaleImportToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents PDFUploadToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonProcesToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonDespEntryToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonRCPTEntryToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonDespChallanPrintToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonStockInOutRegisterToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonStockReportToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RayonTransferToOtherToolStripMenuItem As ToolStripMenuItem
 End Class

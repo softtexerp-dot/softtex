@@ -464,6 +464,7 @@ Public Class QueryLoad
                 UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                 'Call Ctrl_Visible_False(Me.Controls)
                 MsgBox("Record Not Found")
+                TxtType.Focus()
             End If
         End If
         For Each dr As DataRow In tblTmp.Rows
