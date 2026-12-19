@@ -805,7 +805,7 @@ Public Class Rayon_TransferToOtherProcess
                     Exit Sub
             End Select
 
-            If ENTRY_MODE = "MODIFY" And Val(txtEntryNo.Text) > 1 And Last_Saved_Entry_No > 0 Then
+            If ENTRY_MODE = "EDIT" And Val(txtEntryNo.Text) > 1 And Last_Saved_Entry_No > 0 Then
                 txtEntryNo.Text = Val(txtEntryNo.Text) - 1
                 'Dim Book_Vno As String = Generate_Book_Vno(txtEntryNo.Text, _BookTrType)
                 Dim Book_Vno As String = _BookVNo
@@ -818,7 +818,7 @@ Public Class Rayon_TransferToOtherProcess
                 Case "GRD_STK"
                     Exit Sub
             End Select
-            If ENTRY_MODE = "MODIFY" And Last_Saved_Entry_No > 0 And Val(txtEntryNo.Text) < Last_Saved_Entry_No Then
+            If ENTRY_MODE = "EDIT" And Last_Saved_Entry_No > 0 And Val(txtEntryNo.Text) < Last_Saved_Entry_No Then
                 txtEntryNo.Text = Val(txtEntryNo.Text) + 1
                 'Dim Book_Vno As String = Generate_Book_Vno(txtEntryNo.Text, _BookTrType)
                 Dim Book_Vno As String = _BookVNo
@@ -1121,7 +1121,7 @@ Public Class Rayon_TransferToOtherProcess
             GrdItem.Visible = False
             GrdItem.Range(0, 0, GrdItem.Rows - 1, GrdItem.Cols - 1).DeleteByRow()
             Fill_Records(tblTmp, Grid_Table_ColNames, GrdItem, 0, True, "", False)
-            If ENTRY_MODE = "MODIFY" Then
+            If ENTRY_MODE = "EDIT" Then
                 GrdItem.Rows = GrdItem.Rows + 1
             End If
             GrdItem.Refresh()
@@ -1189,7 +1189,7 @@ Public Class Rayon_TransferToOtherProcess
 #Region "SAVE CODE "
     Private Sub SaveRecord()
 
-        If ENTRY_MODE = "MODIFY" Then
+        If ENTRY_MODE = "EDIT" Then
             Dim _userwrits As String = obj_Party_Selection._userWrits("EDIT")
             If _userwrits = "N" Then
                 MsgBox("Function Not Allow This User", MsgBoxStyle.Information + MsgBoxStyle.OkOnly)
@@ -1266,7 +1266,7 @@ Public Class Rayon_TransferToOtherProcess
             Dim _EntryType As String = ""
             If ENTRY_MODE = "ADD" Then
                 _EntryType = "Add"
-            ElseIf ENTRY_MODE = "MODIFY" Then
+            ElseIf ENTRY_MODE = "EDIT" Then
                 _EntryType = "Edit"
             End If
             _EditLog(_EntryType)
@@ -1775,8 +1775,8 @@ Public Class Rayon_TransferToOtherProcess
 
         Modify_From_View = False
         _FrmLoad = False
-        ENTRY_MODE = "MODIFY"
-        Last_Focused_Btn = "MODIFY"
+        ENTRY_MODE = "EDIT"
+        Last_Focused_Btn = "EDIT"
         txtBookName.Visible = True
         ObjCls_General.Blank_Object(Me)
         Clear_Grid(GrdItem, 2)
@@ -1830,7 +1830,7 @@ Public Class Rayon_TransferToOtherProcess
         '_FrmLoad = True
         'SaveRecord()
         '_FrmLoad = False
-        If ENTRY_MODE = "MODIFY" Then
+        If ENTRY_MODE = "EDIT" Then
             Dim _userwrits As String = obj_Party_Selection._userWrits("EDIT")
             If _userwrits = "N" Then
                 MsgBox("Function Not Allow This User", MsgBoxStyle.Information + MsgBoxStyle.OkOnly)
@@ -1863,7 +1863,7 @@ Public Class Rayon_TransferToOtherProcess
             Clear_Grid(GrdItem, 2)
             Label_Value_Nil_Rest()
             _KeyFieldValue = 0
-            UC_Buttons1._ButtonEnableDisable("LOAD")
+            UC_Buttons1._ButtonEnableDisable(ENTRY_MODE)
             UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
             Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
         Else
@@ -2136,7 +2136,7 @@ Public Class Rayon_TransferToOtherProcess
                     GrdItem.Cell(1, _DataTableGrid.Columns.IndexOf("SRNO") + 1).SetFocus()
                     txtEntryNo.Focus()
                     txtEntryNo.Select()
-                ElseIf ENTRY_MODE = "MODIFY" Or ENTRY_MODE = "DELETE" Then
+                ElseIf ENTRY_MODE = "EDIT" Or ENTRY_MODE = "DELETE" Then
                     If Last_Entry_No = 0 Then
                         _FrmLoad = True
                         txtChallanDate.Text = ObjCls_General.GetTodayDate_British
@@ -2148,7 +2148,7 @@ Public Class Rayon_TransferToOtherProcess
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1._ButtonEnableDisable(ENTRY_MODE)
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
                         Label_Value_Nil_Rest()
@@ -2980,7 +2980,7 @@ Public Class Rayon_TransferToOtherProcess
             Else
                 Validate_Entry_No(Book_Vno, Org_Finish_Rcpt_Tbl_Name)
             End If
-        ElseIf ENTRY_MODE = "MODIFY" Or ENTRY_MODE = "DELETE" Then
+        ElseIf ENTRY_MODE = "EDIT" Or ENTRY_MODE = "DELETE" Then
             If Val(txtEntryNo.Text) = 0 Then
                 Entry_Help()
             ElseIf Val(txtEntryNo.Text) <> 0 Then
@@ -3062,7 +3062,7 @@ Public Class Rayon_TransferToOtherProcess
                 txtEntryNo.Focus()
                 txtEntryNo.Select()
 
-            ElseIf ENTRY_MODE = "MODIFY" Then
+            ElseIf ENTRY_MODE = "EDIT" Then
                 _FrmLoad = True
                 Call Alter_Form(Book_Vno)
                 _DefaultColOfGrid = _DataTableGrid.Columns.IndexOf("SRNO") + 1
@@ -3106,7 +3106,7 @@ Public Class Rayon_TransferToOtherProcess
                 _FrmLoad = False
             End If
         Else
-            If ENTRY_MODE = "MODIFY" Or ENTRY_MODE = "DELETE" Then
+            If ENTRY_MODE = "EDIT" Or ENTRY_MODE = "DELETE" Then
                 Clear_Grid(GrdItem, 2)
                 Label_Value_Nil_Rest()
                 Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -3957,8 +3957,8 @@ Public Class Rayon_TransferToOtherProcess
 
             If _ActBookvno <> "" Then
                 PNL_View.Visible = False
-                ENTRY_MODE = "MODIFY"
-                Last_Focused_Btn = "MODIFY"
+                ENTRY_MODE = "EDIT"
+                Last_Focused_Btn = "EDIT"
                 txtBookName.Visible = True
 
                 Modify_From_View = True
