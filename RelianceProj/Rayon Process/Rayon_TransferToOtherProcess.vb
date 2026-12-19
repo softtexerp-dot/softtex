@@ -1,4 +1,5 @@
-﻿Imports System.Text
+﻿Imports System.Data.SqlClient
+Imports System.Text
 Imports DevExpress.XtraEditors.Repository
 Imports DevExpress.XtraGrid
 
@@ -97,7 +98,7 @@ Public Class Rayon_TransferToOtherProcess
     Private _KeyFieldName As String = "BOOKVNO"
     Private _KeyFieldValue As String = ""
     Private Org_Finish_Rcpt_Tbl_Name As String = "Trn_Rayon_FinishRcpt_Process"
-
+    Private Org_Grecy_Desp_Tbl_Name As String = "Trn_Rayon_GreyDesp_Process"
     Private _ErrorMessage As String = ""
     Private _NewAddedRow As Boolean = False
     Private SRNO As Integer = 1
@@ -167,7 +168,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append("SRNO,")
             .Append("OP4,") 'BALENO
             .Append("OP5,") 'LRNO
-            .Append("GODOWNNAME,")
+            .Append("GODOWNNAME,") 'Party Name
             .Append("FABRIC_ITEMNAME,")
             .Append("QUALITYNAME,") ' PROCESS QUALITY NAME
             .Append("PROC_BEAMNO,")
@@ -206,7 +207,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append(",EWAYBILLNO") 'FDPD
             .Append(",OP17") 'selected grey mtr
             .Append(",OP18") 'selected THAN
-            .Append(",GODOWNCODE")
+            .Append(",GODOWNCODE") ' PartyCode
             .Append(",OP9") ' ACOF
             .Append(",OP10") 'TRANSPORT
             .Append(",Process_OT1") 'VECHNO
@@ -283,8 +284,8 @@ Public Class Rayon_TransferToOtherProcess
             .Append("OP8:Shade,")
             .Append("OP4:Bale No,") 'BALENO
             .Append("OP5:Lr No,") 'LRNO
-            .Append("DETAILREMARK:Remark")
-            .Append(",GODOWNNAME:Party Name")
+            .Append("DETAILREMARK:Remark,")
+            .Append("GODOWNNAME:Party Name") ' PartName
         End With
 
         _FieldHeaderAlignment = New StringBuilder
@@ -315,7 +316,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append("FABRIC_DESIGN_NO:L,")
             .Append("OP8:L,")
             .Append("DETAILREMARK:L,")
-            .Append(",GODOWNNAME:L")
+            .Append("GODOWNNAME:L")
         End With
 
         _FieldAlignMent = New StringBuilder
@@ -345,8 +346,8 @@ Public Class Rayon_TransferToOtherProcess
             .Append("FABRIC_ITEMNAME:L,")
             .Append("FABRIC_DESIGN_NO:L,")
             .Append("OP8:L,")
-            .Append("DETAILREMARK:L")
-            .Append(",GODOWNNAME:L")
+            .Append("DETAILREMARK:L,")
+            .Append("GODOWNNAME:L")
         End With
 
         _FieldNotVisibile = New StringBuilder
@@ -434,17 +435,17 @@ Public Class Rayon_TransferToOtherProcess
             .Append("FABRIC_DESIGN_NO:N,")
             '.Append("FABRIC_SHADE_NO:N,")
             .Append("QUALITYNAME:N,")
-            .Append(",GODOWNNAME:N")
+            .Append("GODOWNNAME:N")
         End With
 
         _FieldWidthSet = New StringBuilder
         With _FieldWidthSet
-            .Append("SRNO:2,")
+            .Append("SRNO:4,")
             .Append("OP6:5,")
             .Append("PIECENO:5,")
-            .Append("GMTR:6,")
-            .Append("PMTR:6,")
-            .Append("DPR_RCPT_MTR:4,")
+            .Append("GMTR:10,")
+            .Append("PMTR:10,")
+            .Append("DPR_RCPT_MTR:8,")
             .Append("Process_OT4:5,")
             .Append("Grey_Transfer_Paid_Mtr:5,")
             .Append("OP3:5,")
@@ -454,19 +455,19 @@ Public Class Rayon_TransferToOtherProcess
             .Append("OP19:5,") ' CD
             .Append("SHK_PER:4,")
             .Append("PROC_BEAMNO:5,")
-            .Append("FABRIC_ITEMNAME:7,")
+            .Append("FABRIC_ITEMNAME:10,")
             .Append("QUALITYNAME:7,")
             .Append("FABRIC_DESIGN_NO:5,")
             .Append("OP8:4,")
-            .Append("OP11:6,") ' DISPATCH MTR
+            .Append("OP11:10,") ' DISPATCH MTR
             .Append("OP12:4,") 'FOLD
             .Append("OP16:5,")
             .Append("OP19:5,")
             .Append("Grey_Fold_Pcs_ID:5,")
             .Append("OP13:4,") 'FOLD SHK PER 
             .Append("OP14:5,") 'FOLD SHK MTR
-            .Append("GODOWNNAME:12,")
-            .Append("DETAILREMARK:10")
+            .Append("GODOWNNAME:15,")
+            .Append("DETAILREMARK:25")
         End With
 
         _FieldDefaultValues = New StringBuilder
@@ -597,7 +598,6 @@ Public Class Rayon_TransferToOtherProcess
 
             If PNL_View.Visible = True Then
                 PNL_View.Visible = False
-                'Command_Button_Visibility("LOAD")
                 'btnView.Focus()
                 UC_Buttons1._ButtonEnableDisable("LOAD")
                 UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
@@ -633,8 +633,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -648,8 +646,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -663,8 +659,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -679,8 +673,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -695,8 +687,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -719,8 +709,6 @@ Public Class Rayon_TransferToOtherProcess
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         _KeyFieldValue = 0
-                        'Call Command_Button_Visibility("LOAD")
-                        'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -736,8 +724,6 @@ Public Class Rayon_TransferToOtherProcess
                         txtGPDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         _KeyFieldValue = 0
-                        'Call Command_Button_Visibility("LOAD")
-                        'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -753,8 +739,6 @@ Public Class Rayon_TransferToOtherProcess
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        'Command_Button_Visibility("LOAD")
-                        'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                         UC_Buttons1._ButtonEnableDisable("LOAD")
                         UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -790,8 +774,6 @@ Public Class Rayon_TransferToOtherProcess
                         GrdItem.Cell(1, _DataTableGrid.Columns.IndexOf("SRNO") + 1).SetFocus()
                         GrdItem.Range(0, 0, 0, GrdItem.Cols - 1).BackColor = Color.Khaki
                         UC_Buttons1.BtnSave.Focus()
-                        'btnSave.Focus()
-                        'btnSave.Select()
                     End If
                 Case "BTNSAVE"
                     txtEntryNo.Focus()
@@ -982,8 +964,8 @@ Public Class Rayon_TransferToOtherProcess
         Me.Location = New Point(0, 0)
 
 
-        PNL_Stk.Width = 984
-        PNL_Stk.Height = 620
+        PNL_Stk.Width = 705
+        PNL_Stk.Height = 355
         PNL_Stk.Location = New Point(298, 3)
 
 
@@ -1159,84 +1141,6 @@ Public Class Rayon_TransferToOtherProcess
     End Sub
 #End Region
 
-#Region "COMMAND BUTTON VISIBILITY CODE "
-    Private Sub Command_Button_Visibility(ByVal Visibility_Flag As String)
-        txtBookName.Enabled = True
-        txtEntryNo.Enabled = True
-
-        If Visibility_Flag = "LOAD" Then
-            txtBookName.Visible = True
-            txtEntryNo.Visible = True
-            txtProcessName.Visible = True
-            txtHeaderRemark.Visible = True
-            txtChallanNo.Visible = True
-            txtChallanDate.Visible = True
-            txtGPDate.Visible = True
-            txtGPNo.Visible = True
-
-            txtBookName.Enabled = True
-            txtEntryNo.Enabled = True
-            txtProcessName.Enabled = True
-            txtHeaderRemark.Enabled = True
-            txtChallanNo.Enabled = True
-            txtChallanDate.Enabled = True
-            txtGPDate.Enabled = True
-            txtGPNo.Enabled = True
-
-            'GrdItem.Column(_DataTableGrid.Columns.IndexOf("GMTR") + 1).Locked = False
-            'GrdItem.Column(_DataTableGrid.Columns.IndexOf("PMTR") + 1).Locked = False
-
-            Label_Value_Nil_Rest()
-        ElseIf Visibility_Flag = "BTNADD" Then
-
-        ElseIf Visibility_Flag = "BTNEDIT" Then
-
-        ElseIf Visibility_Flag = "BTNDELETE" Then
-
-        ElseIf Visibility_Flag = "BTNVIEW" Then
-
-        End If
-
-        If pub_User_add = "N" Then
-            'btnAdd.Enabled = False
-        End If
-
-        If pub_User_modify = "N" Then
-            'btnModify.Enabled = False
-        End If
-
-        If pub_User_delete = "N" Then
-            'btnDelete.Enabled = False
-        End If
-
-        If pub_User_view = "N" Then
-            'btnView.Enabled = False
-        End If
-
-        If pub_User_print = "N" Then
-            'btnPrint.Enabled = False
-        End If
-
-    End Sub
-#End Region
-
-#Region "SET FOCUS LAST CLICKED BTN "
-    'Private Sub Set_Focus_Last_Clicked_Btn(ByVal Last_Focused_Name As String)
-    '    If Last_Focused_Btn = "ADD" Then
-    '        btnAdd.Focus()
-    '    ElseIf Last_Focused_Btn = "MODIFY" Then
-    '        btnModify.Focus()
-    '    ElseIf Last_Focused_Btn = "DELETE" Then
-    '        btnDelete.Focus()
-    '    ElseIf Last_Focused_Btn = "VIEW" Then
-    '        btnView.Focus()
-    '    ElseIf Last_Focused_Btn = "SAVE" Then
-    '        btnAdd.Focus()
-    '    End If
-    'End Sub
-#End Region
-
-
 #Region "Label Value Setting "
     Private Sub Label_Decimal_Setting()
         If Val(lbl_Gmtr_Total.Text) > 0 Then
@@ -1346,6 +1250,10 @@ Public Class Rayon_TransferToOtherProcess
         Generate_Date_For_DataBase(txtChallanDate)
 
         Fill_Lump_ID()
+        If txtBookName.Text = "RECIEVED FROM JOB WORK" AndAlso _BookCode = "0001-000000901" Then
+            Fill_Pcs_ID()
+        End If
+
         Fill_Grid_Records_Into_DataTables()
 
         Dim _LastID As Integer = -1
@@ -1373,20 +1281,66 @@ Public Class Rayon_TransferToOtherProcess
             Book_Name = txtBookName.Text
             Book_Code = txtBookCode.Text
             ObjCls_General.Blank_Object(Me)
+            txtBookName.Text = ""
+            txtBookCode.Text = ""
             txtChallanDate.Text = Old_Date
             Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
             Clear_Grid(GrdItem, 2)
             Label_Value_Nil_Rest()
             UC_Buttons1._ButtonEnableDisable("LOAD")
             UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
-            'Command_Button_Visibility("LOAD")
-            'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
             ENTRY_MODE = ""
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
     End Sub
+    Private Sub Fill_Pcs_ID()
+        Try
+            _ComapnyYearCode = COMPANY_TBL.Rows(0).Item("Comp_Year_Code").ToString.Trim.PadLeft(4, "0")
+            Dim Pcs_ID As String = ""
+            _ComapnyYearCode = _ComapnyYearCode.ToString.Trim.PadLeft(4, "0")
 
+            Dim _strquery As New StringBuilder
+            _strquery = New StringBuilder
+            With _strquery
+                .Append(" SELECT TOP 1 SUBSTRING(Grey_Desp_Pcs_ID,6,15) ")
+                .Append(" FROM Trn_Rayon_GreyDesp_Process ")
+                .Append(" WHERE 1=1 ")
+                .Append(" AND LEFT(Grey_Desp_Pcs_ID,4)='" & _ComapnyYearCode & "' ")
+                .Append(" ORDER BY Grey_Desp_Pcs_ID DESC ")
+            End With
+            sqL = _strquery.ToString
+
+            'sqL = obj_Party_Selection.Last_Grey_Desp_Pcs_ID_From_TrnGreyDesp_Table(_SELECTEDCOMPANYCODE)
+            sql_connect_slect()
+            Dim Last_ID_Number As Integer = 0
+            Dim Str_Qry As String = ""
+            If DefaltSoftTable.Rows.Count > 0 Then
+                Str_Qry = DefaltSoftTable.Rows(0).Item(0)
+                Last_ID_Number = Val(Str_Qry) + 1
+            Else
+                Last_ID_Number = 1
+            End If
+
+            Dim Next_ID As String = ""
+
+            For i As Int16 = 1 To GrdItem.Rows - 1
+                If Val(GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GMTR") + 1).Text) <> 0 Then
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_MTR_FIELD_NAME").ToString.Trim) + 1).Text = GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GMTR") + 1).Text
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_WT_FIELD_NAME").ToString.Trim) + 1).Text = GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("WEIGHT") + 1).Text
+                    If GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GREY_DESP_PCS_ID") + 1).Text = "" Then
+                        Next_ID = _ComapnyYearCode & "-" & Last_ID_Number.ToString.PadLeft(9, "0")
+                        GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GREY_DESP_PCS_ID") + 1).Text = Next_ID
+                        Last_ID_Number = Last_ID_Number + 1
+                    End If
+                End If
+            Next
+
+        Catch ex As Exception
+            MsgBox(ex.ToString)
+        Finally
+        End Try
+    End Sub
 
     Private Sub _EditLog(ByVal _EntryType As String)
         Dim BookType As String = "Rayon Despatch Entry"
@@ -1518,7 +1472,6 @@ Public Class Rayon_TransferToOtherProcess
                 If GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("FABRIC_SHADECODE") + 1).Text = "" Then
                     GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("FABRIC_SHADECODE") + 1).Text = "0000-000000001"
                 End If
-
                 FieldDr = _DataTableGrid.NewRow
                 For j As Int16 = 1 To GrdItem.Cols - 1
                     If FieldDr.Table.Columns(j - 1).DataType.ToString <> "System.String" Then
@@ -1551,6 +1504,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append("GPNO,")
             .Append("GPDATE,")
             .Append("PROCESSCODE,")
+            .Append("GODOWNCODE,")
             .Append("OP9,") ' ACOF
             .Append("OP10,") 'TRANSPORT
             .Append("Process_OT1,") 'VECHNO
@@ -1578,6 +1532,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append(txtGPNo.Text & ",")
             .Append(Date_2 & ",")
             .Append(txt_ProcessCode.Text & ",")
+            .Append(txt_PartyCode.Text & ",")
             .Append(txt_Acofcode.Text & ",")
             .Append(txt_TransportCode.Text & ",")
             .Append(Txt_VechNo.Text & ",")
@@ -1595,6 +1550,71 @@ Public Class Rayon_TransferToOtherProcess
         arr_object = Query_Auto_Grid
 
     End Function
+    Private Function GridDetailsSaveQueryRCPT(ByRef arr_object(,) As String) As String
+        '------------------------ DETAILS Table --------------------------------
+        Dim strFilterString As String
+        Dim QueryDetailTable As String = ""
+        Dim Query_Auto_Grid(_DataTableGrid.Rows.Count, 4) As String
+
+        strFilterString = "PMTR<>0"
+
+        _ExtraFieldDataTable = New StringBuilder
+        With _ExtraFieldDataTable
+            .Append("ENTRYNO,")
+            .Append("BOOKCODE,")
+            .Append("BOOKTRTYPE,")
+            .Append("BOOKVNO,")
+            .Append("CHALLANNO,")
+            .Append("CHALLANDATE,")
+            .Append("GPNO,")
+            .Append("GPDATE,")
+            .Append("PROCESSCODE,")
+            .Append("ACCOUNTCODE,")
+            .Append("OP9,") ' ACOF
+            .Append("OP10,") 'TRANSPORT
+            .Append("Process_OT1,") 'VECHNO
+            .Append("Process_OT2,") 'EWAYBILLNO
+            .Append("Process_OT3,")
+            .Append("SYNSTATUS,")
+            .Append("OP24,")
+            .Append("OP25,")
+            .Append("OP26,")
+            .Append("HEADERREMARK")
+        End With
+        Date_Formate1 = txtChallanDate.Text
+        Date_Formate2 = txtGPDate.Text
+        Date_Formate_set()
+
+        _ExtraField_Values_DataTable = New StringBuilder
+        With _ExtraField_Values_DataTable
+            .Append(txtEntryNo.Text & ",")
+            .Append(_BookCode & ",")
+            .Append(_BookTrType & ",")
+            .Append(_BookVNo & ",")
+            .Append(txtChallanNo.Text & ",")
+            .Append(Date_1 & ",")
+            '.Append(txtChallanDate.Date_for_Database & ",")
+            .Append(txtGPNo.Text & ",")
+            .Append(Date_2 & ",")
+            .Append(txt_ProcessCode.Text & ",")
+            .Append(txt_PartyCode.Text & ",")
+            .Append(txt_Acofcode.Text & ",")
+            .Append(txt_TransportCode.Text & ",")
+            .Append(Txt_VechNo.Text & ",")
+            .Append(Txt_EwayBillNo.Text & ",")
+            .Append(txt_FinishRemarkCode.Text & ",")
+            .Append(txt_FolderCode.Text & ",")
+            .Append(txt_FoldingContractorCode.Text & ",")
+            .Append(txt_PackingContractorCode.Text & ",")
+            .Append(txt_LoadingContractorCode.Text & ",")
+            .Append(txtHeaderRemark.Text)
+        End With
+
+        QueryDetailTable = ObjCls_General.GetQueryArray(Org_Grecy_Desp_Tbl_Name, "FORCELY_ADDED", strFilterString, Query_Auto_Grid, _DataTableGrid, _FieldNotRequiredForSave.ToString.ToUpper, _RecordsKeyFieldName, "", "", "N", _ExtraFieldDataTable.ToString.ToUpper, _ExtraField_Values_DataTable.ToString.ToUpper, _ExtraFieldOthers.ToString.ToUpper, _ExtraField_Values_Others.ToString.ToUpper, _FieldDefaultValues.ToString.ToUpper)
+        GridDetailsSaveQueryRCPT = QueryDetailTable & ";"
+        arr_object = Query_Auto_Grid
+
+    End Function
     Private Function SAVE_INTO_DATABASE_SQLSERVER() As Integer
 
 
@@ -1607,6 +1627,9 @@ Public Class Rayon_TransferToOtherProcess
             Dim Array_Opening(0, 4) As String
             Dim Pcs_Row_No As Integer = 0
             '------ INSERT RECORDS SALES INVOICE -------------------------------
+            If txtBookName.Text = "RECIEVED FROM JOB WORK" AndAlso _BookCode = "0001-000000901" Then
+                GridDetailsSaveQueryRCPT(Array_Opening)
+            End If
             GridDetailsSaveQuery(Array_Opening)
             For I = 0 To UBound(Array_Opening)
                 If Array_Opening(I, 4) <> "" Then
@@ -1724,7 +1747,6 @@ Public Class Rayon_TransferToOtherProcess
         ENTRY_MODE = "ADD"
         Last_Focused_Btn = "ADD"
         txtBookName.Visible = True
-        'Command_Button_Visibility("BTNADD")
         AttachButtonFocusEvents(Me)
         UC_Buttons1._ButtonEnableDisable(Last_Focused_Btn)
         Call Ctrl_Visible_True(Me.Controls)
@@ -1756,8 +1778,6 @@ Public Class Rayon_TransferToOtherProcess
         ENTRY_MODE = "MODIFY"
         Last_Focused_Btn = "MODIFY"
         txtBookName.Visible = True
-        Command_Button_Visibility("BTNEDIT")
-
         ObjCls_General.Blank_Object(Me)
         Clear_Grid(GrdItem, 2)
         txtBookName.Text = Book_Name
@@ -1787,7 +1807,6 @@ Public Class Rayon_TransferToOtherProcess
         ENTRY_MODE = "DELETE"
         Last_Focused_Btn = "DELETE"
         txtBookName.Visible = True
-        Command_Button_Visibility("BTNDELETE")
 
         ObjCls_General.Blank_Object(Me)
         Clear_Grid(GrdItem, 2)
@@ -1844,8 +1863,6 @@ Public Class Rayon_TransferToOtherProcess
             Clear_Grid(GrdItem, 2)
             Label_Value_Nil_Rest()
             _KeyFieldValue = 0
-            'Command_Button_Visibility("LOAD")
-            'Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
             UC_Buttons1._ButtonEnableDisable("LOAD")
             UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
             Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
@@ -1925,10 +1942,17 @@ Public Class Rayon_TransferToOtherProcess
             BOOK_CATGER = "RAYON JOB PROCESS"
             BOOK_BHEWAR = "RAYON"
             'BOOK_TRTYPE = "OR  BOOKTRTYPE='DN-PH' "
-            obj_Party_Selection.BOOK_SELECTION_FORM_NAME()
-            txtBookName.Text = MULTY_SELECTION_COLOUM_1_DATA
-            txtBookCode.Text = MULTY_SELECTION_COLOUM_3_DATA
 
+            'obj_Party_Selection.BOOK_SELECTION_FORM_NAME()
+            'txtBookName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            'txtBookCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            Dim _FilterAccountcode As String = "And A.BOOKCATEGORY='RAYON JOB PROCESS' and A.BEHAVIOUR='RAYON'"
+            Dim _LoadQuery = NewSelectionList.MstBookSelection(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txtBookName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txtBookCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("BookName") Then txtBookName.Text = selected("BookName").ToString()
+            End If
             _BookCode = txtBookCode.Text
             Book_Name = txtBookName.Text
             Book_Code = txtBookCode.Text
@@ -1991,13 +2015,22 @@ Public Class Rayon_TransferToOtherProcess
             If Asc(e.KeyChar) = 13 Or Asc(e.KeyChar) = 32 Then
                 Party_selection.Label4.Text = "Master_frm"
                 Party_selection.txtSearch.Text = txtProcessName.Text
-                obj_Party_Selection.Invoice_Party_Selection()
-                If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                    txtProcessName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                    txt_ProcessCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+                'obj_Party_Selection.Invoice_Party_Selection()
 
-                    Return_Master_Name = txtProcessName.Text
+                'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+                '    txtProcessName.Text = MULTY_SELECTION_COLOUM_1_DATA
+                '    txt_ProcessCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+
+                '    Return_Master_Name = txtProcessName.Text
+                'End If
+                Dim _FilterAccountcode As String = ""
+                Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txtProcessName.Text, "SINGLE")
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ACCOUNTCODE") Then txt_ProcessCode.Text = selected("ACCOUNTCODE").ToString()
+                    If selected.ContainsKey("AccountName") Then txtProcessName.Text = selected("AccountName").ToString()
                 End If
+                Return_Master_Name = txtProcessName.Text
                 SendKeys.Send("{tab}")
             End If
         Else
@@ -2398,7 +2431,8 @@ Public Class Rayon_TransferToOtherProcess
         Dim GodwonName As String = GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1).Text
         Dim GodwonCode As String = GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1).Text
 
-        If Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = "" Then Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = "0000-000000001"
+
+        If Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = "" Then Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = GodwonCode
         If Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_SHADECODE") + 1)).Text = "" Then Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_SHADECODE") + 1)).Text = "0000-000000001"
         If Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("OP3") + 1)).Text = "" Then Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("OP3") + 1)).Text = "NO"
         If Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GREY_FOLD_PCS_ID") + 1)).Text = "" Then Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GREY_FOLD_PCS_ID") + 1)).Text = "MTR"
@@ -2427,6 +2461,31 @@ Public Class Rayon_TransferToOtherProcess
             End If
         ElseIf _ActivatedColName = "QUALITYNAME" Then
 
+        ElseIf _ActivatedColName = "GODOWNNAME" Then
+            If (e.KeyCode = Keys.Enter) Then
+                Me.txt_Name_For_Grid_Selection.Text = Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1)).Text
+                Me.txt_Code_For_Grid_Selection.Text = ""
+
+                'Party_selection.txtSearch.Text = txt_Name_For_Grid_Selection.Text
+                'obj_Party_Selection.Invoice_Party_Selection()
+                'txt_Name_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_1_DATA
+                'txt_Code_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_3_DATA
+                'txt_PartyCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+                Dim _FilterAccountcode As String = ""
+                Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txt_Name_For_Grid_Selection.Text, "SINGLE")
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ACCOUNTCODE") Then txt_Code_For_Grid_Selection.Text = selected("ACCOUNTCODE").ToString()
+                    If selected.ContainsKey("AccountName") Then txt_Name_For_Grid_Selection.Text = selected("AccountName").ToString()
+                End If
+                txt_PartyCode.Text = txt_Code_For_Grid_Selection.Text
+                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
+                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
+
+                Me.txt_Name_For_Grid_Selection.Text = ""
+                Me.txt_Code_For_Grid_Selection.Text = ""
+
+            End If
         ElseIf _ActivatedColName = "FABRIC_ITEMNAME" Then
             If (e.KeyCode = Keys.Enter) Then
                 Me.txt_Name_For_Grid_Selection.Text = Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text
@@ -2434,19 +2493,25 @@ Public Class Rayon_TransferToOtherProcess
                 Party_selection.Label4.Text = "Fabric_Item_Master_Frm"
                 Party_selection.txtSearch.Text = txt_Name_For_Grid_Selection.Text
 
-                'If Txt_MarkaShow.Text = "NO" Then
-                '    obj_Party_Selection.SINGLE_ITEM_SELECTION()
-                'Else
-                Dim _FilterMillcode As String = " AND ( A.OP7='" & txt_ProcessCode.Text & "'  OR A.ID='0000-000000001' )"
-                obj_Party_Selection.MillWiseQualitySelection(_FilterMillcode, "SINGLE")
-                'End If
+                'Dim _FilterMillcode As String = " AND ( A.OP7='" & txt_ProcessCode.Text & "'  OR A.ID='0000-000000001' )"
+                Dim _FilterMillcode As String = " AND ( A.OP7='" & txt_PartyCode.Text & "'  OR A.ID='0000-000000001' )"
 
-                If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                    txt_Name_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_1_DATA
-                    txt_Code_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_3_DATA
-                    Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
-                    Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
+
+                Dim ExtracolumnsToHide = {"GROUPID"}
+                'Dim _LoadQuery = NewSelectionList.SINGLE_ITEM_SELECTION(_FilterMillcode)
+                'Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txt_Name_For_Grid_Selection.Text, "SINGLE")
+                Dim _LoadQuery As String = NewSelectionList.SINGLE_ITEM_SELECTION(_FilterMillcode)
+                sqL = _LoadQuery
+                sql_connect_slect()
+                Dim dt As New DataTable
+                dt = DefaltSoftTable.Copy
+                Dim selected = SingleAccountSelectionFormsingledatatable(dt, Nothing, txt_Name_For_Grid_Selection.Text, "SINGLE", "YES", ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ACCOUNTCODE") Then txt_Code_For_Grid_Selection.Text = selected("ACCOUNTCODE").ToString()
+                    If selected.ContainsKey("ITENNAME") Then txt_Name_For_Grid_Selection.Text = selected("ITENNAME").ToString()
                 End If
+                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
+                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
                 If Proc_Mtr = 0 Then
                     Dim _ItemCode As String = " AND A.FABRIC_ITEMCODE ='" & GrdItem.Cell(GrdItem.ActiveCell.Row, (_DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text & "'"
                     Stk_Calculate(_ItemCode)
@@ -2655,8 +2720,8 @@ Public Class Rayon_TransferToOtherProcess
                             GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("OP4") + 1).Text = Val(GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("OP4") + 1).Text) + 1
                             GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("Process_OT4") + 1).Text = (GrdItem.Cell(GrdItem.ActiveCell.Row, _DataTableGrid.Columns.IndexOf("Process_OT4") + 1).Text)
 
-                            GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1).Text = GodwonName
-                            GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1).Text = GodwonCode
+                            'GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1).Text = GodwonName
+                            'GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1).Text = GodwonCode
                             If RepetePcsNO = "YES" Then
                                 GrdItem.Cell(GrdItem.ActiveCell.Row + 1, _DataTableGrid.Columns.IndexOf("PIECENO") + 1).Text = Pcs_No
                             End If
@@ -2694,22 +2759,7 @@ Public Class Rayon_TransferToOtherProcess
 
                 Total_For_Grid_Item_Fields()
             End If
-        ElseIf (Me._ActivatedColName = "GODOWNNAME") Then
-            If (e.KeyCode = Keys.Enter) Then
-                Me.txt_Name_For_Grid_Selection.Text = Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1)).Text
-                Me.txt_Code_For_Grid_Selection.Text = ""
 
-                Party_selection.txtSearch.Text = txt_Name_For_Grid_Selection.Text
-                obj_Party_Selection.Invoice_Party_Selection()
-                txt_Name_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_Code_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_3_DATA
-
-
-                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
-                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("GODOWNCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
-                Me.txt_Name_For_Grid_Selection.Text = ""
-                Me.txt_Code_For_Grid_Selection.Text = ""
-            End If
         End If
 
 
@@ -3044,9 +3094,7 @@ Public Class Rayon_TransferToOtherProcess
                 Clear_Grid(GrdItem, 2)
                 Label_Value_Nil_Rest()
                 Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
-                'Command_Button_Visibility("LOAD")
                 If Val(txtEntryNo.Text) > 0 Then
-                    'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
                     UC_Buttons1._ButtonEnableDisable("LOAD")
                     UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                 Else
@@ -3476,6 +3524,7 @@ Public Class Rayon_TransferToOtherProcess
             .Append(" isnull(ROUND(SUM(B.GMTR),3),0) AS USED_GMTR, ")
             .Append(" A.FABRIC_ITEMCODE, ")
             .Append(" A.FABRIC_DESIGNCODE,A.FABRIC_SHADECODE,A.PROCESSCODE, ")
+            '.Append(" A.FABRIC_DESIGNCODE,A.FABRIC_SHADECODE,A.GODOWNCODE, ")
             .Append(" A.FACTORYCODE,A.ACCOUNTCODE,A.FINISH_REMARK_CODE, ")
             .Append(" A.SELVCODE,A.MTR_DESP_TO_PH_BY_GREY_PURCHASE AS WEIGHT,A.PCAVGWT ")
             .Append(" ,A.Process_Beamlotno ")
@@ -3491,14 +3540,15 @@ Public Class Rayon_TransferToOtherProcess
             .Append(" FROM Trn_Rayon_GreyDesp_Process AS A ")
             .Append(" LEFT JOIN Trn_Rayon_FinishRcpt_Process AS B ")
             .Append(" ON  (A.GREY_DESP_PCS_ID=B.GREY_DESP_PCS_ID  and A.ACCOUNTCODE=B.PROCESSCODE  AND A.PieceNo =B.OP1")
+            '.Append(" ON  (A.GREY_DESP_PCS_ID=B.GREY_DESP_PCS_ID and A.ACCOUNTCODE=B.GODOWNCODE  AND A.PieceNo =B.OP1")
             .Append(" AND B.BOOKVNO<>'" & Book_Vno & "' ")
             .Append(" )")
             .Append(" LEFT JOIN ( SELECT  COUNT (GREY_DESP_PCS_ID) AS TPCOUNT,GREY_DESP_PCS_ID FROM Trn_Rayon_GreyDesp_Process WHERE 1=1  GROUP BY GREY_DESP_PCS_ID ")
             .Append(" ) AS Z  ON A.GREY_DESP_PCS_ID = Z.GREY_DESP_PCS_ID ")
-
             .Append(" WHERE 1=1 ")
             .Append(_ItemcodeFilter)
-            .Append(" AND ( A.ACCOUNTCODE='" & Process_Code & "' ")
+            .Append(" AND ( A.AccountCode='" & Process_Code & "' ")
+            '.Append(" AND ( A.GODOWNCODE='" & Party_Code & "' ")
             .Append(" AND A.IDP='YES' ) ")
             .Append(" GROUP BY A.GREY_DESP_PCS_ID, A.PIECENO, ")
             .Append(" A.CHALLANNO,A.CHALLANDATE,A.FABRIC_ITEMCODE, ")
@@ -3538,18 +3588,24 @@ Public Class Rayon_TransferToOtherProcess
     Private Sub Stk_Calculate(ByVal _ItemcodeFilter As String)
         If txt_ProcessCode.Text = "" Then Exit Sub
         'If Grd_Stk.Rows > 1 Then Clear_Grid(Grd_Stk, 2)
-
-        Dim Book_Code_Filter_String As String = ""
-        If _BookCode = "0001-000000116" Or _BookCode = "0001-000000661" Then
-            Book_Code_Filter_String = " And (B.BOOKCODE='0001-000000135' OR B.BOOKCODE='0001-000000095' OR B.BOOKCODE='0001-000000654') "
-        Else
-            Book_Code_Filter_String = " AND B.BOOKCODE<>'0001-000000135' AND B.BOOKCODE<>'0001-000000095' AND B.BOOKCODE<>'0001-000000654' "
-        End If
         Date_Formate1 = txtChallanDate.Text
         Date_Formate_set()
 
 
-        sqL = Get_Process_Stock_Qry_For_Data_Entry(Book_Code_Filter_String, txt_ProcessCode.Text, _BookVNo, Date_1, _ItemcodeFilter)
+        Dim Book_Code_Filter_String As String = ""
+        'If _BookCode = "0001-000000116" Or _BookCode = "0001-000000661" Then
+        If _BookCode = "0001-000000900" Then
+            Book_Code_Filter_String = " And (B.BOOKCODE='0001-000000135' OR B.BOOKCODE='0001-000000095' OR B.BOOKCODE='0001-000000654') "
+            'Book_Code_Filter_String = " And (B.BOOKCODE='0001-000000900' OR B.BOOKCODE='0001-000000901') "
+            sqL = Get_Process_Stock_Qry_For_Data_Entry(Book_Code_Filter_String, txt_PartyCode.Text, _BookVNo, Date_1, _ItemcodeFilter)
+
+        Else
+            Book_Code_Filter_String = " AND B.BOOKCODE<>'0001-000000135' AND B.BOOKCODE<>'0001-000000095' AND B.BOOKCODE<>'0001-000000654' "
+            'new query banani h
+            'sqL = Get_Process_Stock_Qry_For_Data_Entry(Book_Code_Filter_String, txt_PartyCode.Text, _BookVNo, Date_1, _ItemcodeFilter)
+        End If
+
+
         sql_connect_slect()
 
         Tbl_Stk.Clear()
@@ -3612,7 +3668,7 @@ Public Class Rayon_TransferToOtherProcess
             GridView1.Columns("Piece No").Visible = False
             GridView1.Columns("QUALITYCODE").Visible = False
             GridView1.Columns("OrgThan").Visible = False
-            'GridView1.Columns("Party").Visible = False
+            GridView1.Columns("Party").Visible = False
 
 
             GridView1.Columns("Than").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Than", "{0}"))
@@ -3639,7 +3695,8 @@ Public Class Rayon_TransferToOtherProcess
 
 
 
-        lbl_Grd_View_Title_Stk.Text = "Due Piece Report : " & txtProcessName.Text
+        'lbl_Grd_View_Title_Stk.Text = "Due Piece Report : " & txtProcessName.Text
+        lbl_Grd_View_Title_Stk.Text = "Due Piece Report : " & Tbl_Stk.Rows(0)("Party")
     End Sub
     Public Sub AlignGroupSummaryInGroupRow_Stock(ByVal gridControl As DevExpress.XtraGrid.GridControl, ByVal gridView As DevExpress.XtraGrid.Views.Grid.GridView)
         'gridView.Columns(CStr(("Bale No"))).Group()
@@ -3874,11 +3931,18 @@ Public Class Rayon_TransferToOtherProcess
 
     Private Sub Txt_TransportName_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_TransportName.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_TransportName.Text
-            obj_Party_Selection.SINGLE_TRANSPORT_SELECTION()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_TransportName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_TransportCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_TransportName.Text
+            'obj_Party_Selection.SINGLE_TRANSPORT_SELECTION()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_TransportName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_TransportCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.SINGLE_TRANSPORT_SELECTION(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_TransportName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_TransportCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("TransportName") Then Txt_TransportName.Text = selected("TransportName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If

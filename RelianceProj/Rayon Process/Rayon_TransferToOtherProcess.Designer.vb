@@ -128,10 +128,10 @@ Partial Class Rayon_TransferToOtherProcess
         '
         'GridControl2
         '
-        Me.GridControl2.Location = New System.Drawing.Point(5, 46)
+        Me.GridControl2.Location = New System.Drawing.Point(2, 46)
         Me.GridControl2.MainView = Me.GridView1
         Me.GridControl2.Name = "GridControl2"
-        Me.GridControl2.Size = New System.Drawing.Size(971, 514)
+        Me.GridControl2.Size = New System.Drawing.Size(699, 303)
         Me.GridControl2.TabIndex = 81783
         Me.GridControl2.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.GridView1, Me.LayoutView2, Me.GridView3})
         '
@@ -194,9 +194,9 @@ Partial Class Rayon_TransferToOtherProcess
         Me.PNL_Stk.Controls.Add(Me.lbl_T_Pcs_Stk)
         Me.PNL_Stk.Controls.Add(Me.lbl_Seek_Stk)
         Me.PNL_Stk.Controls.Add(Me.lbl_Grd_View_Title_Stk)
-        Me.PNL_Stk.Location = New System.Drawing.Point(427, 167)
+        Me.PNL_Stk.Location = New System.Drawing.Point(427, 170)
         Me.PNL_Stk.Name = "PNL_Stk"
-        Me.PNL_Stk.Size = New System.Drawing.Size(860, 353)
+        Me.PNL_Stk.Size = New System.Drawing.Size(581, 349)
         Me.PNL_Stk.TabIndex = 92018
         Me.PNL_Stk.Visible = False
         '
@@ -590,7 +590,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label21.AutoSize = True
         Me.Label21.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label21.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label21.Location = New System.Drawing.Point(537, 79)
+        Me.Label21.Location = New System.Drawing.Point(573, 55)
         Me.Label21.Name = "Label21"
         Me.Label21.Size = New System.Drawing.Size(12, 14)
         Me.Label21.TabIndex = 92027
@@ -601,7 +601,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label19.AutoSize = True
         Me.Label19.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label19.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label19.Location = New System.Drawing.Point(537, 56)
+        Me.Label19.Location = New System.Drawing.Point(573, 32)
         Me.Label19.Name = "Label19"
         Me.Label19.Size = New System.Drawing.Size(12, 14)
         Me.Label19.TabIndex = 92026
@@ -612,7 +612,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label18.AutoSize = True
         Me.Label18.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label18.Location = New System.Drawing.Point(537, 33)
+        Me.Label18.Location = New System.Drawing.Point(573, 9)
         Me.Label18.Name = "Label18"
         Me.Label18.Size = New System.Drawing.Size(12, 14)
         Me.Label18.TabIndex = 92025
@@ -642,7 +642,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Txt_EwayBillNo.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.Txt_EwayBillNo.IsValidated = False
         Me.Txt_EwayBillNo.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Txt_EwayBillNo.Location = New System.Drawing.Point(556, 75)
+        Me.Txt_EwayBillNo.Location = New System.Drawing.Point(592, 52)
         Me.Txt_EwayBillNo.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Txt_EwayBillNo.MandatoryField = False
         Me.Txt_EwayBillNo.MaxDate = Nothing
@@ -685,7 +685,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Txt_VechNo.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.Txt_VechNo.IsValidated = False
         Me.Txt_VechNo.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Txt_VechNo.Location = New System.Drawing.Point(556, 52)
+        Me.Txt_VechNo.Location = New System.Drawing.Point(592, 28)
         Me.Txt_VechNo.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Txt_VechNo.MandatoryField = False
         Me.Txt_VechNo.MaxDate = Nothing
@@ -728,7 +728,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Txt_TransportName.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.Txt_TransportName.IsValidated = False
         Me.Txt_TransportName.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Txt_TransportName.Location = New System.Drawing.Point(556, 29)
+        Me.Txt_TransportName.Location = New System.Drawing.Point(592, 5)
         Me.Txt_TransportName.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Txt_TransportName.MandatoryField = False
         Me.Txt_TransportName.MaxDate = Nothing
@@ -753,7 +753,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label16.AutoSize = True
         Me.Label16.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label16.Location = New System.Drawing.Point(442, 56)
+        Me.Label16.Location = New System.Drawing.Point(442, 29)
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(77, 14)
         Me.Label16.TabIndex = 92023
@@ -764,7 +764,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label15.Location = New System.Drawing.Point(442, 79)
+        Me.Label15.Location = New System.Drawing.Point(442, 52)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(82, 14)
         Me.Label15.TabIndex = 92022
@@ -775,7 +775,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label14.Location = New System.Drawing.Point(442, 33)
+        Me.Label14.Location = New System.Drawing.Point(442, 6)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(71, 14)
         Me.Label14.TabIndex = 92021
@@ -891,7 +891,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.GrdItem.ScrollBars = FlexCell.ScrollBarsEnum.None
         Me.GrdItem.SelectionBorderColor = System.Drawing.Color.Blue
         Me.GrdItem.SelectionMode = FlexCell.SelectionModeEnum.ByCell
-        Me.GrdItem.Size = New System.Drawing.Size(1278, 366)
+        Me.GrdItem.Size = New System.Drawing.Size(1000, 366)
         Me.GrdItem.TabIndex = 92010
         Me.GrdItem.TabKeyMoveTo = FlexCell.TabKeyMoveToEnum.CurrentRow
         Me.GrdItem.UncheckedImage = CType(resources.GetObject("GrdItem.UncheckedImage"), System.Drawing.Bitmap)
@@ -925,7 +925,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.lbl_Sales_4.AutoSize = True
         Me.lbl_Sales_4.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_Sales_4.ForeColor = System.Drawing.Color.DarkBlue
-        Me.lbl_Sales_4.Location = New System.Drawing.Point(725, 102)
+        Me.lbl_Sales_4.Location = New System.Drawing.Point(573, 104)
         Me.lbl_Sales_4.Name = "lbl_Sales_4"
         Me.lbl_Sales_4.Size = New System.Drawing.Size(12, 14)
         Me.lbl_Sales_4.TabIndex = 92004
@@ -955,7 +955,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.txtGPDate.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.DateBox
         Me.txtGPDate.IsValidated = False
         Me.txtGPDate.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txtGPDate.Location = New System.Drawing.Point(744, 98)
+        Me.txtGPDate.Location = New System.Drawing.Point(592, 100)
         Me.txtGPDate.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txtGPDate.MandatoryField = False
         Me.txtGPDate.MaxDate = Nothing
@@ -980,7 +980,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.lbl_Sales_3.AutoSize = True
         Me.lbl_Sales_3.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_Sales_3.ForeColor = System.Drawing.Color.DarkBlue
-        Me.lbl_Sales_3.Location = New System.Drawing.Point(657, 102)
+        Me.lbl_Sales_3.Location = New System.Drawing.Point(442, 101)
         Me.lbl_Sales_3.Name = "lbl_Sales_3"
         Me.lbl_Sales_3.Size = New System.Drawing.Size(69, 14)
         Me.lbl_Sales_3.TabIndex = 92003
@@ -991,7 +991,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.lbl_Sales_2.AutoSize = True
         Me.lbl_Sales_2.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_Sales_2.ForeColor = System.Drawing.Color.DarkBlue
-        Me.lbl_Sales_2.Location = New System.Drawing.Point(537, 102)
+        Me.lbl_Sales_2.Location = New System.Drawing.Point(573, 78)
         Me.lbl_Sales_2.Name = "lbl_Sales_2"
         Me.lbl_Sales_2.Size = New System.Drawing.Size(12, 14)
         Me.lbl_Sales_2.TabIndex = 92002
@@ -1021,7 +1021,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.txtGPNo.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.txtGPNo.IsValidated = False
         Me.txtGPNo.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txtGPNo.Location = New System.Drawing.Point(556, 98)
+        Me.txtGPNo.Location = New System.Drawing.Point(592, 76)
         Me.txtGPNo.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txtGPNo.MandatoryField = False
         Me.txtGPNo.MaxDate = Nothing
@@ -1045,7 +1045,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.lbl_Sales_1.AutoSize = True
         Me.lbl_Sales_1.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_Sales_1.ForeColor = System.Drawing.Color.DarkBlue
-        Me.lbl_Sales_1.Location = New System.Drawing.Point(442, 102)
+        Me.lbl_Sales_1.Location = New System.Drawing.Point(442, 75)
         Me.lbl_Sales_1.Name = "lbl_Sales_1"
         Me.lbl_Sales_1.Size = New System.Drawing.Size(64, 14)
         Me.lbl_Sales_1.TabIndex = 92001
@@ -1056,7 +1056,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label31.AutoSize = True
         Me.Label31.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label31.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label31.Location = New System.Drawing.Point(976, 33)
+        Me.Label31.Location = New System.Drawing.Point(573, 126)
         Me.Label31.Name = "Label31"
         Me.Label31.Size = New System.Drawing.Size(12, 14)
         Me.Label31.TabIndex = 92000
@@ -1086,7 +1086,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.txtHeaderRemark.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.txtHeaderRemark.IsValidated = False
         Me.txtHeaderRemark.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txtHeaderRemark.Location = New System.Drawing.Point(988, 29)
+        Me.txtHeaderRemark.Location = New System.Drawing.Point(592, 124)
         Me.txtHeaderRemark.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txtHeaderRemark.MandatoryField = False
         Me.txtHeaderRemark.MaxDate = Nothing
@@ -1110,7 +1110,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label32.AutoSize = True
         Me.Label32.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label32.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label32.Location = New System.Drawing.Point(843, 33)
+        Me.Label32.Location = New System.Drawing.Point(442, 128)
         Me.Label32.Name = "Label32"
         Me.Label32.Size = New System.Drawing.Size(129, 14)
         Me.Label32.TabIndex = 91999
@@ -1347,7 +1347,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.txtChallanDate.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.DateBox
         Me.txtChallanDate.IsValidated = False
         Me.txtChallanDate.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txtChallanDate.Location = New System.Drawing.Point(139, 111)
+        Me.txtChallanDate.Location = New System.Drawing.Point(139, 101)
         Me.txtChallanDate.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txtChallanDate.MandatoryField = False
         Me.txtChallanDate.MaxDate = Nothing
@@ -1373,7 +1373,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label1.Location = New System.Drawing.Point(13, 115)
+        Me.Label1.Location = New System.Drawing.Point(13, 105)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(91, 14)
         Me.Label1.TabIndex = 91990
@@ -1384,7 +1384,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.DarkBlue
-        Me.Label2.Location = New System.Drawing.Point(119, 115)
+        Me.Label2.Location = New System.Drawing.Point(119, 105)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(12, 14)
         Me.Label2.TabIndex = 91991
@@ -1449,7 +1449,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.ActiveCaption
-        Me.ClientSize = New System.Drawing.Size(1286, 621)
+        Me.ClientSize = New System.Drawing.Size(1010, 621)
         Me.Controls.Add(Me.PNL_Stk)
         Me.Controls.Add(Me.PNL_View)
         Me.Controls.Add(Me.Lbl_FinishMtr)

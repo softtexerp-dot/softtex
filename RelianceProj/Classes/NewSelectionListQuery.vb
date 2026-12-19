@@ -267,6 +267,7 @@ Public Class NewSelectionListQuery
                 .Append(" FROM MstFabricItem A ")
                 .Append(" WHERE 1=1 ")
                 .Append(" AND ISNULL(A.OP10,'YES')<>'NO'")
+                .Append(FilterString)
                 .Append(GROUP_WISE_MULTY_PARTY_SELECT)
                 .Append(" ORDER BY A.ITENNAME")
             End With
@@ -1111,6 +1112,7 @@ Public Class NewSelectionListQuery
                     Return MstBookSelection(FilterString)
                 Case "MSTBOOKCATEGORY"
                     Return MstBookcategorySelection(FilterString)
+                    '
                 Case "MSTFINGROUP"
                     'Return Bill_Agent_SELECTION(FilterString)
                     Return Finance_Group_SELECTION(FilterString)
