@@ -294,9 +294,9 @@ Partial Class Rayon_TransferToOtherProcess
         Me.PNL_View.Controls.Add(Me.lbl_From)
         Me.PNL_View.Controls.Add(Me.txt_To)
         Me.PNL_View.Controls.Add(Me.txt_From)
-        Me.PNL_View.Location = New System.Drawing.Point(40, 226)
+        Me.PNL_View.Location = New System.Drawing.Point(66, 226)
         Me.PNL_View.Name = "PNL_View"
-        Me.PNL_View.Size = New System.Drawing.Size(204, 102)
+        Me.PNL_View.Size = New System.Drawing.Size(226, 102)
         Me.PNL_View.TabIndex = 92019
         Me.PNL_View.TabStop = False
         Me.PNL_View.Visible = False
@@ -306,7 +306,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Btn_LayoutLoad.Appearance.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Btn_LayoutLoad.Appearance.Options.UseFont = True
         Me.Btn_LayoutLoad.ImageOptions.Image = CType(resources.GetObject("Btn_LayoutLoad.ImageOptions.Image"), System.Drawing.Image)
-        Me.Btn_LayoutLoad.Location = New System.Drawing.Point(796, 6)
+        Me.Btn_LayoutLoad.Location = New System.Drawing.Point(796, 14)
         Me.Btn_LayoutLoad.Name = "Btn_LayoutLoad"
         Me.Btn_LayoutLoad.Size = New System.Drawing.Size(119, 32)
         Me.Btn_LayoutLoad.TabIndex = 81914
@@ -317,7 +317,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.BtnLayOutSave.Appearance.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.BtnLayOutSave.Appearance.Options.UseFont = True
         Me.BtnLayOutSave.ImageOptions.Image = CType(resources.GetObject("BtnLayOutSave.ImageOptions.Image"), System.Drawing.Image)
-        Me.BtnLayOutSave.Location = New System.Drawing.Point(673, 6)
+        Me.BtnLayOutSave.Location = New System.Drawing.Point(673, 14)
         Me.BtnLayOutSave.Name = "BtnLayOutSave"
         Me.BtnLayOutSave.Size = New System.Drawing.Size(119, 32)
         Me.BtnLayOutSave.TabIndex = 81913
@@ -429,7 +429,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.btn_View_Ok.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.btn_View_Ok.Image = CType(resources.GetObject("btn_View_Ok.Image"), System.Drawing.Image)
         Me.btn_View_Ok.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_View_Ok.Location = New System.Drawing.Point(512, 8)
+        Me.btn_View_Ok.Location = New System.Drawing.Point(512, 13)
         Me.btn_View_Ok.Name = "btn_View_Ok"
         Me.btn_View_Ok.Size = New System.Drawing.Size(74, 35)
         Me.btn_View_Ok.TabIndex = 4
@@ -444,7 +444,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.Btn_Export_Excel.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Btn_Export_Excel.Image = CType(resources.GetObject("Btn_Export_Excel.Image"), System.Drawing.Image)
         Me.Btn_Export_Excel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Btn_Export_Excel.Location = New System.Drawing.Point(632, 5)
+        Me.Btn_Export_Excel.Location = New System.Drawing.Point(632, 12)
         Me.Btn_Export_Excel.Name = "Btn_Export_Excel"
         Me.Btn_Export_Excel.Size = New System.Drawing.Size(35, 37)
         Me.Btn_Export_Excel.TabIndex = 81779
@@ -458,7 +458,7 @@ Partial Class Rayon_TransferToOtherProcess
         Me.btn_View_Print.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.btn_View_Print.Image = CType(resources.GetObject("btn_View_Print.Image"), System.Drawing.Image)
         Me.btn_View_Print.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_View_Print.Location = New System.Drawing.Point(592, 7)
+        Me.btn_View_Print.Location = New System.Drawing.Point(592, 13)
         Me.btn_View_Print.Name = "btn_View_Print"
         Me.btn_View_Print.Size = New System.Drawing.Size(37, 36)
         Me.btn_View_Print.TabIndex = 81778
