@@ -627,67 +627,69 @@ Public Class Rayon_TransferToOtherProcess
                     Case "CMBSEEK"
                         PNL_View.Visible = False
                         _FrmLoad = True
-                        ENTRY_MODE = ""
-
                         Old_Date = txtChallanDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
                     Case "TXT_FROM"
                         PNL_View.Visible = False
                         _FrmLoad = True
-                        ENTRY_MODE = ""
                         ObjCls_General.Blank_Object(Me)
                         'setDatesForReports(txt_From, txt_To)
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
                     Case "TXT_TO"
                         PNL_View.Visible = False
                         _FrmLoad = True
-                        ENTRY_MODE = ""
                         ObjCls_General.Blank_Object(Me)
                         'setDatesForReports(txt_From, txt_To)
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
                     Case "BTN_VIEW_OK"
                         PNL_View.Visible = False
                         _FrmLoad = True
-                        ENTRY_MODE = ""
                         Old_Date = txtChallanDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                        ENTRY_MODE = ""
                     Case "BTN_VIEW_PRINT"
                         PNL_View.Visible = False
                         _FrmLoad = True
-                        ENTRY_MODE = ""
                         Old_Date = txtChallanDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                        ENTRY_MODE = ""
                     Case "GRD_VIEW"
                         'cmbSeek.Focus()
                         'cmbSeek.Select()
@@ -700,34 +702,34 @@ Public Class Rayon_TransferToOtherProcess
                     Case "TXTCHALLANDATE"
                         _FrmLoad = True
                         txtChallanDate.Text = ObjCls_General.GetTodayDate_British
-                        ENTRY_MODE = ""
                         Old_Date = txtChallanDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtChallanDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
                         Label_Value_Nil_Rest()
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         _FrmLoad = False
+                        ENTRY_MODE = ""
                     Case "TXTGPDATE"
                         _FrmLoad = True
                         txtGPDate.Text = ObjCls_General.GetTodayDate_British
-                        ENTRY_MODE = ""
                         Old_Date = txtGPDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtGPDate.Text = Old_Date
                         Clear_Grid(GrdItem, 2)
                         _KeyFieldValue = 0
-                        UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
                         Label_Value_Nil_Rest()
+                        UC_Buttons1._ButtonEnableDisable("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         _FrmLoad = False
+                        ENTRY_MODE = ""
                     Case Else
                         _FrmLoad = True
-                        ENTRY_MODE = ""
+                        'ENTRY_MODE = ""
                         Old_Date = txtChallanDate.Text
                         ObjCls_General.Blank_Object(Me)
                         txtChallanDate.Text = Old_Date
@@ -735,8 +737,10 @@ Public Class Rayon_TransferToOtherProcess
                         Label_Value_Nil_Rest()
                         _KeyFieldValue = 0
                         UC_Buttons1._ButtonEnableDisable("LOAD")
-                        UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
+                        UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
                         Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
                 End Select
             End If
             'ElseIf e.KeyCode = Keys.F10 Then
@@ -999,11 +1003,11 @@ Public Class Rayon_TransferToOtherProcess
         SetTotalObjectPosition("shk_per", _DataTableGrid, GrdItem, lbl_Avg_Shk, Label22)
         SetTotalObjectPosition("OP11", _DataTableGrid, GrdItem, Lbl_FinishMtr, Label22)
 
-        AttachButtonFocusEvents(Me)
+        'AttachButtonFocusEvents(Me)
         UC_Buttons1._ButtonEnableDisable("LOAD")
     End Sub
     Private Sub SamplerRateContract_Shown(sender As Object, e As EventArgs) Handles Me.Shown
-        UC_Buttons1.HideButtons("BtnBack", "BtnNext", "BtnReports")
+        UC_Buttons1.HideButtons("BtnBack", "BtnNext")
     End Sub
 
 #End Region
@@ -1244,19 +1248,17 @@ Public Class Rayon_TransferToOtherProcess
         Generate_Date_For_DataBase(txtChallanDate)
 
         Fill_Lump_ID()
-
-
         Fill_Grid_Records_Into_DataTables()
-
+        Dim Last_ID_Number As Integer = 0
         Dim _LastID As Integer = -1
         Try
 
             _LastID = SAVE_INTO_DATABASE_SQLSERVER()
-
             If txtBookName.Text = "RECIEVED FROM JOB WORK" AndAlso _BookCode = "0001-000000901" Then
-                Fill_Pcs_ID()
-                _SaveProcessHouseDebitNote()
+                Last_ID_Number = Fill_Pcs_ID()
+                _SaveProcessRCPT(Last_ID_Number)
             End If
+
 #Region "Edit Log Save"
             Dim _EntryType As String = ""
             If ENTRY_MODE = "ADD" Then
@@ -1282,166 +1284,103 @@ Public Class Rayon_TransferToOtherProcess
             Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
             Clear_Grid(GrdItem, 2)
             Label_Value_Nil_Rest()
-            'ENTRY_MODE = ""
+            ENTRY_MODE = ""
             ObjCls_General.Blank_Object(Me)
             Ctrl_Visible_False(Me.Controls)
-            AttachButtonFocusEvents(Me)
+            'AttachButtonFocusEvents(Me)
             UC_Buttons1._ButtonEnableDisable("LOAD")
-            UC_Buttons1.Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
+            UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
+            ENTRY_MODE = "LOAD"
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
     End Sub
 
-    Private Sub _SaveProcessHouseDebitNote()
-        'Dim _TrnFinishRcptBookCode As String = "0001-000000118"
-        'Dim _Finish_Rcpt_Tbl_Name As String = "Trn_Rayon_FinishRcpt_Process"
-        'Dim _BookTrTypeFinishRcpt As String = "GR-PH"
-
-
-        'sqL = " DELETE FROM Trn_Rayon_FinishRcpt_Process  WHERE ProcessCode_Transfer='" & _BookVNo & "' "
-        'sql_Data_Save_Delete_Update()
-
-
-
-        'Dim Str_Qry As String = Debit_Note_To_P_H_btn_Add_Modify_Delete_Click_Qry(_Finish_Rcpt_Tbl_Name, Txt_Dt.Date_for_Database, _TrnFinishRcptBookCode)
-        'Dim TblTmp As New DataTable
-
-
-        'sqL = Str_Qry
-        'sql_connect_slect()
-        'TblTmp = DefaltSoftTable.Copy
-
-        Dim Last_Entry_No As Integer = 0
-        'If TblTmp.Rows.Count > 0 Then
-        '    Last_Entry_No = Val(TblTmp(0)("ENTRYNO").ToString)
-        'End If
-
-        'If Last_Entry_No > 0 Then
-        '    Last_Entry_No = Last_Entry_No + 1
-        'Else
-        '    Last_Entry_No = "1"
-        'End If
-
-
-        'Dim _Finish_RcptBookVNo As String = Generate_Book_Vno(Val(Last_Entry_No), _BookTrTypeFinishRcpt)
+    Private Sub _SaveProcessRCPT(ByVal Last_ID_Number As Integer)
         Generate_Date_For_DataBase(txtChallanDate)
-
-
+        sqL = " DELETE FROM " & Org_Grecy_Desp_Tbl_Name & " WHERE BOOKCODE='" & _BookCode & "' AND ENTRYNO=" & Val(txtEntryNo.Text) & ""
+        sql_Data_Save_Delete_Update()
 
         For Each dr As DataRow In _DataTableGrid.Select
-            Dim Pcs_ID As String = ""
-            sqL = Last_Lump_ID_of_TrnFinishRcpt_Qry(_SELECTEDCOMPANYCODE)
-            Dim Last_ID_Number As Integer = 1
-
-            sql_connect_slect()
-            If DefaltSoftTable.Rows.Count > 0 Then
-                Last_ID_Number = Val(DefaltSoftTable.Rows(0).Item(0)) + 1
-            End If
-
-            Dim Next_ID As String = ""
-            sqL = Last_Lump_No_of_TrnFinishRcpt_Qry()
-            Dim Last_Lump_Number As Integer = 1
-
-            sql_connect_slect()
-            If DefaltSoftTable.Rows.Count > 0 Then
-                Last_Lump_Number = Val(DefaltSoftTable.Rows(0).Item(0)) + 1
-            End If
-            txtChallanDate.Text = Old_Date
-
-            Next_ID = _SELECTEDCOMPANYCODE & "-" & Last_ID_Number.ToString.PadLeft(9, "0")
-
             _strQuery = New StringBuilder
             With _strQuery
                 .Append(" insert into Trn_Rayon_GreyDesp_Process(  ")
-                .Append("  EntryNo  ")
-                .Append(" ,BookTrtype  ")
-                .Append(" ,BookVno  ")
-                .Append(" ,BookCode  ")
-                .Append(" ,ProcessCode  ")
-                .Append(" ,ChallanNo  ")
-                .Append(" ,ChallanDate  ")
-                .Append(" ,SrNo  ")
-                .Append(" ,PieceNo  ")
-                .Append(" ,GMtr  ")
-                '.Append(" ,PMtr  ")
-                '.Append(" ,Shk_Mtr  ")
-                '.Append(" ,Shk_Per  ")
-                .Append(" ,Weight  ")
-                .Append(" ,Grey_Desp_Pcs_ID  ")
-                '.Append(" ,Lump_ID  ")
-                '.Append(" ,Lump_No  ")
-                .Append(" ,Fabric_ItemCode  ")
-                .Append(" ,Fabric_DesignCode  ")
-                .Append(" ,Fabric_ShadeCode  ")
-                '.Append(" ,FactoryCode  ")
-                .Append(" ,ProcessCode  ")
+                .Append("  EntryNo")
+                .Append(" ,BookTrtype")
+                .Append(" ,BookVno")
+                .Append(" ,BookCode")
+                .Append(" ,ProcessCode")
+                .Append(" ,AccountCode")
+                .Append(" ,ChallanNo")
+                .Append(" ,ChallanDate")
+                .Append(" ,SrNo")
+                .Append(" ,BEAMNO")
+                .Append(" ,PICK")
+                .Append(" ,PieceNo")
+                .Append(" ,GMtr")
+                .Append(" ,WEFT_AVGWT")
+                .Append(" ,PROCESSRATE")
+                .Append(" ,Weight")
+                .Append(" ,Grey_Desp_Pcs_ID")
+                .Append(" ,Fabric_ItemCode")
+                .Append(" ,Fabric_DesignCode")
+                .Append(" ,Fabric_ShadeCode")
+                .Append(" ,ACOFCODE")
                 .Append(" ,GODOWNCODE  ")
-                '.Append(" ,Finish_Rcpt_Mtr  ")
-                '.Append(" ,DPR_Rcpt_Mtr  ")
-                '.Append(" ,Debit_Note_Mtr  ")
-                '.Append(" ,ProcessCode_Transfer  ")
-
+                .Append(" ,DETAILREMARK ")
                 .Append(" ) Values (  ")
-                .Append(" " & dr("EntryNo") & "  ")
+                .Append(" " & txtEntryNo.Text & "  ")
                 .Append(" ,'" & _BookTrType & "'  ")
                 .Append(" ,'" & _BookVNo & "'  ")
                 .Append(" ,'" & _BookCode & "'  ")
                 .Append(" ,'" & txt_ProcessCode.Text & "'  ")
-                .Append(" ,'" & Last_Entry_No & "'  ")
+                .Append(" ,'" & dr("GODOWNCODE") & "'  ")
+                .Append(" ,'" & txtChallanNo.Text & "'  ")
                 .Append(" ,'" & txtChallanDate.Date_for_Database & "'  ")
                 .Append(" ,'" & dr("SRNO") & "'  ")
+                .Append(" ,'" & dr("PROC_BEAMNO") & "'  ")
+                .Append(" ,'" & dr("DPR_RCPT_MTR") & "'  ")
                 .Append(" ,'" & dr("PIECENO") & "'  ")
                 .Append(" ,'" & dr("GMTR") & "'  ")
-                '.Append(" ,'" & dr("GMTR") & "'  ")
-                '.Append(" ,'" & 0 & "'  ")
-                '.Append(" ,'" & 0 & "'  ")
-                .Append(" ,'" & 0 & "'  ")
-                .Append(" ,'" & dr("GREY_DESP_PCS_ID") & "'  ")
-                '.Append(" ,'" & Next_ID & "'  ")
-                '.Append(" ,'" & Last_Lump_Number & "'  ")
+                .Append(" ,'" & dr("OP11") & "'  ")
+                .Append(" ,'" & dr("PMTR") & "'  ")
+                .Append(" ,'" & dr("WEIGHT") & "'  ")
+                .Append(" ,'" & Last_ID_Number & "'  ")
                 .Append(" ,'" & dr("FABRIC_ITEMCODE") & "'  ")
                 .Append(" ,'" & dr("FABRIC_DESIGNCODE") & "'  ")
                 .Append(" ,'" & dr("FABRIC_SHADECODE") & "'  ")
-                '.Append(" ,'" & dr("FactoryCode") & "'  ")
-                .Append(" ,'" & dr("ProcessCode") & "'  ")
-                .Append(" ,'" & dr("GODOWNCODE") & "'  ")
-                '.Append(" ,'" & 0 & "'  ")
-                '.Append(" ,'" & 0 & "'  ")
-                '.Append(" ,'" & dr("GMTR") & "'  ")
-                '.Append(" ,'" & _BookVNo & "'  ")
+                .Append(" ,'" & txt_Acofcode.Text & "'  ")
+                .Append(" ,'" & txt_TransportCode.Text & "'  ")
+                .Append(" ,'" & dr("DETAILREMARK") & "'  ")
                 .Append(" ) ")
             End With
-
             sqL = _strQuery.ToString
             sql_Data_Save_Delete_Update()
         Next
-
-
     End Sub
-    Private Sub Fill_Pcs_ID()
+    Private Function Fill_Pcs_ID() As Integer
         Try
             _ComapnyYearCode = COMPANY_TBL.Rows(0).Item("Comp_Year_Code").ToString.Trim.PadLeft(4, "0")
+
             Dim Pcs_ID As String = ""
-            _ComapnyYearCode = _ComapnyYearCode.ToString.Trim.PadLeft(4, "0")
 
             Dim _strquery As New StringBuilder
-            _strquery = New StringBuilder
+
             With _strquery
                 .Append(" SELECT TOP 1 SUBSTRING(Grey_Desp_Pcs_ID,6,15) ")
                 .Append(" FROM Trn_Rayon_GreyDesp_Process ")
-                .Append(" WHERE 1=1 ")
-                .Append(" AND LEFT(Grey_Desp_Pcs_ID,4)='" & _ComapnyYearCode & "' ")
+                .Append(" WHERE LEFT(Grey_Desp_Pcs_ID,4)='" & _ComapnyYearCode & "' ")
                 .Append(" ORDER BY Grey_Desp_Pcs_ID DESC ")
             End With
-            sqL = _strquery.ToString
 
-            'sqL = obj_Party_Selection.Last_Grey_Desp_Pcs_ID_From_TrnGreyDesp_Table(_SELECTEDCOMPANYCODE)
+            sqL = _strquery.ToString
             sql_connect_slect()
+
             Dim Last_ID_Number As Integer = 0
             Dim Str_Qry As String = ""
+
             If DefaltSoftTable.Rows.Count > 0 Then
-                Str_Qry = DefaltSoftTable.Rows(0).Item(0)
+                Str_Qry = DefaltSoftTable.Rows(0).Item(0).ToString()
                 Last_ID_Number = Val(Str_Qry) + 1
             Else
                 Last_ID_Number = 1
@@ -1450,25 +1389,37 @@ Public Class Rayon_TransferToOtherProcess
             Dim Next_ID As String = ""
 
             For i As Int16 = 1 To GrdItem.Rows - 1
+
                 If Val(GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GMTR") + 1).Text) <> 0 Then
-                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_MTR_FIELD_NAME").ToString.Trim) + 1).Text = GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GMTR") + 1).Text
-                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_WT_FIELD_NAME").ToString.Trim) + 1).Text = GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("WEIGHT") + 1).Text
+
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_MTR_FIELD_NAME").ToString.Trim) + 1).Text =
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GMTR") + 1).Text
+
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf(Challan_Data_Row("GREY_WT_FIELD_NAME").ToString.Trim) + 1).Text =
+                    GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("WEIGHT") + 1).Text
+
                     If GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GREY_DESP_PCS_ID") + 1).Text = "" Then
+
                         Next_ID = _ComapnyYearCode & "-" & Last_ID_Number.ToString.PadLeft(9, "0")
+
                         GrdItem.Cell(i, _DataTableGrid.Columns.IndexOf("GREY_DESP_PCS_ID") + 1).Text = Next_ID
-                        Last_ID_Number = Last_ID_Number + 1
+
+                        Last_ID_Number += 1
+
                     End If
                 End If
             Next
 
+            Return Last_ID_Number
+
         Catch ex As Exception
             MsgBox(ex.ToString)
-        Finally
+            Return 0
         End Try
-    End Sub
+    End Function
 
     Private Sub _EditLog(ByVal _EntryType As String)
-        Dim BookType As String = "Rayon Despatch Entry"
+        Dim BookType As String = "Rayon Transfer To Other Process Entry"
         Dim _Item As String = ""
         Dim _Rate As String = ""
         Dim _qty As String = ""
@@ -1629,7 +1580,6 @@ Public Class Rayon_TransferToOtherProcess
             .Append("GPNO,")
             .Append("GPDATE,")
             .Append("PROCESSCODE,")
-            '.Append("GODOWNCODE,")
             .Append("OP9,") ' ACOF
             .Append("OP10,") 'TRANSPORT
             .Append("Process_OT1,") 'VECHNO
@@ -1657,7 +1607,6 @@ Public Class Rayon_TransferToOtherProcess
             .Append(txtGPNo.Text & ",")
             .Append(Date_2 & ",")
             .Append(txt_ProcessCode.Text & ",")
-            '.Append(txt_PartyCode.Text & ",")
             .Append(txt_Acofcode.Text & ",")
             .Append(txt_TransportCode.Text & ",")
             .Append(Txt_VechNo.Text & ",")
@@ -1672,71 +1621,6 @@ Public Class Rayon_TransferToOtherProcess
 
         QueryDetailTable = ObjCls_General.GetQueryArray(Org_Finish_Rcpt_Tbl_Name, "FORCELY_ADDED", strFilterString, Query_Auto_Grid, _DataTableGrid, _FieldNotRequiredForSave.ToString.ToUpper, _RecordsKeyFieldName, "", "", "N", _ExtraFieldDataTable.ToString.ToUpper, _ExtraField_Values_DataTable.ToString.ToUpper, _ExtraFieldOthers.ToString.ToUpper, _ExtraField_Values_Others.ToString.ToUpper, _FieldDefaultValues.ToString.ToUpper)
         GridDetailsSaveQuery = QueryDetailTable & ";"
-        arr_object = Query_Auto_Grid
-
-    End Function
-    Private Function GridDetailsSaveQueryRCPT(ByRef arr_object(,) As String) As String
-        '------------------------ DETAILS Table --------------------------------
-        Dim strFilterString As String
-        Dim QueryDetailTable As String = ""
-        Dim Query_Auto_Grid(_DataTableGrid.Rows.Count, 4) As String
-
-        strFilterString = "PMTR<>0"
-
-        _ExtraFieldDataTable = New StringBuilder
-        With _ExtraFieldDataTable
-            .Append("ENTRYNO,")
-            .Append("BOOKCODE,")
-            .Append("BOOKTRTYPE,")
-            .Append("BOOKVNO,")
-            .Append("CHALLANNO,")
-            .Append("CHALLANDATE,")
-            .Append("GPNO,")
-            .Append("GPDATE,")
-            .Append("PROCESSCODE,")
-            '.Append("ACCOUNTCODE,")
-            .Append("OP9,") ' ACOF
-            .Append("OP10,") 'TRANSPORT
-            .Append("Process_OT1,") 'VECHNO
-            .Append("Process_OT2,") 'EWAYBILLNO
-            .Append("Process_OT3,")
-            .Append("SYNSTATUS,")
-            .Append("OP24,")
-            .Append("OP25,")
-            .Append("OP26,")
-            .Append("HEADERREMARK")
-        End With
-        Date_Formate1 = txtChallanDate.Text
-        Date_Formate2 = txtGPDate.Text
-        Date_Formate_set()
-
-        _ExtraField_Values_DataTable = New StringBuilder
-        With _ExtraField_Values_DataTable
-            .Append(txtEntryNo.Text & ",")
-            .Append(_BookCode & ",")
-            .Append(_BookTrType & ",")
-            .Append(_BookVNo & ",")
-            .Append(txtChallanNo.Text & ",")
-            .Append(Date_1 & ",")
-            '.Append(txtChallanDate.Date_for_Database & ",")
-            .Append(txtGPNo.Text & ",")
-            .Append(Date_2 & ",")
-            .Append(txt_ProcessCode.Text & ",")
-            '.Append(txt_PartyCode.Text & ",")
-            .Append(txt_Acofcode.Text & ",")
-            .Append(txt_TransportCode.Text & ",")
-            .Append(Txt_VechNo.Text & ",")
-            .Append(Txt_EwayBillNo.Text & ",")
-            .Append(txt_FinishRemarkCode.Text & ",")
-            .Append(txt_FolderCode.Text & ",")
-            .Append(txt_FoldingContractorCode.Text & ",")
-            .Append(txt_PackingContractorCode.Text & ",")
-            .Append(txt_LoadingContractorCode.Text & ",")
-            .Append(txtHeaderRemark.Text)
-        End With
-
-        QueryDetailTable = ObjCls_General.GetQueryArray(Org_Grecy_Desp_Tbl_Name, "FORCELY_ADDED", strFilterString, Query_Auto_Grid, _DataTableGrid, _FieldNotRequiredForSave.ToString.ToUpper, _RecordsKeyFieldName, "", "", "N", _ExtraFieldDataTable.ToString.ToUpper, _ExtraField_Values_DataTable.ToString.ToUpper, _ExtraFieldOthers.ToString.ToUpper, _ExtraField_Values_Others.ToString.ToUpper, _FieldDefaultValues.ToString.ToUpper)
-        GridDetailsSaveQueryRCPT = QueryDetailTable & ";"
         arr_object = Query_Auto_Grid
 
     End Function
@@ -1869,7 +1753,7 @@ Public Class Rayon_TransferToOtherProcess
         ENTRY_MODE = "ADD"
         Last_Focused_Btn = "ADD"
         txtBookName.Visible = True
-        AttachButtonFocusEvents(Me)
+        'AttachButtonFocusEvents(Me)
         UC_Buttons1._ButtonEnableDisable(Last_Focused_Btn)
         Call Ctrl_Visible_True(Me.Controls)
         ObjCls_General.Blank_Object(Me)
@@ -1887,7 +1771,10 @@ Public Class Rayon_TransferToOtherProcess
     End Sub
     Private Sub UC_Buttons1_EditClick() Handles UC_Buttons1.EditClick
         'If Grd_Stk.Rows > 1 Then Clear_Grid(Grd_Stk, 2)
-
+        ENTRY_MODE = "EDIT"
+        Last_Focused_Btn = "EDIT"
+        UC_Buttons1._ButtonEnableDisable(ENTRY_MODE)
+        Call Ctrl_Visible_True(Me.Controls)
         Dim _userwrits As String = obj_Party_Selection._userWrits("EDIT")
         If _userwrits = "N" Then
             MsgBox("Function Not Allow This User", MsgBoxStyle.Information + MsgBoxStyle.OkOnly)
@@ -1895,23 +1782,14 @@ Public Class Rayon_TransferToOtherProcess
         End If
         Item_Master_Shk_From = 0
         Item_Master_Shk_To = 0
-
         Modify_From_View = True
         _FrmLoad = False
-        ENTRY_MODE = "EDIT"
-        Last_Focused_Btn = "EDIT"
         txtBookName.Visible = True
-        ObjCls_General.Blank_Object(Me)
-        Clear_Grid(GrdItem, 2)
-        'txtBookName.Text = Book_Name
-        'txtBookCode.Text = Book_Code
+        'ObjCls_General.Blank_Object(Me)
+        'Clear_Grid(GrdItem, 2)
         GrdItem.Enabled = False
-
         txtBookName.Focus()
         txtBookName.Select()
-        '_FORMMODE = "EDIT"
-        '_FrmLoad = False
-        UC_Buttons1._ButtonEnableDisable(ENTRY_MODE)
         'Call Ctrl_Visible_True(Me.Controls)
     End Sub
     Private Sub UC_Buttons1_DeleteClick() Handles UC_Buttons1.DeleteClick
@@ -1938,7 +1816,6 @@ Public Class Rayon_TransferToOtherProcess
         txtBookName.Focus()
         txtBookName.Select()
         UC_Buttons1._ButtonEnableDisable(ENTRY_MODE)
-        ObjCls_General.Blank_Object(Me)
     End Sub
     Private Sub UC_Buttons1_BackClick() Handles UC_Buttons1.BackClick
         _FrmLoad = False
@@ -2037,6 +1914,8 @@ Public Class Rayon_TransferToOtherProcess
 
     Private Sub UC_Buttons1_ReportsClick() Handles UC_Buttons1.ReportsClick
         ENTRY_MODE = "REPORTS"
+        Rayon_TransferToOtherStockReport.txt_Date_To.Focus()
+        Rayon_TransferToOtherStockReport.ShowDialog()
     End Sub
 #End Region
 
@@ -3222,18 +3101,19 @@ Public Class Rayon_TransferToOtherProcess
                 If MsgBox("Do You Want To Delete(Y/N)", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, "Delete ?") = MsgBoxResult.Yes Then
                     Call Delete_Entry_SQLSERVER()
                 End If
+                ObjCls_General.Blank_Object(Me)
                 Clear_Grid(GrdItem, 2)
                 Label_Value_Nil_Rest()
                 Ctrl_Visibility_With_One_Grid(False, Me.Controls, GrdItem)
                 If Val(txtEntryNo.Text) > 0 Then
                     UC_Buttons1._ButtonEnableDisable("LOAD")
-                    UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                    UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                 Else
                     'btnAdd.Focus()
                     UC_Buttons1._ButtonEnableDisable("LOAD")
-                    UC_Buttons1.Set_Focus_Last_Clicked_Btn(ENTRY_MODE)
+                    UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                 End If
-                ENTRY_MODE = ""
+                txtBookName.Text = ""
                 _FrmLoad = False
             End If
         Else
@@ -3331,6 +3211,10 @@ Public Class Rayon_TransferToOtherProcess
         Try
             sqL = " DELETE FROM " & Org_Finish_Rcpt_Tbl_Name & " WHERE BOOKCODE='" & _BookCode & "' AND ENTRYNO=" & Val(txtEntryNo.Text) & ""
             sql_Data_Save_Delete_Update()
+            'RCPT delete
+            sqL = " DELETE FROM " & Org_Grecy_Desp_Tbl_Name & " WHERE BOOKCODE='" & _BookCode & "' AND ENTRYNO=" & Val(txtEntryNo.Text) & ""
+            sql_Data_Save_Delete_Update()
+
             _KeyFieldValue = 0
             ENTRY_MODE = ""
             _LastEntryNo = 0

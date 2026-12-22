@@ -230,7 +230,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.txt_stationary_type.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.SpacerType
         Me.txt_stationary_type.IsValidated = False
         Me.txt_stationary_type.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txt_stationary_type.Location = New System.Drawing.Point(308, 123)
+        Me.txt_stationary_type.Location = New System.Drawing.Point(308, 121)
         Me.txt_stationary_type.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txt_stationary_type.MandatoryField = False
         Me.txt_stationary_type.MaxDate = Nothing
@@ -275,7 +275,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.txt_book_type.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.Normal
         Me.txt_book_type.IsValidated = False
         Me.txt_book_type.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.txt_book_type.Location = New System.Drawing.Point(308, 16)
+        Me.txt_book_type.Location = New System.Drawing.Point(308, 13)
         Me.txt_book_type.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txt_book_type.MandatoryField = False
         Me.txt_book_type.MaxDate = Nothing
@@ -321,7 +321,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.Date_frm.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.DateBox
         Me.Date_frm.IsValidated = False
         Me.Date_frm.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Date_frm.Location = New System.Drawing.Point(308, 52)
+        Me.Date_frm.Location = New System.Drawing.Point(308, 44)
         Me.Date_frm.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Date_frm.MandatoryField = False
         Me.Date_frm.MaxDate = Nothing
@@ -366,7 +366,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.Date_to.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.DateBox
         Me.Date_to.IsValidated = False
         Me.Date_to.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
-        Me.Date_to.Location = New System.Drawing.Point(308, 88)
+        Me.Date_to.Location = New System.Drawing.Point(308, 84)
         Me.Date_to.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Date_to.MandatoryField = False
         Me.Date_to.MaxDate = Nothing
@@ -458,7 +458,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         '
         Me.lbl_line_3.AutoSize = True
         Me.lbl_line_3.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_line_3.Location = New System.Drawing.Point(282, 90)
+        Me.lbl_line_3.Location = New System.Drawing.Point(282, 87)
         Me.lbl_line_3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbl_line_3.Name = "lbl_line_3"
         Me.lbl_line_3.Size = New System.Drawing.Size(12, 14)
@@ -480,7 +480,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         '
         Me.lbl_line4.AutoSize = True
         Me.lbl_line4.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_line4.Location = New System.Drawing.Point(282, 126)
+        Me.lbl_line4.Location = New System.Drawing.Point(282, 123)
         Me.lbl_line4.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbl_line4.Name = "lbl_line4"
         Me.lbl_line4.Size = New System.Drawing.Size(12, 14)
@@ -491,7 +491,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         '
         Me.lbl_line_2.AutoSize = True
         Me.lbl_line_2.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_line_2.Location = New System.Drawing.Point(282, 50)
+        Me.lbl_line_2.Location = New System.Drawing.Point(282, 48)
         Me.lbl_line_2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbl_line_2.Name = "lbl_line_2"
         Me.lbl_line_2.Size = New System.Drawing.Size(12, 14)
@@ -502,7 +502,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         '
         Me.lbl_line1.AutoSize = True
         Me.lbl_line1.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbl_line1.Location = New System.Drawing.Point(282, 19)
+        Me.lbl_line1.Location = New System.Drawing.Point(282, 15)
         Me.lbl_line1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbl_line1.Name = "lbl_line1"
         Me.lbl_line1.Size = New System.Drawing.Size(12, 14)
@@ -614,6 +614,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.Controls.Add(Me.lblstarting_challan_no)
         Me.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Me.KeyPreview = True
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "Rayon_TranferToOtherChallanPrint"
         Me.Text = "Rayon Tranfer To Other Challan Print"
