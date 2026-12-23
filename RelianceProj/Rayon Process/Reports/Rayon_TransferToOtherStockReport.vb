@@ -108,18 +108,18 @@ Public Class Rayon_TransferToOtherStockReport
                 Dim _Balance As String = Format(dr("DispatchMtr"), "0.00")
                 dr("DispatchMtr") = _Balance
 
-                Dim _StkValue As String = Format(dr("BalanceThan"), "0.00")
-                dr("BalanceThan") = _StkValue
-                Dim _pcs As String = Format(dr("BalanceMtr"), "0.00")
-                dr("BalanceMtr") = _pcs
+                'Dim _StkValue As String = Format(dr("BalanceThan"), "0.00")
+                'dr("BalanceThan") = _StkValue
+                'Dim _pcs As String = Format(dr("BalanceMtr"), "0.00")
+                'dr("BalanceMtr") = _pcs
 
 
                 If Val(dr("RecThan")) = 0 Then dr("RecThan") = DBNull.Value
                 If Val(dr("RecMtr")) = 0 Then dr("RecMtr") = DBNull.Value
                 If Val(dr("DispatchThan")) = 0 Then dr("DispatchThan") = DBNull.Value
                 If Val(dr("DispatchMtr")) = 0 Then dr("DispatchMtr") = DBNull.Value
-                If Val(dr("BalanceThan")) = 0 Then dr("BalanceThan") = DBNull.Value
-                If Val(dr("BalanceMtr")) = 0 Then dr("BalanceMtr") = DBNull.Value
+                'If Val(dr("BalanceThan")) = 0 Then dr("BalanceThan") = DBNull.Value
+                'If Val(dr("BalanceMtr")) = 0 Then dr("BalanceMtr") = DBNull.Value
             Next
 
             FirstStage.Columns.Clear()
@@ -185,15 +185,15 @@ Public Class Rayon_TransferToOtherStockReport
             FirstStage.Columns("RecMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
             FirstStage.Columns("DispatchThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
             FirstStage.Columns("DispatchMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-            FirstStage.Columns("BalanceThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-            FirstStage.Columns("BalanceMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+            'FirstStage.Columns("BalanceThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+            'FirstStage.Columns("BalanceMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
 
             FirstStage.Columns("RecThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "RecThan", "{0}"))
             FirstStage.Columns("RecMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "RecMtr", "{0}"))
             FirstStage.Columns("DispatchThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispatchThan", "{0}"))
             FirstStage.Columns("DispatchMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispatchMtr", "{0}"))
-            FirstStage.Columns("BalanceThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceThan", "{0}"))
-            FirstStage.Columns("BalanceMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceMtr", "{0}"))
+            'FirstStage.Columns("BalanceThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceThan", "{0}"))
+            'FirstStage.Columns("BalanceMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceMtr", "{0}"))
 
 
             AlignGroupSummaryInGroupRow_Firststage(GridControl1, FirstStage)
@@ -213,8 +213,8 @@ Public Class Rayon_TransferToOtherStockReport
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "RecMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("RecMtr")})
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "DispatchThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("DispatchThan")})
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "DispatchMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("DispatchMtr")})
-        gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceThan")})
-        gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceMtr")})
+        'gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceThan")})
+        'gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceMtr")})
 
         gridView.Appearance.GroupRow.BackColor = gridView.Appearance.GroupRow.BackColor.LightGreen
 
@@ -234,8 +234,8 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,SUM(Z.GreyMtr) AS RecMtr ")
             .Append(" ,SUM(Z.DispThan) AS  DispatchThan ")
             .Append(" ,SUM(Z.DispMtr)+SUM(Z.ShkMtr) AS DispatchMtr ")
-            .Append(" ,SUM(Z.GreyThan)-SUM(Z.DispThan) AS  BalanceThan ")
-            .Append(" ,SUM(Z.GreyMtr)-(SUM(Z.DispMtr)+SUM(Z.ShkMtr)) AS  BalanceMtr ")
+            '.Append(" ,SUM(Z.GreyThan)-SUM(Z.DispThan) AS  BalanceThan ")
+            '.Append(" ,SUM(Z.GreyMtr)-(SUM(Z.DispMtr)+SUM(Z.ShkMtr)) AS  BalanceMtr ")
             .Append(" FROM ( ")
 
             .Append(" SELECT  ")
@@ -341,7 +341,7 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,'' AS DispLotNo")
             .Append(" ,0.00 AS DispThan ")
             .Append(" ,0.00 AS DispMtr ")
-            .Append(" ,0.00 AS ShkMtr ")
+            '.Append(" ,0.00 AS ShkMtr ")
             .Append(" FROM Trn_Rayon_GreyDesp_Process AS A  ")
             .Append(" Left Join MstMasterAccount AS B ON A.PROCESSCODE=B.ACCOUNTCODE   ")
             .Append(" Left Join MSTFABRICITEM AS E ON  A.FABRIC_ITEMCODE=E.ID  ")
@@ -349,7 +349,7 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" WHERE 1=1 ")
             .Append(" AND A.FABRIC_ITEMCODE = '" & _ItmCode & "' ")
             .Append(" AND A.FactoryCode = '" & _ACCOUNTCODE & "' ")
-
+            .Append(" AND A.BookCode = '0001-000000901' ")
 
             .Append(" UNION ALL ")
 
@@ -371,11 +371,12 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,A.PROC_BEAMNO AS DispLotNo")
             .Append(" ,A.DPR_RCPT_MTR  AS DispThan ")
             .Append(" ,A.PMTR AS DispMtr ")
-            .Append(" ,A.SHK_MTR AS ShkMtr ")
+            '.Append(" ,A.SHK_MTR AS ShkMtr ")
             .Append(" FROM Trn_Rayon_FinishRcpt_Process AS A  ")
             .Append(" WHERE 1=1 ")
             .Append(" AND A.FABRIC_ITEMCODE = '" & _ItmCode & "' ")
             .Append(" AND A.ProcessCode = '" & _ACCOUNTCODE & "' ")
+            .Append(" AND A.BookCode in ('0001-000000900','0001-000000901') ")
             .Append(" ) AS Z ")
             .Append(" ORDER BY Z.RecChallanDate,Z.DisChallanDate")
 
@@ -402,11 +403,11 @@ Public Class Rayon_TransferToOtherStockReport
                 dr("DispThan") = _Value
                 _Value = Format(dr("DispMtr"), "0.00")
                 dr("DispMtr") = _Value
-                _Value = Format(dr("ShkMtr"), "0.00")
-                dr("ShkMtr") = _Value
+                '_Value = Format(dr("ShkMtr"), "0.00")
+                'dr("ShkMtr") = _Value
 
 
-                If Val(dr("ShkMtr")) = 0 Then dr("ShkMtr") = DBNull.Value
+                'If Val(dr("ShkMtr")) = 0 Then dr("ShkMtr") = DBNull.Value
                 If Val(dr("RecEntryNo")) = 0 Then dr("RecEntryNo") = DBNull.Value
                 If Val(dr("DisEntryNo")) = 0 Then dr("DisEntryNo") = DBNull.Value
                 If Val(dr("GreyThan")) = 0 Then dr("GreyThan") = DBNull.Value
@@ -477,7 +478,7 @@ Public Class Rayon_TransferToOtherStockReport
             GridView1.Columns("GreyMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "GreyMtr", "{0}"))
             GridView1.Columns("DispThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispThan", "{0}"))
             GridView1.Columns("DispMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispMtr", "{0}"))
-            GridView1.Columns("ShkMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "ShkMtr", "{0}"))
+            'GridView1.Columns("ShkMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "ShkMtr", "{0}"))
             Secondstage.Visible = True
             GridView1.Focus()
         End If

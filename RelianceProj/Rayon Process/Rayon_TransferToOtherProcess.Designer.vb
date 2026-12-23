@@ -916,9 +916,9 @@ Partial Class Rayon_TransferToOtherProcess
         Me.lbl_Grid_Header.Location = New System.Drawing.Point(71, 146)
         Me.lbl_Grid_Header.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lbl_Grid_Header.Name = "lbl_Grid_Header"
-        Me.lbl_Grid_Header.Size = New System.Drawing.Size(188, 14)
+        Me.lbl_Grid_Header.Size = New System.Drawing.Size(196, 14)
         Me.lbl_Grid_Header.TabIndex = 92008
-        Me.lbl_Grid_Header.Text = "( F1=Exit, F3=Delete Row)"
+        Me.lbl_Grid_Header.Text = "( F1=Save, F3=Delete Row)"
         '
         'lbl_Sales_4
         '
