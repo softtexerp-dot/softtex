@@ -139,7 +139,6 @@ Public Class Rayon_TranferToOtherChallanPrint
                 TEXT_DISABLE()
                 Exit Sub
             End If
-
             Party_selection.txtSearch.Text = txt_book_type.Text
             Party_selection.Label1.Text = "Grey_Process_Challan_printing_Book_Wise"
             Party_selection.Label8.Text = "Grey_Process_Challan_printing"
@@ -175,7 +174,6 @@ Public Class Rayon_TranferToOtherChallanPrint
                     Date_to.Text = (dr2("ENTRYNO") & "")
                 Loop
             End If
-
             Date_frm.Focus()
             Date_frm.SelectAll()
 
@@ -221,56 +219,41 @@ Public Class Rayon_TranferToOtherChallanPrint
     Private Sub But_ok_Click_1(sender As Object, e As EventArgs) Handles But_ok.Click
         Try
             Dim Order_Acc_To As String = ""
-
-
             Party_selection_multy.Close()
             Party_selection_multy.Dispose()
             Party_selection.Close()
             Party_selection.Dispose()
-
             If lblbuttonname.Text <> "Challan No. Wise" Then
                 Dim dateTime As String = Date_frm.Text
                 Dim dt1 As DateTime = Convert.ToDateTime(dateTime)
                 Dim format1 As String = "yyyy-MM-dd"
                 DT_FOM = dt1.ToString(format1)
-
                 Dim dateTime2 As String = Date_to.Text
                 Dim dt2 As DateTime = Convert.ToDateTime(dateTime2)
                 Dim format2 As String = "yyyy-MM-dd"
                 DT_TO = (dt2.ToString(format2))
             End If
-
-
             If BOOK_CODE.Text = "" Then
                 TEXT_DISABLE()
                 Exit Sub
             End If
-
-
             Filter_Condition = ""
-
-
-
             sqL = "SELECT * FROM MstBook WHERE BookCode='" & BOOK_CODE.Text & "'"
             sql_connect_slect()
 
             Dim No_Of_Row_For_Detail As Integer = 45
             REPORT_TITAL = DefaltSoftTable.Rows(0).Item("REPORT_TITLE")
-
             If txt_stationary_type.Text = "PLAIN" Then
                 REPORT_RPT_FILE_NAME = DefaltSoftTable.Rows(0).Item("RptFileName_Plain")
                 If DefaltSoftTable.Rows(0).Item("ROW_FOR_DETAIL_PLAIN") > 0 Then
                     No_Of_Row_For_Detail = DefaltSoftTable.Rows(0).Item("ROW_FOR_DETAIL_PLAIN")
                 End If
-
             Else
                 REPORT_RPT_FILE_NAME = DefaltSoftTable.Rows(0).Item("RptFileName_Printed")
                 If DefaltSoftTable.Rows(0).Item("ROW_FOR_DETAIL_PRINTED") > 0 Then
                     No_Of_Row_For_Detail = DefaltSoftTable.Rows(0).Item("ROW_FOR_DETAIL_PRINTED")
                 End If
             End If
-
-
             If lblbuttonname.Text = "Challan No. Wise" Then
                 Filter_Condition = " AND (A.ENTRYNO)>= " & (Date_frm.Text) & "  AND  (A.ENTRYNO)<= " & (Date_to.Text) & ""
             ElseIf lblbuttonname.Text = "Date Range Wise" Then
@@ -283,7 +266,6 @@ Public Class Rayon_TranferToOtherChallanPrint
                     Filter_Condition = " AND A.BOOKVNO In " & MULTY_SELECTION_COLOUM_3_DATA
                 End If
             ElseIf lblbuttonname.Text = "Party Wise" Then
-
                 MULTY_SELECTION_COLOUM_3_DATA = ""
                 'obj_Party_Selection.Invoice_Party_Selection()
                 Dim _FilterAccountcode As String = ""
