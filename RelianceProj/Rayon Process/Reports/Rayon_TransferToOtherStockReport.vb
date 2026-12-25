@@ -108,18 +108,18 @@ Public Class Rayon_TransferToOtherStockReport
                 Dim _Balance As String = Format(dr("DispatchMtr"), "0.00")
                 dr("DispatchMtr") = _Balance
 
-                'Dim _StkValue As String = Format(dr("BalanceThan"), "0.00")
-                'dr("BalanceThan") = _StkValue
-                'Dim _pcs As String = Format(dr("BalanceMtr"), "0.00")
-                'dr("BalanceMtr") = _pcs
+                Dim _StkValue As String = Format(dr("BalanceThan"), "0.00")
+                dr("BalanceThan") = _StkValue
+                Dim _pcs As String = Format(dr("BalanceMtr"), "0.00")
+                dr("BalanceMtr") = _pcs
 
 
                 If Val(dr("RecThan")) = 0 Then dr("RecThan") = DBNull.Value
                 If Val(dr("RecMtr")) = 0 Then dr("RecMtr") = DBNull.Value
                 If Val(dr("DispatchThan")) = 0 Then dr("DispatchThan") = DBNull.Value
                 If Val(dr("DispatchMtr")) = 0 Then dr("DispatchMtr") = DBNull.Value
-                'If Val(dr("BalanceThan")) = 0 Then dr("BalanceThan") = DBNull.Value
-                'If Val(dr("BalanceMtr")) = 0 Then dr("BalanceMtr") = DBNull.Value
+                If Val(dr("BalanceThan")) = 0 Then dr("BalanceThan") = DBNull.Value
+                If Val(dr("BalanceMtr")) = 0 Then dr("BalanceMtr") = DBNull.Value
             Next
 
             FirstStage.Columns.Clear()
@@ -180,20 +180,21 @@ Public Class Rayon_TransferToOtherStockReport
 
             FirstStage.Columns("fabric_ItemCode").Visible = False
             FirstStage.Columns("ACCOUNTCODE").Visible = False
+            FirstStage.Columns("GODOWNCODE").Visible = False
 
             FirstStage.Columns("RecThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
             FirstStage.Columns("RecMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
             FirstStage.Columns("DispatchThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
             FirstStage.Columns("DispatchMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-            'FirstStage.Columns("BalanceThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
-            'FirstStage.Columns("BalanceMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+            FirstStage.Columns("BalanceThan").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
+            FirstStage.Columns("BalanceMtr").AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far
 
             FirstStage.Columns("RecThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "RecThan", "{0}"))
             FirstStage.Columns("RecMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "RecMtr", "{0}"))
             FirstStage.Columns("DispatchThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispatchThan", "{0}"))
             FirstStage.Columns("DispatchMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "DispatchMtr", "{0}"))
-            'FirstStage.Columns("BalanceThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceThan", "{0}"))
-            'FirstStage.Columns("BalanceMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceMtr", "{0}"))
+            FirstStage.Columns("BalanceThan").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceThan", "{0}"))
+            FirstStage.Columns("BalanceMtr").Summary.Add(New GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "BalanceMtr", "{0}"))
 
 
             AlignGroupSummaryInGroupRow_Firststage(GridControl1, FirstStage)
@@ -213,8 +214,8 @@ Public Class Rayon_TransferToOtherStockReport
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "RecMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("RecMtr")})
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "DispatchThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("DispatchThan")})
         gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "DispatchMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("DispatchMtr")})
-        'gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceThan")})
-        'gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceMtr")})
+        gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceThan", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceThan")})
+        gridView.GroupSummary.Add(New DevExpress.XtraGrid.GridGroupSummaryItem() With {.FieldName = "BalanceMtr", .SummaryType = DevExpress.Data.SummaryItemType.Sum, .ShowInGroupColumnFooter = gridView.Columns("BalanceMtr")})
 
         gridView.Appearance.GroupRow.BackColor = gridView.Appearance.GroupRow.BackColor.LightGreen
 
@@ -227,15 +228,17 @@ Public Class Rayon_TransferToOtherStockReport
         With _strQuery
             .Append(" SELECT ")
             .Append("  Z.fabric_ItemCode ")
+            .Append(" ,Z.GODOWNCODE  ")
             .Append(" ,Z.ACCOUNTCODE  ")
-            .Append(" ,A.ACCOUNTNAME  AS PartyName  ")
+            .Append(" ,A.ACCOUNTNAME  AS ProcessName  ")
+            .Append(" ,C.ACCOUNTNAME  AS PartyName  ")
             .Append(" ,B.ITENNAME  as ItemName  ")
+            .Append(" ,SUM(Z.DispThan) AS  DispatchThan ")
+            .Append(" ,SUM(Z.DispMtr) AS DispatchMtr ")
             .Append(" ,SUM(Z.GreyThan) AS RecThan ")
             .Append(" ,SUM(Z.GreyMtr) AS RecMtr ")
-            .Append(" ,SUM(Z.DispThan) AS  DispatchThan ")
-            .Append(" ,SUM(Z.DispMtr)+SUM(Z.ShkMtr) AS DispatchMtr ")
-            '.Append(" ,SUM(Z.GreyThan)-SUM(Z.DispThan) AS  BalanceThan ")
-            '.Append(" ,SUM(Z.GreyMtr)-(SUM(Z.DispMtr)+SUM(Z.ShkMtr)) AS  BalanceMtr ")
+            .Append(" ,SUM(Z.DispThan)-SUM(Z.GreyThan) AS  BalanceThan ")
+            .Append(" ,(SUM(Z.DispMtr))-SUM(Z.GreyMtr) AS  BalanceMtr ")
             .Append(" FROM ( ")
 
             .Append(" SELECT  ")
@@ -245,12 +248,14 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,A.Fabric_ShadeCode ")
             .Append(" ,A.PICK  AS GREY_Than  ")
             .Append(" ,A.GMTR AS GREY_GMTR  ")
-            .Append(" ,a.PICK as GreyThan ")
-            .Append(" ,a.GMTR as GreyMtr ")
             .Append(" ,0.00  as DispThan ")
             .Append(" ,0.00 as DispMtr  ")
+            .Append(" ,a.PICK as GreyThan ")
+            .Append(" ,a.GMTR as GreyMtr ")
             .Append(" ,0.00 as ShkMtr  ")
-            .Append(" ,a.ACCOUNTCODE ")
+            .Append(" ,a.GODOWNCODE ")
+            .Append(" ,a.Accountcode ")
+            .Append(" ,A.ProcessCode ")
             .Append(" ,A.Grey_Rate  ")
             .Append(" FROM Trn_Rayon_GreyDesp_Process AS A ")
             .Append(" WHERE 1=1  ")
@@ -264,32 +269,37 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,A.Fabric_ShadeCode ")
             .Append(" ,0.00 AS GREY_Than  ")
             .Append(" ,0.00 AS GREY_GMTR  ")
+            .Append(" ,ISNULL((B.DPR_RCPT_MTR),0) as DispThan ")
+            .Append(" ,ISNULL((B.GMTR),0) as DispMtr  ")
             .Append(" ,0.00 as GreyThan ")
             .Append(" ,0.00 as GreyMtr ")
-            .Append(" ,ISNULL((B.DPR_RCPT_MTR),0) as DispThan ")
-            '.Append(" ,ISNULL((B.GMTR),0) as DispMtr  ")
-            .Append(" ,ISNULL((B.PMTR),0) as DispMtr  ")
+            '.Append(" ,ISNULL((B.PMTR),0) as DispMtr  ")
             .Append(" ,(B.SHK_MTR) AS ShkMtr ")
 
-            .Append(" ,a.ACCOUNTCODE ")
+            .Append(" ,a.GODOWNCODE ")
+            .Append(" ,a.Accountcode ")
+            .Append(" ,A.ProcessCode ")
             .Append(" ,A.Grey_Rate  ")
             .Append(" FROM Trn_Rayon_GreyDesp_Process AS A ")
             .Append(" LEFT JOIN Trn_Rayon_FinishRcpt_Process AS B ON ")
-            .Append(" (A.GREY_DESP_PCS_ID = B.GREY_DESP_PCS_ID    ) ")
+            .Append(" (A.Grey_Rcpt_Pcs_ID = B.GREY_DESP_PCS_ID    ) ")
             .Append(" WHERE 1=1  ")
             .Append(" AND B.Bookcode in ('0001-000000900','0001-000000901') ")
             .Append(" AND A.ChallanDate <= '" & txt_Date_To.Date_for_Database & "' ")
 
             .Append(" ) AS Z  ")
-            .Append(" LEFT JOIN MstMasterAccount AS A ON  Z.AccountCode =A.ACCOUNTCODE ")
+            .Append(" LEFT JOIN MstMasterAccount AS A ON  Z.ProcessCode =A.ACCOUNTCODE ")
             .Append(" LEFT JOIN MstFabricItem AS B ON  Z.fabric_ItemCode =B.ID  ")
+            .Append(" LEFT JOIN MstMasterAccount AS C ON  Z.GODOWNCODE =C.ACCOUNTCODE ")
             .Append(" GROUP BY  ")
             .Append(" Z.fabric_ItemCode ")
-            .Append(" ,Z.ACCOUNTCODE ")
+            .Append(" ,Z.GODOWNCODE ")
+            .Append(" ,Z.Accountcode ")
             .Append(" ,A.ACCOUNTNAME  ")
+            .Append(" ,C.ACCOUNTNAME  ")
             .Append(" ,B.ITENNAME  ")
             If txt_NilStock.Text = "NO" Then
-                .Append(" HAVING SUM(Z.GreyThan)-SUM(Z.DispThan)>0 ")
+                .Append(" HAVING SUM(Z.DispThan)-SUM(Z.GreyThan)>0 ")
             End If
             .Append(" ORDER BY  A.ACCOUNTNAME,B.ITENNAME  ")
         End With
@@ -328,7 +338,8 @@ Public Class Rayon_TransferToOtherStockReport
             .Append("  A.ENTRYNO  AS RecEntryNo ")
             .Append(" ,A.CHALLANNO  AS RecChallanNo ")
             .Append(" ,A.CHALLANDATE  AS RecChallanDate ")
-            .Append(" ,B.ACCOUNTNAME AS Party")
+            .Append(" ,B.ACCOUNTNAME AS ProcessName")
+            .Append(" ,C.ACCOUNTNAME AS Party")
             .Append(" ,E.ITENNAME as PartyMarka")
             .Append(" ,N.fabric_GroupName AS  QualityName")
             .Append(" ,A.BEAMNO AS LotNo")
@@ -343,7 +354,8 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,0.00 AS DispMtr ")
             '.Append(" ,0.00 AS ShkMtr ")
             .Append(" FROM Trn_Rayon_GreyDesp_Process AS A  ")
-            .Append(" Left Join MstMasterAccount AS B ON A.PROCESSCODE=B.ACCOUNTCODE   ")
+            .Append(" Left Join MstMasterAccount AS B ON A.Processcode=B.ACCOUNTCODE   ")
+            .Append(" Left Join MstMasterAccount AS C ON A.GODOWNCODE=C.ACCOUNTCODE   ")
             .Append(" Left Join MSTFABRICITEM AS E ON  A.FABRIC_ITEMCODE=E.ID  ")
             .Append(" Left JOIN  MstFabricGroup AS N  ON A.Fabric_Design_no=N.ID")
             .Append(" WHERE 1=1 ")
@@ -358,6 +370,7 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,'' AS RecChallanNo ")
             '.Append(" ,'1900-01-01 00:00:00' AS RecChallanDate ")
             .Append(" ,'" & Date_1 & "' AS RecChallanDate ")
+            .Append(" ,'' as ProcessName ")
             .Append(" ,'' AS Party ")
             .Append(" ,'' AS PartyMarka ")
             .Append(" ,'' AS QualityName ")
@@ -370,13 +383,13 @@ Public Class Rayon_TransferToOtherStockReport
             .Append(" ,A.CHALLANDATE  AS DisChallanDate ")
             .Append(" ,A.PROC_BEAMNO AS DispLotNo")
             .Append(" ,A.DPR_RCPT_MTR  AS DispThan ")
-            .Append(" ,A.PMTR AS DispMtr ")
+            .Append(" ,A.GMTR AS DispMtr ")
             '.Append(" ,A.SHK_MTR AS ShkMtr ")
             .Append(" FROM Trn_Rayon_FinishRcpt_Process AS A  ")
             .Append(" WHERE 1=1 ")
             .Append(" AND A.FABRIC_ITEMCODE = '" & _ItmCode & "' ")
             .Append(" AND A.ProcessCode = '" & _ACCOUNTCODE & "' ")
-            .Append(" AND A.BookCode in ('0001-000000900','0001-000000901') ")
+            .Append(" AND A.BookCode in ('0001-000000900') ")
             .Append(" ) AS Z ")
             .Append(" ORDER BY Z.RecChallanDate,Z.DisChallanDate")
 
