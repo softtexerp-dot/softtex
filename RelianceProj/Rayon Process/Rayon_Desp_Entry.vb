@@ -1953,15 +1953,23 @@ Public Class Rayon_Desp_Entry
 
         If DispList = True Then
             'Call SL1.Selection_list_Single(Me, TypeClass.MASTERTYPE.BOOK, txtBookName, txtBookCode, " AND BOOKCATEGORY='PROCESS-CHALLAN'")
-            BOOK_TRTYPE = ""
-            BOOK_BHEWAR = "ACTIVE_STATUS_YES"
-            'BOOK_CATGER = "PROCESS-CHALLAN"
-            BOOK_CATGER = "PROCESS-CHALLAN' AND OP4='RAYON"
-            BOOK_BHEWAR = "PROCESS BOOK"
+
+            'BOOK_TRTYPE = ""
+            'BOOK_BHEWAR = "ACTIVE_STATUS_YES"
+            ''BOOK_CATGER = "PROCESS-CHALLAN"
+            'BOOK_CATGER = "PROCESS-CHALLAN' AND OP4='RAYON"
+            'BOOK_BHEWAR = "PROCESS BOOK"
             'BOOK_TRTYPE = "OR  BOOKTRTYPE='DN-PH' "
-            obj_Party_Selection.BOOK_SELECTION_FORM_NAME()
-            txtBookName.Text = MULTY_SELECTION_COLOUM_1_DATA
-            txtBookCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'obj_Party_Selection.BOOK_SELECTION_FORM_NAME()
+            'txtBookName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            'txtBookCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            Dim _FilterAccountcode As String = "And A.BOOKCATEGORY='PROCESS-CHALLAN' AND OP4='RAYON'"
+            Dim _LoadQuery = NewSelectionList.MstBookSelection(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txtBookName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txtBookCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("BookName") Then txtBookName.Text = selected("BookName").ToString()
+            End If
 
             _BookCode = txtBookCode.Text
             Book_Name = txtBookName.Text
@@ -2025,13 +2033,21 @@ Public Class Rayon_Desp_Entry
             If Asc(e.KeyChar) = 13 Or Asc(e.KeyChar) = 32 Then
                 Party_selection.Label4.Text = "Master_frm"
                 Party_selection.txtSearch.Text = txtProcessName.Text
-                obj_Party_Selection.Invoice_Party_Selection()
-                If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                    txtProcessName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                    txt_ProcessCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+                'obj_Party_Selection.Invoice_Party_Selection()
+                'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+                '    txtProcessName.Text = MULTY_SELECTION_COLOUM_1_DATA
+                '    txt_ProcessCode.Text = MULTY_SELECTION_COLOUM_3_DATA
 
-                    Return_Master_Name = txtProcessName.Text
+                '    Return_Master_Name = txtProcessName.Text
+                'End If
+                Dim _FilterAccountcode As String = ""
+                Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+                Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txtProcessName.Text, "SINGLE")
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ACCOUNTCODE") Then txt_ProcessCode.Text = selected("ACCOUNTCODE").ToString()
+                    If selected.ContainsKey("AccountName") Then txtProcessName.Text = selected("AccountName").ToString()
                 End If
+                Return_Master_Name = txtProcessName.Text
                 SendKeys.Send("{tab}")
                 End If
             Else
@@ -2465,21 +2481,37 @@ Public Class Rayon_Desp_Entry
                 Me.txt_Name_For_Grid_Selection.Text = Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text
                 Me.txt_Code_For_Grid_Selection.Text = ""
                 Party_selection.Label4.Text = "Fabric_Item_Master_Frm"
+                Dim _LoadQuery As String = ""
+                Dim _FilterMillcode As String = ""
+                Dim ExtracolumnsToHide
                 Party_selection.txtSearch.Text = txt_Name_For_Grid_Selection.Text
 
                 If Txt_MarkaShow.Text = "NO" Then
-                    obj_Party_Selection.SINGLE_ITEM_SELECTION()
+                    'obj_Party_Selection.SINGLE_ITEM_SELECTION()
+                    _LoadQuery = NewSelectionList.SINGLE_ITEM_SELECTION(_FilterMillcode)
                 Else
-                    Dim _FilterMillcode As String = " AND ( A.OP7='" & txt_ProcessCode.Text & "'  OR A.ID='0000-000000001' )"
-                    obj_Party_Selection.MillWiseQualitySelection(_FilterMillcode, "SINGLE")
-                End If
+                    _FilterMillcode = " AND ( A.OP7='" & txt_ProcessCode.Text & "'  OR A.ID='0000-000000001' )"
+                    'obj_Party_Selection.MillWiseQualitySelection(_FilterMillcode, "SINGLE")
 
-                If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                    txt_Name_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_1_DATA
-                    txt_Code_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_3_DATA
-                    Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
-                    Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
+                    ExtracolumnsToHide = {"GROUPID"}
+                    _LoadQuery = NewSelectionList.SINGLE_ITEM_SELECTION(_FilterMillcode)
+
                 End If
+                sqL = _LoadQuery
+                sql_connect_slect()
+                Dim dt As New DataTable
+                dt = DefaltSoftTable.Copy
+                Dim selected = SingleAccountSelectionFormsingledatatable(dt, Nothing, txt_Name_For_Grid_Selection.Text, "SINGLE", "YES", ExtracolumnsToHide)
+                If selected IsNot Nothing Then
+                    If selected.ContainsKey("ACCOUNTCODE") Then txt_Code_For_Grid_Selection.Text = selected("ACCOUNTCODE").ToString()
+                    If selected.ContainsKey("ITENNAME") Then txt_Name_For_Grid_Selection.Text = selected("ITENNAME").ToString()
+                End If
+                'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+                'txt_Name_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_1_DATA
+                'txt_Code_For_Grid_Selection.Text = MULTY_SELECTION_COLOUM_3_DATA
+                Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMNAME") + 1)).Text = Me.txt_Name_For_Grid_Selection.Text
+                    Me.GrdItem.Cell(Me.GrdItem.ActiveCell.Row, (Me._DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text = Me.txt_Code_For_Grid_Selection.Text
+                'End If
                 If Proc_Mtr = 0 Then
                     Dim _ItemCode As String = " AND A.FABRIC_ITEMCODE ='" & GrdItem.Cell(GrdItem.ActiveCell.Row, (_DataTableGrid.Columns.IndexOf("FABRIC_ITEMCODE") + 1)).Text & "'"
                     Stk_Calculate(_ItemCode)
@@ -3907,23 +3939,38 @@ Public Class Rayon_Desp_Entry
 
     Private Sub Txt_AcofName_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_AcofName.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_AcofName.Text
-            obj_Party_Selection.SINGLE_ACC_OF_SELECTION()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_AcofName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_Acofcode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_AcofName.Text
+            'obj_Party_Selection.SINGLE_ACC_OF_SELECTION()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_AcofName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_Acofcode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.SINGLE_ACC_OF_SELECTION(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_AcofName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_Acofcode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("A/C Of") Then Txt_AcofName.Text = selected("A/C Of").ToString()
             End If
+
             SendKeys.Send("{tab}")
         End If
     End Sub
 
     Private Sub Txt_TransportName_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_TransportName.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_TransportName.Text
-            obj_Party_Selection.SINGLE_TRANSPORT_SELECTION()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_TransportName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_TransportCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_TransportName.Text
+            'obj_Party_Selection.SINGLE_TRANSPORT_SELECTION()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_TransportName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_TransportCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.SINGLE_TRANSPORT_SELECTION(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_TransportName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_TransportCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("TransportName") Then Txt_TransportName.Text = selected("TransportName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
@@ -3931,12 +3978,19 @@ Public Class Rayon_Desp_Entry
 
     Private Sub txtFinishRemark_KeyDown(sender As Object, e As KeyEventArgs) Handles txtFinishRemark.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = txtFinishRemark.Text
-            GROUP_WISE_MULTY_PARTY_SELECT = " (a.remark_for='RAYON PROCESS TYPE' OR RemarkCode='0000-000000001' )"
-            obj_Party_Selection.SINGLE_Finish_Remark_SELECTION()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                txtFinishRemark.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_FinishRemarkCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = txtFinishRemark.Text
+            'GROUP_WISE_MULTY_PARTY_SELECT = " (a.remark_for='RAYON PROCESS TYPE' OR RemarkCode='0000-000000001' )"
+            'obj_Party_Selection.SINGLE_Finish_Remark_SELECTION()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    txtFinishRemark.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_FinishRemarkCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = "RAYON PROCESS TYPE"
+            Dim _LoadQuery = NewSelectionList.SINGLE_Remark_SELECTION(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), txtFinishRemark.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_FinishRemarkCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("Remark") Then txtFinishRemark.Text = selected("Remark").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
@@ -3944,11 +3998,18 @@ Public Class Rayon_Desp_Entry
 
     Private Sub Txt_FolderName_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_FolderName.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_FolderName.Text
-            obj_Party_Selection.SINGLE_GRADER_SELECTION()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_FolderName.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_FolderCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_FolderNa  me.Text
+            'obj_Party_Selection.SINGLE_GRADER_SELECTION()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_FolderName.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_FolderCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.SINGLE_GRADER_SELECTION(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_FolderName.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_FolderCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("GraderName") Then Txt_FolderName.Text = selected("GraderName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
@@ -3956,11 +4017,18 @@ Public Class Rayon_Desp_Entry
 
     Private Sub Txt_FoldingContractor_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_FoldingContractor.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_FoldingContractor.Text
-            obj_Party_Selection.Invoice_Party_Selection()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_FoldingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_FoldingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_FoldingContractor.Text
+            'obj_Party_Selection.Invoice_Party_Selection()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_FoldingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_FoldingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_FoldingContractor.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_FoldingContractorCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("AccountName") Then Txt_FoldingContractor.Text = selected("AccountName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
@@ -3968,11 +4036,18 @@ Public Class Rayon_Desp_Entry
 
     Private Sub Txt_PackingContractor_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_PackingContractor.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_PackingContractor.Text
-            obj_Party_Selection.Invoice_Party_Selection()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_PackingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_PackingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_PackingContractor.Text
+            'obj_Party_Selection.Invoice_Party_Selection()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_PackingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_PackingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_PackingContractor.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_PackingContractorCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("AccountName") Then Txt_PackingContractor.Text = selected("AccountName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
@@ -3980,11 +4055,18 @@ Public Class Rayon_Desp_Entry
 
     Private Sub Txt_LoadingContractor_KeyDown(sender As Object, e As KeyEventArgs) Handles Txt_LoadingContractor.KeyDown
         If e.KeyCode = Keys.Enter Then
-            Party_selection.txtSearch.Text = Txt_LoadingContractor.Text
-            obj_Party_Selection.Invoice_Party_Selection()
-            If MULTY_SELECTION_COLOUM_3_DATA > "" Then
-                Txt_LoadingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
-                txt_LoadingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'Party_selection.txtSearch.Text = Txt_LoadingContractor.Text
+            'obj_Party_Selection.Invoice_Party_Selection()
+            'If MULTY_SELECTION_COLOUM_3_DATA > "" Then
+            '    Txt_LoadingContractor.Text = MULTY_SELECTION_COLOUM_1_DATA
+            '    txt_LoadingContractorCode.Text = MULTY_SELECTION_COLOUM_3_DATA
+            'End If
+            Dim _FilterAccountcode As String = ""
+            Dim _LoadQuery = NewSelectionList.MstMasterAccount_Select(_FilterAccountcode)
+            Dim selected = SingleAccountSelectionForm(_LoadQuery, GetType(Master_frm), Txt_LoadingContractor.Text, "SINGLE")
+            If selected IsNot Nothing Then
+                If selected.ContainsKey("ACCOUNTCODE") Then txt_LoadingContractorCode.Text = selected("ACCOUNTCODE").ToString()
+                If selected.ContainsKey("AccountName") Then Txt_LoadingContractor.Text = selected("AccountName").ToString()
             End If
             SendKeys.Send("{tab}")
         End If
