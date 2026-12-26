@@ -15,19 +15,13 @@ Public Class Rayon_TransferToOtherStockReport
         Me.Location = New Point(0, 0)
         txt_Date_To.Text = CDate(Date.Now).ToString("dd/MM/yyyy")
 
-
-
         GridControl1.Width = Me.Width - 20
         GridControl1.Height = 598
         GridControl1.Location = New Point(0, 40)
 
-
-
         Secondstage.Width = GridControl1.Width
         Secondstage.Height = GridControl1.Height
         Secondstage.Location = New Point(0, 40)
-
-
         btnView.Focus()
     End Sub
 
@@ -48,21 +42,6 @@ Public Class Rayon_TransferToOtherStockReport
 
         End If
     End Sub
-    'Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Btn_View.Click
-    '    _AcyiveEditMode = False
-    '    FirstStage.OptionsBehavior.Editable = False
-
-    '    Generate_Date_For_DataBase(txt_Date_To)
-
-    '    Wait_Window_Show(Me, "Stock Generate Please Wait...")
-    '    Display_Stage_No = 1
-    '    _accountloadquery()
-
-    '    GridControl1.Visible = True
-    '    Secondstage.Visible = False
-    '    Wait_Window_Hide()
-
-    'End Sub
 
     Private Sub _accountloadquery()
 

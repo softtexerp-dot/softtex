@@ -92,7 +92,7 @@ Partial Class Rayon_TransferToOtherStockReport
         Me.txt_NilStock._AllowSpace = True
         Me.txt_NilStock.AcceptsReturn = True
         Me.txt_NilStock.AutoFormat = ctl_TextBox.ctl_TextBox.KTB_AUTOFORMAT_SETTINGS.None
-        Me.txt_NilStock.BackColor = System.Drawing.Color.LightCyan
+        Me.txt_NilStock.BackColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_NilStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt_NilStock.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txt_NilStock.Check_End_Date_Value_FY = "YES"
@@ -110,14 +110,14 @@ Partial Class Rayon_TransferToOtherStockReport
         Me.txt_NilStock.ForeColor = System.Drawing.Color.Black
         Me.txt_NilStock.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.SpacerType
         Me.txt_NilStock.IsValidated = False
-        Me.txt_NilStock.LeaveFocusColor = System.Drawing.Color.LightCyan
+        Me.txt_NilStock.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_NilStock.Location = New System.Drawing.Point(433, 5)
         Me.txt_NilStock.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txt_NilStock.MandatoryField = False
         Me.txt_NilStock.MaxDate = Nothing
         Me.txt_NilStock.MinDate = Nothing
         Me.txt_NilStock.Name = "txt_NilStock"
-        Me.txt_NilStock.NormalBorderColor = System.Drawing.Color.LightCyan
+        Me.txt_NilStock.NormalBorderColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_NilStock.NullDate = ctl_TextBox.ctl_TextBox.AllowNullDate.yes
         Me.txt_NilStock.Precision = ctl_TextBox.ctl_TextBox.KTB_PRECISION_SETTINGS.None
         Me.txt_NilStock.RegularExpression = Nothing
@@ -192,6 +192,7 @@ Partial Class Rayon_TransferToOtherStockReport
         '
         Me.BtnPrint.Appearance.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.BtnPrint.Appearance.Options.UseFont = True
+        Me.BtnPrint.ImageOptions.Image = CType(resources.GetObject("BtnPrint.ImageOptions.Image"), System.Drawing.Image)
         Me.BtnPrint.Location = New System.Drawing.Point(809, 2)
         Me.BtnPrint.Name = "BtnPrint"
         Me.BtnPrint.Size = New System.Drawing.Size(90, 35)
@@ -259,7 +260,7 @@ Partial Class Rayon_TransferToOtherStockReport
         Me.txt_Date_To._AllowSpace = True
         Me.txt_Date_To.AcceptsReturn = True
         Me.txt_Date_To.AutoFormat = ctl_TextBox.ctl_TextBox.KTB_AUTOFORMAT_SETTINGS.None
-        Me.txt_Date_To.BackColor = System.Drawing.Color.LightCyan
+        Me.txt_Date_To.BackColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_Date_To.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txt_Date_To.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txt_Date_To.Check_End_Date_Value_FY = "YES"
@@ -277,14 +278,14 @@ Partial Class Rayon_TransferToOtherStockReport
         Me.txt_Date_To.ForeColor = System.Drawing.Color.Black
         Me.txt_Date_To.InputType = ctl_TextBox.ctl_TextBox.KTB_INPUTTYPES_SETTINGS.DateBox
         Me.txt_Date_To.IsValidated = False
-        Me.txt_Date_To.LeaveFocusColor = System.Drawing.Color.LightCyan
+        Me.txt_Date_To.LeaveFocusColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_Date_To.Location = New System.Drawing.Point(167, 5)
         Me.txt_Date_To.MandatoryColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.txt_Date_To.MandatoryField = False
         Me.txt_Date_To.MaxDate = Nothing
         Me.txt_Date_To.MinDate = Nothing
         Me.txt_Date_To.Name = "txt_Date_To"
-        Me.txt_Date_To.NormalBorderColor = System.Drawing.Color.LightCyan
+        Me.txt_Date_To.NormalBorderColor = System.Drawing.SystemColors.ActiveCaption
         Me.txt_Date_To.NullDate = ctl_TextBox.ctl_TextBox.AllowNullDate.yes
         Me.txt_Date_To.Precision = ctl_TextBox.ctl_TextBox.KTB_PRECISION_SETTINGS.None
         Me.txt_Date_To.RegularExpression = Nothing

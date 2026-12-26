@@ -617,6 +617,7 @@ Partial Class Rayon_TranferToOtherChallanPrint
         Me.KeyPreview = True
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "Rayon_TranferToOtherChallanPrint"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Rayon Tranfer To Other Challan Print"
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
