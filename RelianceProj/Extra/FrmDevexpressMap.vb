@@ -5,6 +5,8 @@ Imports System.Net
 Imports System.Net.Http
 Imports System.Text
 Imports DevExpress.Utils
+Imports DevExpress.Utils.Design
+Imports DevExpress.Utils.Svg
 Imports DevExpress.XtraMap
 Imports Newtonsoft.Json.Linq
 
@@ -18,125 +20,59 @@ Public Class FrmDevexpressMap
     Private Shared ReadOnly GeoClient As New HttpClient()
 
     Private Shared ReadOnly GeoCulture As CultureInfo = CultureInfo.InvariantCulture
+    Private PartyToolTipController As New DevExpress.Utils.ToolTipController()
+    Private LastPartyCode As String = ""
+    Private PartyMapData As DataTable
+    Private PartyPopup As Form = Nothing
+    Private LoadingForm As Form
+    Private LoadingProgress As ProgressBar
+    Private LoadingLabel As Label
+    Private IsPartyMapLoaded As Boolean = False
+
     Private Function GetPartyMapData() As DataTable
 
         Dim dt As New DataTable()
 
-        'Dim query As String =
-        '    "SELECT " &
-        '    "A.ACCOUNTCODE AS PartyCode, " &
-        '    "A.ACCOUNTNAME AS PartyName, " &
-        '    "A.MOBILE AS MobileNo, " &
-        '    "A.EMAILADD AS EmailId, " &
-        '    "A.ADDRESS1 AS AddressLine1, " &
-        '    "A.ADDRESS2 AS AddressLine2, " &
-        '    "A.ADDRESS3 AS AddressLine3, " &
-        '    "C.CITYNAME AS CityName, " &
-        '    "D.STATENAME AS StateName, " &
-        '    "C.PINCODE AS Pincode, " &
-        '    "D.COUNTRY AS CountryName, " &
-        '    "ISNULL(S.Qty,0) AS Qty, " &
-        '    "ISNULL(S.Amount,0) AS Amount " &
-        '    "FROM MstMasterAccount A " &
-        '    "LEFT JOIN mstcity C ON A.CITYCODE=C.CITYCODE " &
-        '    "LEFT JOIN mststate D ON C.STATEID=D.STATEID " &
-        '    "LEFT JOIN (" &
-        '    " SELECT T.ACCOUNTCODE, " &
-        '    " SUM(T.MTR_WEIGHT) AS Qty, " &
-        '    " SUM(T.RATE*T.MTR_WEIGHT) AS Amount " &
-        '    " FROM trnInvoiceDetail T " &
-        '    " INNER JOIN MSTBOOK G ON T.BOOKCODE=G.BOOKCODE " &
-        '    " WHERE T.BILLDATE >= @DateFrom " &
-        '    " AND T.BILLDATE < DATEADD(DAY,1,@DateTo) " &
-        '    " AND G.BOOKCATEGORY='INVOICE' " &
-        '    " AND G.NATURE='SALES' " &
-        '    " AND G.BEHAVIOUR='FINISH' " &
-        '    " GROUP BY T.ACCOUNTCODE " &
-        '    ") S ON A.ACCOUNTCODE=S.ACCOUNTCODE " &
-        '    "WHERE A.PINCOD NOT IN ('','0','.') " &
-        '    "ORDER BY A.ACCOUNTNAME"
-        'sqL = query
-        'sql_connect_slect()
-        Dim sqL As String = Get_Party_Wise_Sales_Qry()
-        Using cmd As New SqlCommand(sqL, sql_connect_slect())
-            cmd.Parameters.Add("@DateFrom", SqlDbType.Date).Value = dtpFromDate1.Text
-            ' txt_Date_From.DateTime.Date
-            cmd.Parameters.Add("@DateTo", SqlDbType.Date).Value = dtpToDate1.Text
-            'txt_Date_To.DateTime.Date
-            Using da As New SqlDataAdapter(cmd)
-                da.Fill(dt)
-            End Using
-        End Using
+        Dim query As String =
+            "SELECT " &
+            "A.ACCOUNTCODE AS PartyCode, " &
+            "A.ACCOUNTNAME AS PartyName, " &
+            "A.MOBILE AS MobileNo, " &
+            "A.EMAILADD AS EmailId, " &
+            "A.ADDRESS1 AS AddressLine1, " &
+            "A.ADDRESS2 AS AddressLine2, " &
+            "A.ADDRESS3 AS AddressLine3, " &
+            "C.CITYNAME AS CityName, " &
+            "D.STATENAME AS StateName, " &
+            "C.PINCODE AS Pincode, " &
+            "D.COUNTRY AS CountryName, " &
+            "ISNULL(S.Qty,0) AS Qty, " &
+            "ISNULL(S.Amount,0) AS Amount " &
+            "FROM MstMasterAccount A " &
+            "LEFT JOIN mstcity C ON A.CITYCODE=C.CITYCODE " &
+            "LEFT JOIN mststate D ON C.STATEID=D.STATEID " &
+            "LEFT JOIN (" &
+            " SELECT T.ACCOUNTCODE, " &
+            " SUM(T.MTR_WEIGHT) AS Qty, " &
+            " SUM(T.RATE*T.MTR_WEIGHT) AS Amount " &
+            " FROM trnInvoiceDetail T " &
+            " INNER JOIN MSTBOOK G ON T.BOOKCODE=G.BOOKCODE " &
+            " WHERE T.BILLDATE >= " & dtpFromDate1.Text & "" &
+            " AND T.BILLDATE < DATEADD(DAY,1," & dtpToDate1.Text & ") " &
+            " AND G.BOOKCATEGORY='INVOICE' " &
+            " AND G.NATURE='SALES' " &
+            " AND G.BEHAVIOUR='FINISH' " &
+            " GROUP BY T.ACCOUNTCODE " &
+            ") S ON A.ACCOUNTCODE=S.ACCOUNTCODE " &
+            "WHERE A.PINCOD NOT IN ('','0','.') " &
+            "ORDER BY A.ACCOUNTNAME"
+        sqL = query
+        sql_connect_slect()
+        dt.Clear()
+        dt = DefaltSoftTable.Copy
         Return dt
-
     End Function
-    Public Function Get_Party_Wise_Sales_Qry() As String
 
-        _strQuery = New StringBuilder
-
-        With _strQuery
-
-            .Append(" SELECT ")
-
-            .Append(" A.ACCOUNTCODE AS PartyCode, ")
-            .Append(" A.ACCOUNTNAME AS PartyName, ")
-            .Append(" A.MOBILE AS MobileNo, ")
-            .Append(" A.EMAILADD AS EmailId, ")
-
-            .Append(" A.ADDRESS1 AS AddressLine1, ")
-            .Append(" A.ADDRESS2 AS AddressLine2, ")
-            .Append(" A.ADDRESS3 AS AddressLine3, ")
-
-            .Append(" C.CITYNAME AS CityName, ")
-            .Append(" D.STATENAME AS StateName, ")
-            .Append(" C.PINCODE AS Pincode, ")
-            .Append(" D.COUNTRY AS CountryName, ")
-
-            .Append(" ISNULL(S.Qty,0) AS Qty, ")
-            .Append(" ISNULL(S.Amount,0) AS Amount ")
-
-            .Append(" FROM MstMasterAccount AS A ")
-
-            .Append(" LEFT JOIN mstcity AS C ON A.CITYCODE=C.CITYCODE ")
-
-            .Append(" LEFT JOIN mststate AS D ON C.STATEID=D.STATEID ")
-
-            .Append(" LEFT JOIN ( ")
-
-            .Append(" SELECT ")
-            .Append(" T.ACCOUNTCODE, ")
-
-            .Append(" SUM(T.MTR_WEIGHT) AS Qty, ")
-
-            .Append(" SUM(T.RATE*T.MTR_WEIGHT) AS Amount ")
-
-            .Append(" FROM trnInvoiceDetail AS T ")
-
-            .Append(" INNER JOIN MSTBOOK AS G ON T.BOOKCODE=G.BOOKCODE ")
-
-            .Append(" WHERE T.BILLDATE >= @DateFrom ")
-
-            .Append(" AND T.BILLDATE < DATEADD(DAY,1,@DateTo) ")
-
-            .Append(" AND G.BOOKCATEGORY='INVOICE' ")
-
-            .Append(" AND G.NATURE='SALES' ")
-
-            .Append(" AND G.BEHAVIOUR='FINISH' ")
-
-            .Append(" GROUP BY T.ACCOUNTCODE ")
-
-            .Append(" ) AS S ON A.ACCOUNTCODE=S.ACCOUNTCODE ")
-
-            .Append(" WHERE A.PINCOD NOT IN ('','0','.') ")
-
-            .Append(" ORDER BY A.ACCOUNTNAME ")
-
-        End With
-
-        Return _strQuery.ToString
-
-    End Function
     Private Sub FrmDevexpressMap_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dtpFromDate1.Text = Main_MDI_Frm.FINE_YEAR_START.Text
         dtpFromDate1.Focus()
@@ -147,277 +83,254 @@ Public Class FrmDevexpressMap
     End Sub
 
 
-    Private Async Function GetCoordinates(
-    address As String
-) As Task(Of (Lat As Double, Lon As Double)?)
+    Private Sub InitializeGeoClient()
+        If Not GeoClient.DefaultRequestHeaders.UserAgent.Any() Then
+            GeoClient.DefaultRequestHeaders.UserAgent.ParseAdd("SoftTexPRO/1.0 (your-real-email@domain.com)")
+        End If
+    End Sub
 
+    Private Async Sub BtnView_Click(sender As Object, e As EventArgs) Handles BtnView.Click
+        If IsPartyMapLoaded Then Exit Sub
+        BtnView.Enabled = False
         Try
-
-            Dim url As String =
-            "https://nominatim.openstreetmap.org/search?q=" &
-            Uri.EscapeDataString(address) &
-            "&format=jsonv2&limit=1"
-
-            Dim response As String =
-            Await GeoClient.GetStringAsync(url)
-
-            Dim results As JArray =
-            JArray.Parse(response)
-
+            ShowLoadingPopup()
+            Await Task.Delay(100)
+            InitializeGeoClient()
+            If MapStorage Is Nothing Then
+                InitializePartyMap()
+            End If
+            MapStorage.Items.Clear()
+            'Dim dt As DataTable = GetPartyMapData()
+            PartyMapData = GetPartyMapData()
+            If PartyMapData Is Nothing OrElse PartyMapData.Rows.Count = 0 Then
+                MessageBox.Show("No Party Found.")
+                Exit Sub
+            End If
+            Dim successCount As Integer = 0
+            Dim failedCount As Integer = 0
+            Dim apiRequestCount As Integer = 0
+            ' Same city ke liye API baar-baar call nahi hogi
+            LoadingProgress.Minimum = 0
+            LoadingProgress.Maximum = PartyMapData.Rows.Count
+            LoadingProgress.Value = 0
+            Dim CityLocation As New Dictionary(Of String, Tuple(Of Double, Double))
+            For Each row As DataRow In PartyMapData.Rows
+                Dim city As String = row("CityName").ToString().Trim()
+                Dim state As String = row("StateName").ToString().Trim()
+                Dim pincode As String = row("Pincode").ToString().Trim()
+                Dim country As String = row("CountryName").ToString().Trim()
+                If String.IsNullOrWhiteSpace(city) Then
+                    failedCount += 1
+                    Continue For
+                End If
+                Dim searchKey As String = String.Join(", ", {city, state, pincode, country}.Where(Function(x) Not String.IsNullOrWhiteSpace(x)))
+                Dim coordinates As Tuple(Of Double, Double) = Nothing
+                '--------------------------------
+                ' CHECK CITY ALREADY SEARCHED
+                '--------------------------------
+                If CityLocation.ContainsKey(searchKey) Then
+                    coordinates = CityLocation(searchKey)
+                Else
+                    ' Nominatim API rate limit
+                    If apiRequestCount > 0 Then
+                        Await Task.Delay(1100)
+                    End If
+                    apiRequestCount += 1
+                    coordinates = Await GetCityCoordinatesAsync(searchKey)
+                    If coordinates IsNot Nothing Then
+                        CityLocation.Add(searchKey, coordinates)
+                    End If
+                End If
+                '--------------------------------
+                ' ADD PARTY TO MAP
+                '--------------------------------
+                If coordinates IsNot Nothing Then
+                    AddPartyToMap(row, coordinates.Item1, coordinates.Item2)
+                    successCount += 1
+                Else
+                    failedCount += 1
+                End If
+                If LoadingProgress.Value < LoadingProgress.Maximum Then
+                    LoadingProgress.Value += 1
+                End If
+            Next
+            '--------------------------------
+            ' MAP CENTER
+            '--------------------------------
+            MapControl1.CenterPoint = New GeoPoint(22.5, 79.0)
+            MapControl1.ZoomLevel = 4
+            LoadingProgress.Value = LoadingProgress.Maximum
+            ' Loading Complete
+            IsPartyMapLoaded = True
+            LoadingProgress.Visible = False
+            LoadingForm.Visible = False
+            'MessageBox.Show("Total Party : " & PartyMapData.Rows.Count & vbCrLf & "Map Location : " & successCount & vbCrLf & "Location Not Found : " & failedCount, "Party Sales Map")
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Party Map Error")
+        Finally
+            LoadingProgress.Visible = False
+            LoadingForm.Visible = False
+            Cursor = Cursors.Default
+            BtnView.Enabled = True
+        End Try
+    End Sub
+    Private Async Function GetCityCoordinatesAsync(address As String) As Task(Of Tuple(Of Double, Double))
+        Try
+            Dim url As String = "https://nominatim.openstreetmap.org/search?q=" & Uri.EscapeDataString(address) & "&format=json&limit=1"
+            Dim response As HttpResponseMessage = Await GeoClient.GetAsync(url)
+            response.EnsureSuccessStatusCode()
+            Dim json As String = Await response.Content.ReadAsStringAsync()
+            Dim results As JArray = JArray.Parse(json)
             If results.Count = 0 Then
                 Return Nothing
             End If
-            Dim lat As Double = Double.Parse(results(0)("lat").ToString(), GeoCulture)
-            Dim lon As Double = Double.Parse(results(0)("lon").ToString(), GeoCulture)
-            Return (lat, lon)
-
+            Dim lat As Double = Double.Parse(results(0)("lat").ToString(), Globalization.CultureInfo.InvariantCulture)
+            Dim lon As Double = Double.Parse(results(0)("lon").ToString(), Globalization.CultureInfo.InvariantCulture)
+            Return Tuple.Create(lat, lon)
         Catch ex As Exception
-
+            Debug.WriteLine("Geocoding Error: " & ex.Message)
             Return Nothing
-
         End Try
-
     End Function
-
-    Private Sub InitializeGeoClient()
-
-        If Not GeoClient.DefaultRequestHeaders.UserAgent.Any() Then
-
-            GeoClient.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "SoftTexPRO/1.0 (your-real-email@domain.com)"
-        )
-
-        End If
-
-    End Sub
-    Private Sub AddPartyToMap(
-    row As DataRow,
-    lat As Double,
-    lon As Double)
-
+    Private Sub AddPartyToMap(row As DataRow, lat As Double, lon As Double)
         Dim location As New GeoPoint(lat, lon)
-
-        Dim partyName As String =
-            row("PartyName").ToString()
-
-        Dim qty As Double =
-            Convert.ToDouble(row("Qty"))
-
-        Dim amount As Double =
-            Convert.ToDouble(row("Amount"))
-
-        '-----------------------------
-        ' PARTY PUSH PIN
-        '-----------------------------
-
         Dim pin As New MapPushpin()
-
         pin.Location = location
-
-        pin.Text = partyName
-
+        pin.Text = row("CityName").ToString()
         pin.Tag = row("PartyCode").ToString()
-
         MapStorage.Items.Add(pin)
-
-        '-----------------------------
-        ' SALES BUBBLE
-        '-----------------------------
-
         Dim bubble As New MapBubble()
-
         bubble.Location = location
-
-        bubble.Argument = partyName
-
-        bubble.Value = amount
-
-        bubble.Size = CInt(
-            Math.Min(60,
-                Math.Max(12,
-                    12 + Math.Sqrt(Math.Abs(amount)) / 10
-                )
-            )
-        )
-
+        bubble.Argument = row("PartyName").ToString()
+        bubble.Value = Val(row("Amount").ToString())
+        bubble.Size = 15
         MapStorage.Items.Add(bubble)
 
     End Sub
 
-    Private Sub BtnView_Click(sender As Object, e As EventArgs) Handles BtnView.Click
+    Private Sub MapControl1_MouseMove(sender As Object, e As MouseEventArgs) Handles MapControl1.MouseMove
         Try
-
-            BtnView.Enabled = False
-
-            InitializeGeoClient()
-
-            '-----------------------------
-            ' INITIALIZE MAP
-            '-----------------------------
-
-            If MapStorage Is Nothing Then
-
-                InitializePartyMap()
-
-            End If
-
-            MapStorage.Items.Clear()
-
-            '-----------------------------
-            ' GET SQL DATA
-            '-----------------------------
-
-            Dim dt As DataTable = GetPartyMapData()
-
-            'GridControl1.DataSource = dt
-
-            If dt.Rows.Count = 0 Then
-
-                MessageBox.Show("No Party Found.")
-
-                Exit Sub
-
-            End If
-
-            Dim successCount As Integer = 0
-            Dim failedCount As Integer = 0
-
-            Dim apiRequestCount As Integer = 0
-
-            For Each row As DataRow In dt.Rows
-
-                Dim accountCode As String =
-                    row("PartyCode").ToString().Trim()
-
-                Dim city As String =
-                    row("CityName").ToString().Trim()
-
-                Dim state As String =
-                    row("StateName").ToString().Trim()
-
-                Dim pincode As String =
-                    row("Pincode").ToString().Trim()
-
-                Dim country As String =
-                    row("CountryName").ToString().Trim()
-
-                Dim address As String =
-                    String.Join(", ",
-                        New String() {
-                            row("AddressLine1").ToString(),
-                            row("AddressLine2").ToString(),
-                            row("AddressLine3").ToString(),
-                            city,
-                            state,
-                            pincode,
-                            country
-                        }.Where(
-                            Function(x)
-                                Return Not String.IsNullOrWhiteSpace(x)
-                            End Function
-                        )
-                    )
-
-                '-----------------------------
-                ' FIRST CHECK DATABASE
-                '-----------------------------
-
-                'Dim coordinates = GetSavedCoordinates(accountCode)
-
-                '-----------------------------
-                ' IF NOT FOUND CALL API
-                '-----------------------------
-
-                'If Not coordinates.HasValue Then
-
-                If String.IsNullOrWhiteSpace(city) OrElse
-                       String.IsNullOrWhiteSpace(pincode) Then
-
-                    failedCount += 1
-                    Continue For
-
+            Dim hitInfo = MapControl1.CalcHitInfo(e.Location)
+            If hitInfo.InMapPushpin Then
+                Dim pin As MapPushpin = hitInfo.MapPushpin
+                If pin Is Nothing OrElse pin.Tag Is Nothing Then Exit Sub
+                Dim partyCode As String = pin.Tag.ToString()
+                If LastPartyCode = partyCode Then Exit Sub
+                LastPartyCode = partyCode
+                Dim rows() As DataRow = PartyMapData.Select("PartyCode = '" & partyCode.Replace("'", "''") & "'")
+                If rows.Length = 0 Then Exit Sub
+                ShowProfessionalPartyPopup(rows(0))
+            Else
+                LastPartyCode = ""
+                If PartyPopup IsNot Nothing Then
+                    PartyPopup.Close()
+                    PartyPopup.Dispose()
+                    PartyPopup = Nothing
                 End If
-
-                ' Public Nominatim: one request per second
-                If apiRequestCount > 0 Then
-                    Task.Delay(1100)
-                End If
-
-                'coordinates = GetCoordinates(address)
-
-                apiRequestCount += 1
-
-                'If coordinates.HasValue Then
-
-                '    SaveCoordinates(
-                '        accountCode,
-                '        coordinates.Value.Lat,
-                '        coordinates.Value.Lon,
-                '        address
-                '    )
-
-                'End If
-
-                'End If
-
-                '-----------------------------
-                ' ADD PARTY TO MAP
-                '-----------------------------
-
-                'If coordinates.HasValue Then
-
-
-                'AddPartyToMap(
-                '        row,
-                '        coordinates.Value.Lat,
-                '        coordinates.Value.Lon
-                '    )
-
-                '    successCount += 1
-
-                'Else
-
-                '    failedCount += 1
-
-                'End If
-
-            Next
-
-            '-----------------------------
-            ' FINAL MESSAGE
-            '-----------------------------
-
-            MapControl1.CenterPoint = New GeoPoint(22.5, 79.0)
-
-            MapControl1.ZoomLevel = 4
-
-            MessageBox.Show(
-                "Total Party : " & dt.Rows.Count &
-                vbCrLf &
-                "Map Location : " & successCount &
-                vbCrLf &
-                "Location Not Found : " & failedCount,
-                "Party Sales Map"
-            )
-
+            End If
         Catch ex As Exception
+            Debug.WriteLine(ex.Message)
+        End Try
+    End Sub
+    Private Sub ShowProfessionalPartyPopup(r As DataRow)
+        Try
+            If PartyPopup IsNot Nothing Then
+                PartyPopup.Close()
+                PartyPopup.Dispose()
+            End If
+            Dim popup As New Form()
+            With popup
+                .FormBorderStyle = FormBorderStyle.None
+                .StartPosition = FormStartPosition.Manual
+                .Size = New Size(360, 245)
+                .BackColor = Color.White
+                .ShowInTaskbar = False
+                .TopMost = True
+                .ControlBox = False
+            End With
+            '-------------------------------
+            ' MAIN PANEL
+            '-------------------------------
+            Dim mainPanel As New Panel With {.Dock = DockStyle.Fill, .BackColor = Color.White}
+            popup.Controls.Add(mainPanel)
+            '-------------------------------
+            ' HEADER
+            '-------------------------------
+            Dim header As New Panel With {.Dock = DockStyle.Top, .Height = 55, .BackColor = Color.FromArgb(25, 55, 95)}
+            mainPanel.Controls.Add(header)
 
-            MessageBox.Show(
-                ex.Message,
-                "Party Map Error"
-            )
-
-        Finally
-
-            BtnView.Enabled = True
-
+            Dim lblTitle As New Label With {.Text = "  PARTY SALES DETAILS", .ForeColor = Color.White, .Font = New Font("Verdana", 12, FontStyle.Bold), .Dock = DockStyle.Fill, .TextAlign = ContentAlignment.MiddleLeft}
+            header.Controls.Add(lblTitle)
+            '-------------------------------
+            ' PARTY NAME
+            '-------------------------------
+            Dim lblParty As New Label With {.Text = r("PartyName").ToString(), .Font = New Font("Verdana", 11, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 55, 80), .Location = New Point(18, 68), .Size = New Size(325, 27), .AutoEllipsis = True}
+            mainPanel.Controls.Add(lblParty)
+            '-------------------------------
+            ' CITY
+            '-------------------------------
+            Dim lblCity As New Label With {.Text = "LOCATION     :  " & r("CityName").ToString(), .Font = New Font("Verdana", 9), .ForeColor = Color.DimGray, .Location = New Point(18, 102), .Size = New Size(325, 22)}
+            mainPanel.Controls.Add(lblCity)
+            '-------------------------------
+            ' MOBILE
+            '-------------------------------
+            Dim mobile As String = ""
+            If r.Table.Columns.Contains("MobileNo") Then
+                mobile = r("MobileNo").ToString()
+            End If
+            Dim lblMobile As New Label With {.Text = "MOBILE        :  " & mobile, .Font = New Font("Verdana", 9), .ForeColor = Color.DimGray, .Location = New Point(18, 128), .Size = New Size(325, 22)}
+            mainPanel.Controls.Add(lblMobile)
+            '-------------------------------
+            ' SEPARATOR
+            '-------------------------------
+            Dim separator As New Panel With {.Location = New Point(18, 158), .Size = New Size(325, 1), .BackColor = Color.LightGray}
+            mainPanel.Controls.Add(separator)
+            '-------------------------------
+            ' QUANTITY CARD
+            '-------------------------------
+            Dim qtyPanel As New Panel With {.Location = New Point(18, 173), .Size = New Size(150, 58), .BackColor = Color.FromArgb(232, 241, 252)}
+            mainPanel.Controls.Add(qtyPanel)
+            Dim lblQtyTitle As New Label With {.Text = "TOTAL QUANTITY", .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(50, 85, 130), .Location = New Point(10, 5), .AutoSize = True}
+            qtyPanel.Controls.Add(lblQtyTitle)
+            Dim lblQty As New Label With {.Text = Val(r("Qty").ToString()).ToString("N2"), .Font = New Font("Verdana", 12, FontStyle.Bold), .ForeColor = Color.FromArgb(25, 55, 95), .Location = New Point(10, 25), .AutoSize = True}
+            qtyPanel.Controls.Add(lblQty)
+            '-------------------------------
+            ' AMOUNT CARD
+            '-------------------------------
+            Dim amountPanel As New Panel With {.Location = New Point(183, 173), .Size = New Size(160, 58), .BackColor = Color.FromArgb(229, 245, 235)}
+            mainPanel.Controls.Add(amountPanel)
+            Dim lblAmountTitle As New Label With {.Text = "SALES AMOUNT", .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 115, 70), .Location = New Point(10, 5), .AutoSize = True}
+            amountPanel.Controls.Add(lblAmountTitle)
+            Dim lblAmount As New Label With {.Text = "₹ " & Val(r("Amount").ToString()).ToString("N2"), .Font = New Font("Verdana", 12, FontStyle.Bold), .ForeColor = Color.FromArgb(20, 100, 55), .Location = New Point(10, 25), .AutoSize = True}
+            amountPanel.Controls.Add(lblAmount)
+            '-------------------------------
+            ' BORDER
+            '-------------------------------
+            popup.Padding = New Padding(1)
+            popup.BackColor = Color.FromArgb(190, 200, 215)
+            '-------------------------------
+            ' POPUP POSITION
+            '-------------------------------
+            Dim mousePos As Point = Control.MousePosition
+            Dim screenArea As Rectangle = Screen.FromPoint(mousePos).WorkingArea
+            Dim popupX As Integer = mousePos.X + 18
+            Dim popupY As Integer = mousePos.Y + 18
+            If popupX + popup.Width > screenArea.Right Then
+                popupX = mousePos.X - popup.Width - 18
+            End If
+            If popupY + popup.Height > screenArea.Bottom Then
+                popupY = mousePos.Y - popup.Height - 18
+            End If
+            popup.Location = New Point(popupX, popupY)
+            PartyPopup = popup
+            popup.Show()
+        Catch ex As Exception
+            Debug.WriteLine(ex.Message)
         End Try
     End Sub
 
     Private Sub InitializePartyMap()
-
         Try
-
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
             MapControl1.Layers.Clear()
             '-----------------------------
@@ -431,38 +344,102 @@ Public Class FrmDevexpressMap
             '-----------------------------
             ' PARTY VECTOR LAYER
             '-----------------------------
-
             MapVectorLayer = New VectorItemsLayer()
-
             MapStorage = New MapItemStorage()
-
             MapVectorLayer.Data = MapStorage
-
             MapControl1.Layers.Add(MapVectorLayer)
-
             '-----------------------------
             ' DEFAULT LOCATION INDIA
             '-----------------------------
-
-            MapControl1.CenterPoint =
-                New GeoPoint(22.5, 79.0)
-
+            MapControl1.CenterPoint = New GeoPoint(22.5, 79.0)
             MapControl1.ZoomLevel = 4
-
+            MapControl1.ShowToolTips = True
+            PartyToolTipController.InitialDelay = 300
+            PartyToolTipController.AutoPopDelay = 10000
+            PartyToolTipController.ReshowDelay = 100
+            MapControl1.ToolTipController = PartyToolTipController
         Catch ex As Exception
-
             MessageBox.Show(ex.Message)
-
         End Try
-
     End Sub
-    Private Sub OSM_WebRequest(
-    sender As Object,
-    e As MapWebRequestEventArgs)
-
+    Private Sub OSM_WebRequest(sender As Object, e As MapWebRequestEventArgs)
         e.UserAgent = "SoftTexPRO/1.0"
-
         e.Referer = "https://www.yourdomain.com"
+    End Sub
+
+    Private Sub FrmDevexpressMap_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        Dim _STRTRNOBJECT As String = ""
+        _STRTRNOBJECT = ActivatedControl(Me)
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+            Me.Dispose(True)
+        Else
+            Select Case _STRTRNOBJECT
+                Case "dtpFromDate1"
+                    ObjCls_General.Blank_Object(Me)
+                Case "dtpToDate1"
+                    ObjCls_General.Blank_Object(Me)
+                Case "MapControl1"
+                    ObjCls_General.Blank_Object(Me)
+            End Select
+        End If
+    End Sub
+
+    Private Sub ShowLoadingPopup()
+
+        LoadingForm = New Form()
+
+        With LoadingForm
+            .Size = New Size(380, 135)
+            .FormBorderStyle = FormBorderStyle.None
+            .StartPosition = FormStartPosition.CenterScreen
+            .BackColor = Color.White
+            .ShowInTaskbar = False
+            .TopMost = True
+        End With
+
+        Dim pnl As New Panel With {
+            .Dock = DockStyle.Fill,
+            .BackColor = Color.White,
+            .Padding = New Padding(15)
+        }
+
+        LoadingForm.Controls.Add(pnl)
+
+        ' Heading
+        LoadingLabel = New Label With {
+            .Text = "Loading Party Sales Map...",
+            .Font = New Font("Segoe UI", 11, FontStyle.Bold),
+            .ForeColor = Color.FromArgb(35, 65, 105),
+            .Location = New Point(18, 15),
+            .Size = New Size(330, 25)
+        }
+
+        pnl.Controls.Add(LoadingLabel)
+
+        ' Progress Bar
+        LoadingProgress = New ProgressBar With {
+            .Location = New Point(18, 52),
+            .Size = New Size(330, 18),
+            .Style = ProgressBarStyle.Marquee,
+            .MarqueeAnimationSpeed = 25
+        }
+
+        pnl.Controls.Add(LoadingProgress)
+
+        ' Footer
+        Dim lblFooter As New Label With {
+            .Text = "Please wait, fetching party locations...",
+            .Font = New Font("Segoe UI", 8),
+            .ForeColor = Color.Gray,
+            .Location = New Point(18, 80),
+            .Size = New Size(330, 20)
+        }
+
+        pnl.Controls.Add(lblFooter)
+
+        LoadingForm.Show()
+        LoadingForm.Refresh()
 
     End Sub
 End Class

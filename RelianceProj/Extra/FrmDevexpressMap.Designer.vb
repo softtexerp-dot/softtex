@@ -195,9 +195,9 @@ Partial Class FrmDevexpressMap
         '
         'MapControl1
         '
-        Me.MapControl1.Location = New System.Drawing.Point(0, 58)
+        Me.MapControl1.Location = New System.Drawing.Point(0, 52)
         Me.MapControl1.Name = "MapControl1"
-        Me.MapControl1.Size = New System.Drawing.Size(1200, 465)
+        Me.MapControl1.Size = New System.Drawing.Size(1200, 502)
         Me.MapControl1.TabIndex = 13
         '
         'FrmDevexpressMap
@@ -209,10 +209,11 @@ Partial Class FrmDevexpressMap
         Me.Controls.Add(Me.pnlTopHeader)
         Me.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
+        Me.KeyPreview = True
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "FrmDevexpressMap"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "FrmDevexpressMap"
+        Me.Text = "Soft N Technology Map"
         Me.pnlTopHeader.ResumeLayout(False)
         Me.pnlTopHeader.PerformLayout()
         CType(Me.MapControl1, System.ComponentModel.ISupportInitialize).EndInit()
