@@ -28,11 +28,13 @@ Public Class FrmDevexpressMap
     Private LoadingProgress As ProgressBar
     Private LoadingLabel As Label
     Private IsPartyMapLoaded As Boolean = False
+    Private ENTRY_MODE As String = ""
+    Private _FrmLoad As Boolean = True
 
     Private Function GetPartyMapData() As DataTable
-
+        ENTRY_MODE = "Load"
+        _FrmLoad = False
         Dim dt As New DataTable()
-
         Dim query As String =
             "SELECT " &
             "A.ACCOUNTCODE AS PartyCode, " &
@@ -46,8 +48,8 @@ Public Class FrmDevexpressMap
             "D.STATENAME AS StateName, " &
             "C.PINCODE AS Pincode, " &
             "D.COUNTRY AS CountryName, " &
-            "ISNULL(S.Qty,0) AS Qty, " &
-            "ISNULL(S.Amount,0) AS Amount " &
+            "CAST(ROUND(ISNULL(S.Qty, 0), 2) AS DECIMAL(18,2)) AS Qty, " &
+            "CAST(ROUND(ISNULL(S.Amount, 0), 2) AS DECIMAL(18,2)) AS Amount " &
             "FROM MstMasterAccount A " &
             "LEFT JOIN mstcity C ON A.CITYCODE=C.CITYCODE " &
             "LEFT JOIN mststate D ON C.STATEID=D.STATEID " &
@@ -57,22 +59,23 @@ Public Class FrmDevexpressMap
             " SUM(T.RATE*T.MTR_WEIGHT) AS Amount " &
             " FROM trnInvoiceDetail T " &
             " INNER JOIN MSTBOOK G ON T.BOOKCODE=G.BOOKCODE " &
-            " WHERE T.BILLDATE >= " & dtpFromDate1.Text & "" &
-            " AND T.BILLDATE < DATEADD(DAY,1," & dtpToDate1.Text & ") " &
+            " WHERE T.BILLDATE >= '" & CDate(dtpFromDate1.Text).ToString("yyyy-MM-dd") & "'" &
+            " AND T.BILLDATE < DATEADD(DAY,1,'" & CDate(dtpToDate1.Text).ToString("yyyy-MM-dd") & "') " &
             " AND G.BOOKCATEGORY='INVOICE' " &
-            " AND G.NATURE='SALES' " &
-            " AND G.BEHAVIOUR='FINISH' " &
             " GROUP BY T.ACCOUNTCODE " &
             ") S ON A.ACCOUNTCODE=S.ACCOUNTCODE " &
             "WHERE A.PINCOD NOT IN ('','0','.') " &
+            "and S.Qty is not null and S.Amount is not null " &
             "ORDER BY A.ACCOUNTNAME"
+        '" AND G.NATURE = 'SALES' " &
+        '" AND G.BEHAVIOUR = 'FINISH'" &
+        '"and S.Qty is not null and S.Amount is not null " &
         sqL = query
         sql_connect_slect()
         dt.Clear()
         dt = DefaltSoftTable.Copy
         Return dt
     End Function
-
     Private Sub FrmDevexpressMap_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dtpFromDate1.Text = Main_MDI_Frm.FINE_YEAR_START.Text
         dtpFromDate1.Focus()
@@ -81,8 +84,6 @@ Public Class FrmDevexpressMap
         Generate_Date_For_DataBase(dtpFromDate1)
         Generate_Date_For_DataBase(dtpToDate1)
     End Sub
-
-
     Private Sub InitializeGeoClient()
         If Not GeoClient.DefaultRequestHeaders.UserAgent.Any() Then
             GeoClient.DefaultRequestHeaders.UserAgent.ParseAdd("SoftTexPRO/1.0 (your-real-email@domain.com)")
@@ -111,8 +112,8 @@ Public Class FrmDevexpressMap
             Dim apiRequestCount As Integer = 0
             ' Same city ke liye API baar-baar call nahi hogi
             LoadingProgress.Minimum = 0
+            LoadingProgress.Value = 1
             LoadingProgress.Maximum = PartyMapData.Rows.Count
-            LoadingProgress.Value = 0
             Dim CityLocation As New Dictionary(Of String, Tuple(Of Double, Double))
             For Each row As DataRow In PartyMapData.Rows
                 Dim city As String = row("CityName").ToString().Trim()
@@ -164,6 +165,7 @@ Public Class FrmDevexpressMap
             IsPartyMapLoaded = True
             LoadingProgress.Visible = False
             LoadingForm.Visible = False
+            MapControl1.Focus()
             'MessageBox.Show("Total Party : " & PartyMapData.Rows.Count & vbCrLf & "Map Location : " & successCount & vbCrLf & "Location Not Found : " & failedCount, "Party Sales Map")
         Catch ex As Exception
             MessageBox.Show(ex.Message, "Party Map Error")
@@ -205,7 +207,6 @@ Public Class FrmDevexpressMap
         bubble.Value = Val(row("Amount").ToString())
         bubble.Size = 15
         MapStorage.Items.Add(bubble)
-
     End Sub
 
     Private Sub MapControl1_MouseMove(sender As Object, e As MouseEventArgs) Handles MapControl1.MouseMove
@@ -258,7 +259,6 @@ Public Class FrmDevexpressMap
             '-------------------------------
             Dim header As New Panel With {.Dock = DockStyle.Top, .Height = 55, .BackColor = Color.FromArgb(25, 55, 95)}
             mainPanel.Controls.Add(header)
-
             Dim lblTitle As New Label With {.Text = "  PARTY SALES DETAILS", .ForeColor = Color.White, .Font = New Font("Verdana", 12, FontStyle.Bold), .Dock = DockStyle.Fill, .TextAlign = ContentAlignment.MiddleLeft}
             header.Controls.Add(lblTitle)
             '-------------------------------
@@ -290,18 +290,18 @@ Public Class FrmDevexpressMap
             '-------------------------------
             Dim qtyPanel As New Panel With {.Location = New Point(18, 173), .Size = New Size(150, 58), .BackColor = Color.FromArgb(232, 241, 252)}
             mainPanel.Controls.Add(qtyPanel)
-            Dim lblQtyTitle As New Label With {.Text = "TOTAL QUANTITY", .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(50, 85, 130), .Location = New Point(10, 5), .AutoSize = True}
+            Dim lblQtyTitle As New Label With {.Text = "TOTAL QUANTITY", .Font = New Font("Verdana", 6, FontStyle.Bold), .ForeColor = Color.FromArgb(50, 85, 130), .Location = New Point(10, 5), .AutoSize = True}
             qtyPanel.Controls.Add(lblQtyTitle)
-            Dim lblQty As New Label With {.Text = Val(r("Qty").ToString()).ToString("N2"), .Font = New Font("Verdana", 12, FontStyle.Bold), .ForeColor = Color.FromArgb(25, 55, 95), .Location = New Point(10, 25), .AutoSize = True}
+            Dim lblQty As New Label With {.Text = Val(r("Qty").ToString()).ToString("N2"), .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(25, 55, 95), .Location = New Point(10, 25), .AutoSize = True}
             qtyPanel.Controls.Add(lblQty)
             '-------------------------------
             ' AMOUNT CARD
             '-------------------------------
             Dim amountPanel As New Panel With {.Location = New Point(183, 173), .Size = New Size(160, 58), .BackColor = Color.FromArgb(229, 245, 235)}
             mainPanel.Controls.Add(amountPanel)
-            Dim lblAmountTitle As New Label With {.Text = "SALES AMOUNT", .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 115, 70), .Location = New Point(10, 5), .AutoSize = True}
+            Dim lblAmountTitle As New Label With {.Text = "SALES AMOUNT", .Font = New Font("Verdana", 6, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 115, 70), .Location = New Point(10, 5), .AutoSize = True}
             amountPanel.Controls.Add(lblAmountTitle)
-            Dim lblAmount As New Label With {.Text = "₹ " & Val(r("Amount").ToString()).ToString("N2"), .Font = New Font("Verdana", 12, FontStyle.Bold), .ForeColor = Color.FromArgb(20, 100, 55), .Location = New Point(10, 25), .AutoSize = True}
+            Dim lblAmount As New Label With {.Text = "₹ " & Val(r("Amount").ToString()).ToString("N2"), .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(20, 100, 55), .Location = New Point(10, 25), .AutoSize = True}
             amountPanel.Controls.Add(lblAmount)
             '-------------------------------
             ' BORDER
@@ -371,24 +371,35 @@ Public Class FrmDevexpressMap
         Dim _STRTRNOBJECT As String = ""
         _STRTRNOBJECT = ActivatedControl(Me)
         If e.KeyCode = Keys.Escape Then
-            Me.Close()
-            Me.Dispose(True)
-        Else
-            Select Case _STRTRNOBJECT
-                Case "dtpFromDate1"
-                    ObjCls_General.Blank_Object(Me)
-                Case "dtpToDate1"
-                    ObjCls_General.Blank_Object(Me)
-                Case "MapControl1"
-                    ObjCls_General.Blank_Object(Me)
-            End Select
+            If ENTRY_MODE = "" Then
+                Me.Close()
+                Me.Dispose(True)
+            Else
+                Select Case _STRTRNOBJECT
+                    Case "DTPFROMDATE1"
+                        _FrmLoad = True
+                        'ObjCls_General.Blank_Object(Me)
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
+                    Case "DTPTODATE1"
+                        _FrmLoad = True
+                        'ObjCls_General.Blank_Object(Me)
+                        dtpFromDate1.Focus()
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
+                    Case "MAPCONTROL1"
+                        _FrmLoad = True
+                        'ObjCls_General.Blank_Object(Me)
+                        dtpToDate1.Focus()
+                        _FrmLoad = False
+                        ENTRY_MODE = ""
+                End Select
+            End If
         End If
     End Sub
 
     Private Sub ShowLoadingPopup()
-
         LoadingForm = New Form()
-
         With LoadingForm
             .Size = New Size(380, 135)
             .FormBorderStyle = FormBorderStyle.None
@@ -397,49 +408,18 @@ Public Class FrmDevexpressMap
             .ShowInTaskbar = False
             .TopMost = True
         End With
-
-        Dim pnl As New Panel With {
-            .Dock = DockStyle.Fill,
-            .BackColor = Color.White,
-            .Padding = New Padding(15)
-        }
-
+        Dim pnl As New Panel With {.Dock = DockStyle.Fill, .BackColor = Color.White, .Padding = New Padding(15)}
         LoadingForm.Controls.Add(pnl)
-
         ' Heading
-        LoadingLabel = New Label With {
-            .Text = "Loading Party Sales Map...",
-            .Font = New Font("Segoe UI", 11, FontStyle.Bold),
-            .ForeColor = Color.FromArgb(35, 65, 105),
-            .Location = New Point(18, 15),
-            .Size = New Size(330, 25)
-        }
-
+        LoadingLabel = New Label With {.Text = "Loading Party Sales Map...", .Font = New Font("Verdana", 11, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 65, 105), .Location = New Point(18, 15), .Size = New Size(330, 25)}
         pnl.Controls.Add(LoadingLabel)
-
         ' Progress Bar
-        LoadingProgress = New ProgressBar With {
-            .Location = New Point(18, 52),
-            .Size = New Size(330, 18),
-            .Style = ProgressBarStyle.Marquee,
-            .MarqueeAnimationSpeed = 25
-        }
-
+        LoadingProgress = New ProgressBar With {.Location = New Point(18, 52), .Size = New Size(330, 18), .Style = ProgressBarStyle.Marquee, .MarqueeAnimationSpeed = 25}
         pnl.Controls.Add(LoadingProgress)
-
         ' Footer
-        Dim lblFooter As New Label With {
-            .Text = "Please wait, fetching party locations...",
-            .Font = New Font("Segoe UI", 8),
-            .ForeColor = Color.Gray,
-            .Location = New Point(18, 80),
-            .Size = New Size(330, 20)
-        }
-
+        Dim lblFooter As New Label With {.Text = "Please wait, fetching party locations...", .Font = New Font("Verdana", 8), .ForeColor = Color.Gray, .Location = New Point(18, 80), .Size = New Size(330, 20)}
         pnl.Controls.Add(lblFooter)
-
         LoadingForm.Show()
         LoadingForm.Refresh()
-
     End Sub
 End Class

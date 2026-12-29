@@ -197,14 +197,14 @@ Partial Class FrmDevexpressMap
         '
         Me.MapControl1.Location = New System.Drawing.Point(0, 52)
         Me.MapControl1.Name = "MapControl1"
-        Me.MapControl1.Size = New System.Drawing.Size(1200, 502)
+        Me.MapControl1.Size = New System.Drawing.Size(1200, 569)
         Me.MapControl1.TabIndex = 13
         '
         'FrmDevexpressMap
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1200, 554)
+        Me.ClientSize = New System.Drawing.Size(1200, 621)
         Me.Controls.Add(Me.MapControl1)
         Me.Controls.Add(Me.pnlTopHeader)
         Me.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
