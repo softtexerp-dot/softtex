@@ -104,7 +104,6 @@ Public Class DevExpressCountMap
                 Dim country As String = row("CountryName").ToString().Trim()
                 If String.IsNullOrWhiteSpace(city) Then
                     failedCount += 1
-                    LoadingProgress.Value += 1
                     Continue For
                 End If
                 Dim searchKey As String = String.Join(", ", {city, state, pincode, country}.Where(Function(x) Not String.IsNullOrWhiteSpace(x)))
