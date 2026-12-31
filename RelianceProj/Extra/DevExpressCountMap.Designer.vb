@@ -210,10 +210,10 @@ Partial Class DevExpressCountMap
         Me.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow
         Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "DevExpressCountMap"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "DevExpressCountMap"
+        Me.Text = "Soft N Technology Map"
         Me.pnlTopHeader.ResumeLayout(False)
         Me.pnlTopHeader.PerformLayout()
         CType(Me.MapControl1, System.ComponentModel.ISupportInitialize).EndInit()

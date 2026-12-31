@@ -90,30 +90,29 @@ Public Class DevExpressCountMap
             Dim successCount As Integer = 0
             Dim failedCount As Integer = 0
             Dim apiRequestCount As Integer = 0
-            ' Same city ke liye API baar-baar call nahi hogi
             LoadingProgress.Minimum = 0
-            LoadingProgress.Value = 1
+            LoadingProgress.Value = 0
             LoadingProgress.Maximum = PartyMapData.Rows.Count
-            Dim CityLocation As New Dictionary(Of String, Tuple(Of Double, Double))
+            LoadingProgress.Visible = True
+            Dim CityLocation As New Dictionary(Of String, Tuple(Of Double, Double))(StringComparer.OrdinalIgnoreCase)
+            ' सभी पुराने markers clear करें
+            AddedCity.Clear()
             For Each row As DataRow In PartyMapData.Rows
-                'Dim city As String = row("CityName").ToString().Trim()
-                Dim city As String = row("PartyCount").ToString().Trim()
+                Dim city As String = row("CityName").ToString().Trim()
                 Dim state As String = row("StateName").ToString().Trim()
                 Dim pincode As String = row("Pincode").ToString().Trim()
                 Dim country As String = row("CountryName").ToString().Trim()
                 If String.IsNullOrWhiteSpace(city) Then
                     failedCount += 1
+                    LoadingProgress.Value += 1
                     Continue For
                 End If
                 Dim searchKey As String = String.Join(", ", {city, state, pincode, country}.Where(Function(x) Not String.IsNullOrWhiteSpace(x)))
                 Dim coordinates As Tuple(Of Double, Double) = Nothing
-                '--------------------------------
-                ' CHECK CITY ALREADY SEARCHED
-                '--------------------------------
+                ' Check cached location
                 If CityLocation.ContainsKey(searchKey) Then
                     coordinates = CityLocation(searchKey)
                 Else
-                    ' Nominatim API rate limit
                     If apiRequestCount > 0 Then
                         Await Task.Delay(1100)
                     End If
@@ -123,16 +122,9 @@ Public Class DevExpressCountMap
                         CityLocation.Add(searchKey, coordinates)
                     End If
                 End If
-                '--------------------------------
-                ' ADD PARTY TO MAP
-                '--------------------------------
+                ' Add Every Party Marker
                 If coordinates IsNot Nothing Then
-                    'AddPartyToMap(row, coordinates.Item1, coordinates.Item2)
-                    Dim cityKey As String = searchKey.Trim()
-                    If Not AddedCity.Contains(cityKey) Then
-                        AddPartyToMap(row, coordinates.Item1, coordinates.Item2)
-                        AddedCity.Add(cityKey)
-                    End If
+                    AddPartyToMap(row, coordinates.Item1, coordinates.Item2)
                     successCount += 1
                 Else
                     failedCount += 1
@@ -141,13 +133,10 @@ Public Class DevExpressCountMap
                     LoadingProgress.Value += 1
                 End If
             Next
-            '--------------------------------
-            ' MAP CENTER
-            '--------------------------------
+            ' Map Center
             MapControl1.CenterPoint = New GeoPoint(22.5, 79.0)
             MapControl1.ZoomLevel = 4
             LoadingProgress.Value = LoadingProgress.Maximum
-            ' Loading Complete
             IsPartyMapLoaded = True
             LoadingProgress.Visible = False
             LoadingForm.Visible = False
@@ -202,7 +191,6 @@ Public Class DevExpressCountMap
         bubble.Size = 15
         ' Bubble Background Color
         bubble.Fill = Color.DarkRed
-
         ' Bubble Border Color
         bubble.Stroke = Color.White
         bubble.StrokeWidth = 2
@@ -306,7 +294,6 @@ Public Class DevExpressCountMap
     "WHERE A.PINCOD NOT IN ('','0','.') " &
     "AND S.Qty IS NOT NULL AND S.Amount IS NOT NULL " &
     "ORDER BY A.ACCOUNTNAME"
-        '
         sqL = query
         sql_connect_slect()
         dt.Clear()
@@ -349,9 +336,7 @@ Public Class DevExpressCountMap
                 PartyPopup.Close()
                 PartyPopup.Dispose()
             End If
-
             Dim popup As New Form()
-
             With popup
                 .FormBorderStyle = FormBorderStyle.None
                 .StartPosition = FormStartPosition.Manual
@@ -436,7 +421,20 @@ Public Class DevExpressCountMap
             End If
 
             popup.Location = New Point(popupX, popupY)
+            popup.KeyPreview = True
 
+            AddHandler popup.KeyDown,
+                Sub(sender As Object, e As KeyEventArgs)
+                    If e.KeyCode = Keys.Escape Then
+                        e.Handled = True
+                        e.SuppressKeyPress = True
+
+                        popup.Close()
+                        popup.Dispose()
+
+                        PartyPopup = Nothing
+                    End If
+                End Sub
             PartyPopup = popup
             popup.Show()
 
@@ -445,104 +443,4 @@ Public Class DevExpressCountMap
         End Try
 
     End Sub
-
-    'Private Sub ShowProfessionalPartyPopup(r As DataRow)
-    'Private Sub ShowProfessionalPartyPopup(rows() As DataRow)
-    '    Try
-    '        If rows Is Nothing OrElse rows.Length = 0 Then Exit Sub
-    '        Dim cityName As String = rows(0)("CityName").ToString()
-    '        Dim partyCount As Integer = rows.Length
-    '        If PartyPopup IsNot Nothing Then
-    '            PartyPopup.Close()
-    '            PartyPopup.Dispose()
-    '        End If
-    '        Dim popup As New Form()
-    '        With popup
-    '            .FormBorderStyle = FormBorderStyle.None
-    '            .StartPosition = FormStartPosition.Manual
-    '            .Size = New Size(360, 245)
-    '            .BackColor = Color.White
-    '            .ShowInTaskbar = False
-    '            .TopMost = True
-    '            .ControlBox = False
-    '        End With
-    '        '-------------------------------
-    '        ' MAIN PANEL
-    '        '-------------------------------
-    '        Dim mainPanel As New Panel With {.Dock = DockStyle.Fill, .BackColor = Color.White}
-    '        popup.Controls.Add(mainPanel)
-    '        '-------------------------------
-    '        ' HEADER
-    '        '-------------------------------
-    '        Dim header As New Panel With {.Dock = DockStyle.Top, .Height = 55, .BackColor = Color.FromArgb(25, 55, 95)}
-    '        mainPanel.Controls.Add(header)
-    '        Dim lblTitle As New Label With {.Text = "  PARTY SALES DETAILS", .ForeColor = Color.White, .Font = New Font("Verdana", 12, FontStyle.Bold), .Dock = DockStyle.Fill, .TextAlign = ContentAlignment.MiddleLeft}
-    '        header.Controls.Add(lblTitle)
-    '        '-------------------------------
-    '        ' PARTY NAME
-    '        '-------------------------------
-    '        Dim lblParty As New Label With {.Text = r("PartyName").ToString(), .Font = New Font("Verdana", 11, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 55, 80), .Location = New Point(18, 68), .Size = New Size(325, 27), .AutoEllipsis = True}
-    '        mainPanel.Controls.Add(lblParty)
-    '        '-------------------------------
-    '        ' CITY
-    '        '-------------------------------
-    '        Dim lblCity As New Label With {.Text = "LOCATION     :  " & r("CityName").ToString(), .Font = New Font("Verdana", 9), .ForeColor = Color.DimGray, .Location = New Point(18, 102), .Size = New Size(325, 22)}
-    '        mainPanel.Controls.Add(lblCity)
-    '        '-------------------------------
-    '        ' MOBILE
-    '        '-------------------------------
-    '        Dim mobile As String = ""
-    '        If r.Table.Columns.Contains("MobileNo") Then
-    '            mobile = r("MobileNo").ToString()
-    '        End If
-    '        Dim lblMobile As New Label With {.Text = "MOBILE        :  " & mobile, .Font = New Font("Verdana", 9), .ForeColor = Color.DimGray, .Location = New Point(18, 128), .Size = New Size(325, 22)}
-    '        mainPanel.Controls.Add(lblMobile)
-    '        '-------------------------------
-    '        ' SEPARATOR
-    '        '-------------------------------
-    '        Dim separator As New Panel With {.Location = New Point(18, 158), .Size = New Size(325, 1), .BackColor = Color.LightGray}
-    '        mainPanel.Controls.Add(separator)
-    '        '-------------------------------
-    '        ' QUANTITY CARD
-    '        '-------------------------------
-    '        Dim qtyPanel As New Panel With {.Location = New Point(18, 173), .Size = New Size(150, 58), .BackColor = Color.FromArgb(232, 241, 252)}
-    '        mainPanel.Controls.Add(qtyPanel)
-    '        Dim lblQtyTitle As New Label With {.Text = "TOTAL QUANTITY", .Font = New Font("Verdana", 6, FontStyle.Bold), .ForeColor = Color.FromArgb(50, 85, 130), .Location = New Point(10, 5), .AutoSize = True}
-    '        qtyPanel.Controls.Add(lblQtyTitle)
-    '        Dim lblQty As New Label With {.Text = Val(r("Qty").ToString()).ToString("N2"), .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(25, 55, 95), .Location = New Point(10, 25), .AutoSize = True}
-    '        qtyPanel.Controls.Add(lblQty)
-    '        '-------------------------------
-    '        ' AMOUNT CARD
-    '        '-------------------------------
-    '        Dim amountPanel As New Panel With {.Location = New Point(183, 173), .Size = New Size(160, 58), .BackColor = Color.FromArgb(229, 245, 235)}
-    '        mainPanel.Controls.Add(amountPanel)
-    '        Dim lblAmountTitle As New Label With {.Text = "SALES AMOUNT", .Font = New Font("Verdana", 6, FontStyle.Bold), .ForeColor = Color.FromArgb(35, 115, 70), .Location = New Point(10, 5), .AutoSize = True}
-    '        amountPanel.Controls.Add(lblAmountTitle)
-    '        Dim lblAmount As New Label With {.Text = "₹ " & Val(r("Amount").ToString()).ToString("N2"), .Font = New Font("Verdana", 8, FontStyle.Bold), .ForeColor = Color.FromArgb(20, 100, 55), .Location = New Point(10, 25), .AutoSize = True}
-    '        amountPanel.Controls.Add(lblAmount)
-    '        '-------------------------------
-    '        ' BORDER
-    '        '-------------------------------
-    '        popup.Padding = New Padding(1)
-    '        popup.BackColor = Color.FromArgb(190, 200, 215)
-    '        '-------------------------------
-    '        ' POPUP POSITION
-    '        '-------------------------------
-    '        Dim mousePos As Point = Control.MousePosition
-    '        Dim screenArea As Rectangle = Screen.FromPoint(mousePos).WorkingArea
-    '        Dim popupX As Integer = mousePos.X + 18
-    '        Dim popupY As Integer = mousePos.Y + 18
-    '        If popupX + popup.Width > screenArea.Right Then
-    '            popupX = mousePos.X - popup.Width - 18
-    '        End If
-    '        If popupY + popup.Height > screenArea.Bottom Then
-    '            popupY = mousePos.Y - popup.Height - 18
-    '        End If
-    '        popup.Location = New Point(popupX, popupY)
-    '        PartyPopup = popup
-    '        popup.Show()
-    '    Catch ex As Exception
-    '        Debug.WriteLine(ex.Message)
-    '    End Try
-    'End Sub
 End Class
