@@ -180,18 +180,18 @@ Public Class DevExpressCountMap
         Dim pin As New MapPushpin()
         pin.Location = location
         pin.Text = row("CityName").ToString()
-        'pin.Text = row("PartyCount").ToString()
-        'pin.Tag = row("PartyCode").ToString()
         pin.Tag = row("CityName").ToString()
+        ' FONT SETTINGS
+        pin.Font = New Font("Verdana", 6, FontStyle.Bold)
+        pin.TextColor = Color.Black
+        pin.TextGlowColor = Color.White
         MapStorage.Items.Add(pin)
         Dim bubble As New MapBubble()
         bubble.Location = location
         bubble.Argument = row("PartyName").ToString()
         bubble.Value = Val(row("Amount").ToString())
         bubble.Size = 15
-        ' Bubble Background Color
         bubble.Fill = Color.DarkRed
-        ' Bubble Border Color
         bubble.Stroke = Color.White
         bubble.StrokeWidth = 2
         MapStorage.Items.Add(bubble)
@@ -428,19 +428,15 @@ Public Class DevExpressCountMap
                     If e.KeyCode = Keys.Escape Then
                         e.Handled = True
                         e.SuppressKeyPress = True
-
                         popup.Close()
                         popup.Dispose()
-
                         PartyPopup = Nothing
                     End If
                 End Sub
             PartyPopup = popup
             popup.Show()
-
         Catch ex As Exception
             Debug.WriteLine(ex.Message)
         End Try
-
     End Sub
 End Class
