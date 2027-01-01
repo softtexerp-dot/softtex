@@ -32,6 +32,7 @@ Public Class QueryLoad
         Me.KeyPreview = True
         Me.Location = New Point(0, 60)
         _FrmLoad = True
+        TxtType.Text = "VIEW"
         Dim lst As New ListBox
         With lst
             .Name = "lstTxtType"
@@ -46,7 +47,6 @@ Public Class QueryLoad
         Me.Controls.Add(lst)
         lst.BringToFront()
         AddHandler lst.KeyDown, AddressOf lstTxtType_KeyDown
-        TxtType.Text = "VIEW"
         Txt_Active.Text = "YES"
         Call defineColName()
         ObjCls_General.CreateDataTable(tblFormValues, _ColNames.ToString, "YES")
@@ -245,9 +245,7 @@ Public Class QueryLoad
                 MessageBox.Show("Edit ke liye record available nahi hai.")
                 Exit Sub
             End If
-
         End If
-
         tblFormValues.Rows(0)(_KeyFieldName) = LASTCODE
         tblFormValues.Rows(0)(_KeyFormName) = GetformName
         tblFormValues.Rows(0)("Type") = TxtType.Text.Trim()
@@ -271,6 +269,8 @@ Public Class QueryLoad
         'sql_Data_Save_Delete_Update1()
         RS = SaveQuery.ToString
         MenuDesign_QuerySaveUpdateDelete()
+        Dim lst As ListBox = DirectCast(Me.Controls("lstTxtType"), ListBox)
+        lst.Visible = False
         MessageBox.Show("Save Successfully")
         UC_Buttons1._ButtonEnableDisable("LOAD")
         UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
@@ -326,7 +326,6 @@ Public Class QueryLoad
 
         End If
     End Sub
-
 
 #End Region
 #Region "QUERY SECTION"
@@ -447,7 +446,6 @@ Public Class QueryLoad
                 Label3.Visible = False
                 Label2.Visible = False
             End If
-
         Else
             If tblTmp.Rows.Count = 0 Then
                 ObjCls_General.Blank_Object(Me)
@@ -457,16 +455,14 @@ Public Class QueryLoad
                 Label2.Visible = False
                 Txt_Active.Text = "YES"
                 'TxtType.Text = "VIEW"
-                UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
-                'Call Ctrl_Visible_False(Me.Controls)
                 MsgBox("Record Not Found")
+                UC_Buttons1.Set_Focus_Last_Clicked_Btn("LOAD")
                 TxtType.Focus()
             End If
         End If
         For Each dr As DataRow In tblTmp.Rows
             tblFormValues.ImportRow(dr)
         Next
-
         ObjCls_General.Fill_DataBase_Value_Into_Form_Objects(Me, tblFormValues)
     End Sub
 #End Region
@@ -489,22 +485,19 @@ Public Class QueryLoad
 
     Private Sub QueryLoad_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
-            'If MsgBox("Do You Want To Close(Y/N)", MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2, "Close ?") = MsgBoxResult.Yes Then
             _FrmLoad = True
-                If _FORMMODE = "" Then
-                    Me.Close()
-                    Dispose(True)
-                ElseIf _FORMMODE <> "" Then
+            If _FORMMODE = "" Then
+                Me.Close()
+                Dispose(True)
+            ElseIf _FORMMODE <> "" Then
                 ObjCls_General.Blank_Object(Me)
                 _KeyFieldValue = 0
-                    Call Ctrl_Visible_False(Me.Controls)
-                'Call Set_Focus_Last_Clicked_Btn(Last_Focused_Btn)
+                Call Ctrl_Visible_False(Me.Controls)
                 UC_Buttons1._ButtonEnableDisable("LOAD")
                 UC_Buttons1.Set_Focus_Last_Clicked_Btn(_FORMMODE)
                 _FORMMODE = ""
                 _FrmLoad = False
             End If
-            'End If
         End If
     End Sub
 #End Region

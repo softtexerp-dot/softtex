@@ -162,7 +162,7 @@ Partial Class QueryLoad
         Me.TxtType.Date_for_Database = Nothing
         Me.TxtType.Date_Tag = Nothing
         Me.TxtType.EnterFocusColor = System.Drawing.Color.Bisque
-        Me.TxtType.ERequired = ctl_TextBox.ctl_TextBox.EnterRequired.yes
+        Me.TxtType.ERequired = ctl_TextBox.ctl_TextBox.EnterRequired.no
         Me.TxtType.ExtraValue = ""
         Me.TxtType.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TxtType.FontFocusColor = System.Drawing.Color.Blue
